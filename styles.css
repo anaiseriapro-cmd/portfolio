@@ -63,7 +63,7 @@ h3 { font-size: 1.25rem; }
 .hero-tags { list-style: none; padding: 0; margin: 36px 0 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
 .hero-tags li { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 2px; }
 .hero-visual { margin: 0; position: relative; max-width: 520px; justify-self: end; width: 100%; }
-.hero-visual img { border-radius: var(--radius); box-shadow: var(--shadow); width: 100%; max-height: 600px; object-fit: cover; object-position: center 62%; }
+
 .hero-visual::before { content: ""; position: absolute; inset: 22px -22px -22px 22px; border: 1px solid var(--terra); border-radius: var(--radius); z-index: -1; opacity: .55; }
 .hero-visual figcaption { font-size: .8rem; color: var(--muted); margin-top: 14px; font-style: italic; font-family: var(--serif); }
 
@@ -232,4 +232,47 @@ h3 { font-size: 1.25rem; }
 .about-highlight { border-left: 3px solid var(--terra); background: var(--paper); padding: 16px 20px; margin: 18px 0 6px; border-radius: 0 var(--radius) var(--radius) 0; }
 .about-highlight p { margin: 0; }
 .about-highlight .about-highlight-title { font-family: var(--serif); font-size: 1.15rem; color: var(--slate); font-weight: 600; margin-bottom: 6px; }
-@media (max-width: 980px) { .hero-visual { justify-self: start; } .hero-visual img { max-height: 460px; } }
+
+
+/* hero mosaic */
+.hero-mosaic { max-width: 600px; }
+.mosaic { display: grid; grid-template-columns: 1.25fr 1fr 1fr; grid-template-rows: repeat(3, 1fr); gap: 10px; aspect-ratio: 1 / 1.02; }
+.mosaic-item { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--bg-alt); box-shadow: 0 14px 30px -20px rgba(30,41,59,.5); border: 1px solid rgba(227,220,209,.9); }
+.mosaic-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.mosaic-item:hover img { transform: scale(1.04); }
+.m-books { grid-column: 1; grid-row: 1 / 3; }
+.m-ns { grid-column: 2 / 4; grid-row: 1; }
+.m-ns img { object-position: center 55%; }
+.m-lactalis { grid-column: 2; grid-row: 2; }
+.m-pop { grid-column: 3; grid-row: 2 / 4; }
+.m-pop img { object-position: center 40%; }
+.m-carterie { grid-column: 1; grid-row: 3; }
+.m-4p { grid-column: 2; grid-row: 3; }
+.mosaic-label { position: absolute; left: 8px; bottom: 8px; font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: #fff; background: rgba(30,41,59,.82); padding: 4px 9px; border-radius: 999px; backdrop-filter: blur(4px); }
+.hero-mosaic::before { inset: 24px -24px -24px 24px; }
+
+/* case study Chaumeil */
+.section-case { background: var(--slate); color: #E2E8F0; }
+.section-case h2 { color: #fff; }
+.section-case .eyebrow { color: #F0B49A; }
+.section-case .section-lead { color: #CBD5E1; }
+.case-head { max-width: 780px; margin-bottom: 44px; }
+.case-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.case-step { position: relative; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); border-top: 3px solid var(--terra-soft); border-radius: var(--radius); padding: 24px 24px 22px; }
+.case-n { font-family: var(--serif); font-style: italic; font-size: 1.6rem; color: #F0B49A; display: block; margin-bottom: 8px; line-height: 1; }
+.case-step h3 { color: #fff; font-size: 1.2rem; margin-bottom: 10px; }
+.case-step p { margin: 0; color: #CBD5E1; font-size: .94rem; }
+.case-step strong { color: #fff; font-weight: 600; }
+
+/* skills pillars */
+.skills { display: flex; flex-direction: column; gap: 18px; background: none; border: 0; padding: 0; }
+.pillar { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 24px 22px; }
+.pillar-n { font-family: var(--serif); font-style: italic; color: var(--terra); font-size: 1.3rem; margin: 0 0 4px; line-height: 1; }
+.pillar-title { font-family: var(--serif); font-size: 1.2rem; color: var(--slate); margin: 0 0 12px; line-height: 1.25; }
+.pillar .chips { margin-top: 14px; }
+.tl-employer { font-family: var(--serif); font-size: 1.05rem; color: var(--slate) !important; font-weight: 600; margin: 0 0 6px; }
+.timeline li strong { color: var(--slate); font-weight: 600; }
+
+@media (max-width: 980px) { .hero-mosaic { justify-self: start; max-width: 620px; } .case-steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .case-steps { grid-template-columns: 1fr; gap: 14px; } .case-step { padding: 20px; } }
+@media (max-width: 560px) { .mosaic { gap: 7px; } .mosaic-label { font-size: .58rem; padding: 3px 7px; left: 6px; bottom: 6px; } .hero-mosaic::before { inset: 14px -10px -14px 14px; } }
