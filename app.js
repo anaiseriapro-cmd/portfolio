@@ -1,4 +1,4 @@
-/* Portfolio Anaïs Da Silva Amaral – données des projets + interactions */
+/* Portfolio Anaïs Da Silva Amaral – données des projets + interactions + feuilleteur */
 (function () {
   "use strict";
 
@@ -15,6 +15,12 @@
   function vid(name, caption) {
     return { type: "video", src: "assets/video/" + name + ".mp4", poster: "assets/video/" + name + "-poster.jpg", thumb: "assets/video/" + name + "-poster.jpg", caption: caption };
   }
+  function pad2(n) { return n < 10 ? "0" + n : "" + n; }
+  function flipPages(base, count) {
+    var arr = [];
+    for (var i = 1; i <= count; i++) arr.push(base + "/p-" + pad2(i) + ".jpg");
+    return arr;
+  }
 
   var PROJECTS = [
     {
@@ -24,109 +30,109 @@
       deliverables: "Logo, carte de visite, dépliant 20 × 20 cm, vitrophanie de devanture",
       items: [
         img("ns-chiro", "logo", "Logo NS Chiro et déclinaisons de couleurs"),
-        img("ns-chiro", "recherche-logo", "Recherche graphique du logo"),
         img("ns-chiro", "carte-recto", "Carte de visite – recto"),
         img("ns-chiro", "carte-verso", "Carte de visite – verso"),
         img("ns-chiro", "carte-mockup", "Mise en situation de la carte de visite"),
-        img("ns-chiro", "depliant-exterieur", "Dépliant 20 × 20 cm – extérieur"),
-        img("ns-chiro", "depliant-interieur", "Dépliant 20 × 20 cm – intérieur"),
-        img("ns-chiro", "depliant-mockup", "Mise en situation du dépliant"),
+        img("ns-chiro", "depliant-exterieur", "Dépliant 20 × 20 cm – face extérieure"),
+        img("ns-chiro", "depliant-interieur", "Dépliant 20 × 20 cm – face intérieure"),
+        img("ns-chiro", "depliant-mockup", "Dépliant 20 × 20 cm – mise en situation"),
         img("ns-chiro", "vitrophanie-simulation", "Simulation de la vitrophanie sur la devanture"),
-        img("ns-chiro", "vitrophanie-posee", "Vitrophanie posée sur la vitrine du cabinet"),
-        img("ns-chiro", "vitrophanie-facade", "Façade du cabinet après pose de la vitrophanie")
+        img("ns-chiro", "vitrophanie-posee", "Vitrophanie posée – vue rapprochée"),
+        img("ns-chiro", "vitrophanie-facade", "Vitrophanie posée – vue de la façade")
       ]
     },
     {
       id: "livres-resiac", cat: "edition", title: "Édition – Livres & feuilletage (Éditions Résiac)",
-      caption: "Création de couvertures et mise en page intérieure d'ouvrages. Les vidéos de feuilletage montrent la maquette intérieure page après page.",
+      caption: "Création de couvertures et mise en page intérieure d'ouvrages. Chaque ouvrage filmé est suivi de sa vidéo de feuilletage page après page.",
       context: "Éditions Résiac", role: "Création de couvertures, mise en page intérieure, suivi de fabrication",
       deliverables: "Couvertures, mises en situation, 6 vidéos de feuilletage",
+      cover: "assets/img/livres-resiac/mockup-kerizinen-thumb.jpg",
+      countLabel: "12 ouvrages · 6 vidéos",
       items: [
-        img("livres-resiac", "couverture-kerizinen", "Couverture – Kérizinen"),
-        img("livres-resiac", "couverture-seconde-venue", "Couverture – La Seconde Venue du Seigneur et la mission de la France"),
-        img("livres-resiac", "couverture-amour-haine", "Couverture – L'Amour contre la haine, tome 6"),
-        img("livres-resiac", "couverture-apparitions-tilly", "Couverture – Les Apparitions mariales de Tilly-sur-Seulles"),
-        img("livres-resiac", "couverture-dozule", "Couverture – Dozulé, la Croix glorieuse"),
-        img("livres-resiac", "couverture-livre-prieres", "Couverture – Livre de prières pour l'Alliance des Cœurs unis"),
-        img("livres-resiac", "couverture-pas-a-pas", "Couverture – Pas à pas avec l'Évangile de saint Jean"),
-        img("livres-resiac", "couverture-remedes", "Couverture – Remèdes de Marie-Julie Jahenny pour le temps qui vient"),
-        img("livres-resiac", "couverture-saint-joseph", "Couverture – Saint Joseph et la bonne mort"),
-        img("livres-resiac", "couverture-seigneur-malade", "Couverture – Seigneur, celui que tu aimes est malade"),
-        img("livres-resiac", "couverture-tu-m-as-conduite", "Couverture – Tu m'as conduite vers la vie"),
-        img("livres-resiac", "couverture-manuel-survie", "Couverture – Manuel de survie de la fin des temps"),
-        img("livres-resiac", "mockup-manuel-survie", "Mise en situation – Manuel de survie"),
-        img("livres-resiac", "mockup-kerizinen", "Mise en situation – Kérizinen"),
-        img("livres-resiac", "mockup-venue-seigneur", "Mise en situation – La venue du Seigneur"),
-        img("livres-resiac", "mockup-tilly", "Mise en situation – Tilly-sur-Seulles"),
-        img("livres-resiac", "mockup-dozule", "Mise en situation – Dozulé"),
-        img("livres-resiac", "mockup-livre-prieres", "Mise en situation – Livre de prières"),
-        img("livres-resiac", "mockup-pas-a-pas", "Mise en situation – Pas à pas avec l'Évangile de saint Jean"),
-        img("livres-resiac", "mockup-remedes", "Mise en situation – Remèdes de Marie-Julie Jahenny"),
-        img("livres-resiac", "mockup-celui-que-tu-aimes", "Mise en situation – Seigneur, celui que tu aimes est malade"),
-        img("livres-resiac", "mockup-tu-m-as-conduite", "Mise en situation – Tu m'as conduite vers la vie"),
-        vid("camille-plume", "Vidéo de feuilletage – mise en page intérieure"),
-        vid("jean-de-roquefort", "Vidéo de feuilletage – mise en page intérieure"),
-        vid("kerizinen", "Vidéo de feuilletage – Kérizinen, mise en page intérieure"),
-        vid("manuel-de-survie", "Vidéo de feuilletage – Manuel de survie, mise en page intérieure"),
-        vid("pas-a-pas", "Vidéo de feuilletage – Pas à pas avec l'Évangile de saint Jean"),
-        vid("remedes", "Vidéo de feuilletage – Remèdes de Marie-Julie Jahenny")
+        img("livres-resiac", "mockup-kerizinen", "Kérizinen – couverture"),
+        vid("kerizinen", "Feuilletage – Kérizinen"),
+        img("livres-resiac", "mockup-manuel-survie", "Manuel de survie de la fin des temps – couverture"),
+        vid("manuel-de-survie", "Feuilletage – Manuel de survie de la fin des temps"),
+        img("livres-resiac", "mockup-pas-a-pas", "Pas à pas avec l'Évangile de Saint Jean – couverture"),
+        vid("pas-a-pas", "Feuilletage – Pas à pas avec l'Évangile de Saint Jean"),
+        img("livres-resiac", "mockup-remedes", "Remèdes de Marie-Julie Jahenny – couverture"),
+        vid("remedes", "Feuilletage – Remèdes de Marie-Julie Jahenny"),
+        img("livres-resiac", "mockup-tu-m-as-conduite", "Tu m'as conduite vers la Vie – couverture"),
+        vid("camille-plume", "Feuilletage – Tu m'as conduite vers la Vie (Camille Plume)"),
+        img("livres-resiac", "mockup-venue-seigneur", "La Seconde Venue du Seigneur – couverture"),
+        vid("jean-de-roquefort", "Feuilletage – La Seconde Venue du Seigneur (Jean de Roquefort)"),
+        img("livres-resiac", "mockup-dozule", "Dozulé – La Croix glorieuse"),
+        img("livres-resiac", "mockup-tilly", "Les Apparitions mariales de Tilly-sur-Seulles"),
+        img("livres-resiac", "mockup-livre-prieres", "Livre de prières pour l'Alliance des Cœurs Unis"),
+        img("livres-resiac", "mockup-celui-que-tu-aimes", "Seigneur, celui que tu aimes est malade"),
+        img("livres-resiac", "couverture-amour-haine", "L'Amour contre la haine – Tome 6"),
+        img("livres-resiac", "couverture-saint-joseph", "Saint Joseph et la bonne mort")
       ]
     },
     {
       id: "catalogues-resiac", cat: "edition", title: "Catalogues & 4-pages commerciaux (Éditions Résiac)",
-      caption: "Mise en page de catalogues produits saisonniers et mensuels, et d'un 4-pages déstockage et opérations commerciales.",
-      context: "Éditions Résiac", role: "Conception et mise en page, préparation prépresse",
-      deliverables: "Catalogues produits, sélections mensuelles, 4-pages commerciaux",
+      caption: "Mise en page de catalogues produits saisonniers et mensuels (feuilleteur numérique interactif inclus) et d'un 4-pages déstockage.",
+      context: "Éditions Résiac", role: "Mise en page PAO, photogravure, imposition, préparation prépresse et BAT",
+      deliverables: "5 catalogues complets (feuilleteur interactif), 4-pages commercial",
+      cover: "assets/img/catalogues-resiac/livres-resiac-couverture-thumb.jpg",
+      countLabel: "5 catalogues · feuilleteur",
+      flipbooks: [
+        { id: "livres-resiac", title: "Catalogue Livres Résiac", pages: flipPages("assets/img/catalogues-resiac/flip/livres-resiac", 56) },
+        { id: "sante", title: "Catalogue Santé", pages: flipPages("assets/img/catalogues-resiac/flip/sante", 32) },
+        { id: "bibles-missels", title: "Bibles & Missels", pages: flipPages("assets/img/catalogues-resiac/flip/bibles-missels", 32) },
+        { id: "articles-piete", title: "Articles de piété", pages: flipPages("assets/img/catalogues-resiac/flip/articles-piete", 64) },
+        { id: "selection-janvier", title: "Sélection mensuelle", pages: flipPages("assets/img/catalogues-resiac/flip/selection-janvier", 13) }
+      ],
       items: [
         img("catalogues-resiac", "livres-resiac-couverture", "Catalogue Livres Résiac – couverture"),
-        img("catalogues-resiac", "livres-resiac-pages-2-3", "Catalogue Livres Résiac – pages intérieures"),
-        img("catalogues-resiac", "livres-resiac-pages-4-5", "Catalogue Livres Résiac – pages intérieures"),
+        img("catalogues-resiac", "livres-resiac-pages-2-3", "Catalogue Livres Résiac – double page 2–3"),
+        img("catalogues-resiac", "livres-resiac-pages-4-5", "Catalogue Livres Résiac – double page 4–5"),
         img("catalogues-resiac", "livres-resiac-mockup", "Catalogue Livres Résiac – mise en situation"),
-        img("catalogues-resiac", "bibles-missels-couverture", "Catalogue Bibles et missels – couverture"),
-        img("catalogues-resiac", "bibles-missels-pages-2-3", "Catalogue Bibles et missels – pages intérieures"),
-        img("catalogues-resiac", "bibles-missels-pages-4-5", "Catalogue Bibles et missels – pages intérieures"),
-        img("catalogues-resiac", "bibles-missels-mockup", "Catalogue Bibles et missels – mise en situation"),
         img("catalogues-resiac", "sante-couverture", "Catalogue Santé – couverture"),
-        img("catalogues-resiac", "sante-pages-2-3", "Catalogue Santé – pages intérieures"),
-        img("catalogues-resiac", "sante-pages-4-5", "Catalogue Santé – pages intérieures"),
+        img("catalogues-resiac", "sante-pages-2-3", "Catalogue Santé – double page 2–3"),
+        img("catalogues-resiac", "sante-pages-4-5", "Catalogue Santé – double page 4–5"),
         img("catalogues-resiac", "sante-mockup", "Catalogue Santé – mise en situation"),
+        img("catalogues-resiac", "bibles-missels-couverture", "Catalogue Bibles & Missels – couverture"),
+        img("catalogues-resiac", "bibles-missels-pages-2-3", "Catalogue Bibles & Missels – double page 2–3"),
+        img("catalogues-resiac", "bibles-missels-pages-4-5", "Catalogue Bibles & Missels – double page 4–5"),
+        img("catalogues-resiac", "bibles-missels-mockup", "Catalogue Bibles & Missels – mise en situation"),
         img("catalogues-resiac", "articles-piete-couverture", "Catalogue Articles de piété – couverture"),
-        img("catalogues-resiac", "articles-piete-pages-2-3", "Catalogue Articles de piété – pages intérieures"),
-        img("catalogues-resiac", "articles-piete-pages-4-5", "Catalogue Articles de piété – pages intérieures"),
+        img("catalogues-resiac", "articles-piete-pages-2-3", "Catalogue Articles de piété – double page 2–3"),
+        img("catalogues-resiac", "articles-piete-pages-4-5", "Catalogue Articles de piété – double page 4–5"),
         img("catalogues-resiac", "articles-piete-mockup", "Catalogue Articles de piété – mise en situation"),
-        img("catalogues-resiac", "selection-janvier-couverture", "Sélection mensuelle Livres et objets religieux – couverture"),
-        img("catalogues-resiac", "selection-janvier-pages-2-3", "Sélection mensuelle – double page intérieure"),
-        img("catalogues-resiac", "selection-janvier-pages-4-5", "Sélection mensuelle – double page intérieure"),
-        img("catalogues-resiac", "selection-janvier-mockup", "Livres et objets religieux – mise en situation"),
-        img("catalogues-resiac", "quatre-pages-destockage", "4-pages déstockage et opérations commerciales – Éditions Résiac, imprimés")
+        img("catalogues-resiac", "selection-janvier-couverture", "Sélection mensuelle – couverture"),
+        img("catalogues-resiac", "selection-janvier-pages-2-3", "Sélection mensuelle – double page 2–3"),
+        img("catalogues-resiac", "selection-janvier-pages-4-5", "Sélection mensuelle – double page 4–5"),
+        img("catalogues-resiac", "selection-janvier-mockup", "Sélection mensuelle – mise en situation"),
+        img("catalogues-resiac", "quatre-pages-destockage", "4-pages Déstockage & opérations commerciales – exemplaires imprimés")
       ]
     },
     {
       id: "lactalis", cat: "signaletique", title: "Signalétique industrielle – Lactalis",
       caption: "Conception d'une gamme de panneaux de signalétique pour un site industriel, de l'entrée du site à la sortie, avec photos des panneaux installés.",
-      context: "Stage en imprimerie – DDP Imprimerie", role: "Mise en page des panneaux et préparation grand format",
-      deliverables: "Panneaux directionnels et d'accueil, pose sur site",
+      context: "Stage en imprimerie – DDP Imprimerie", role: "Conception graphique et préparation impression grand format",
+      deliverables: "Gamme complète de panneaux directionnels, sécurité et accueil",
       items: [
-        img("lactalis", "entree-site", "Panneau « Entrée du site »"),
-        img("lactalis", "entree-visiteurs", "Panneau « Entrée visiteurs – Accueil »"),
-        img("lactalis", "direction-chauffeurs", "Panneau de direction chauffeurs"),
-        img("lactalis", "accueil-slm-chauffeurs", "Panneau Accueil / chauffeurs"),
-        img("lactalis", "accueil", "Panneau « Accueil »"),
-        img("lactalis", "accueil-chargement", "Panneau « Accueil chargement / parking »"),
-        img("lactalis", "parking-visiteurs", "Panneau « Parking visiteurs »"),
-        img("lactalis", "chauffeurs-divers", "Panneau « Chauffeurs divers »"),
-        img("lactalis", "magasin-pieces-detachees", "Panneau « Magasin pièces détachées »"),
-        img("lactalis", "salle-de-pause-chauffeurs", "Panneau « Salle de pause chauffeurs »"),
-        img("lactalis", "sortie-site", "Panneau « Sortie / Exit »"),
-        img("lactalis", "photo-site-1", "Panneaux installés sur le site Lactalis"),
-        img("lactalis", "photo-site-2", "Signalétique installée à l'entrée du site")
+        img("lactalis", "entree-site", "Panneau d'entrée du site – consignes et accueil"),
+        img("lactalis", "photo-site-1", "Panneau directionnel installé sur le site"),
+        img("lactalis", "photo-site-2", "Panneau d'accueil installé sur le site"),
+        img("lactalis", "accueil", "Panneau Accueil"),
+        img("lactalis", "accueil-chargement", "Panneau Accueil & chargement"),
+        img("lactalis", "accueil-slm-chauffeurs", "Panneau Accueil chauffeurs"),
+        img("lactalis", "direction-chauffeurs", "Panneau directionnel chauffeurs"),
+        img("lactalis", "chauffeurs-divers", "Panneaux de circulation chauffeurs"),
+        img("lactalis", "entree-visiteurs", "Panneau Entrée visiteurs"),
+        img("lactalis", "parking-visiteurs", "Panneau Parking visiteurs"),
+        img("lactalis", "magasin-pieces-detachees", "Panneau Magasin pièces détachées"),
+        img("lactalis", "salle-de-pause-chauffeurs", "Panneau Salle de pause chauffeurs"),
+        img("lactalis", "sortie-site", "Panneau de sortie du site")
       ]
     },
     {
-      id: "signaletique-enseignes", cat: "signaletique", title: "Signalétique & enseignes",
-      caption: "Panneaux grand format de la Braderie de Mayenne (impression traceur et pose en ville), enseigne et logo Marilou, panneau tarifs du salon « Nouveau Regard ».",
-      context: "DDP Imprimerie · commerces de proximité", role: "Conception, mise en page, impression grand format, pose et mises en situation",
-      deliverables: "Panneaux grand format, enseigne, panneau tarifs",
+      id: "signaletique-enseignes", cat: "signaletique", title: "Signalétique, enseignes & panneaux",
+      caption: "Panneaux grand format de la Braderie de Mayenne, panneau tarifs « La Pizza », enseigne Marilou, salon « Nouveau Regard » et carte illustrée Avolca Curtis Game.",
+      context: "DDP Imprimerie · commerces de proximité · Profession Médias", role: "Conception graphique, mise en page, préparation impression traceur et découpe",
+      deliverables: "Panneaux grand format, enseignes, panneaux tarifs, carte illustrée extérieure",
       cover: "assets/img/braderie-mayenne/pose-ville-2-thumb.jpg",
       items: [
         img("braderie-mayenne", "affiche", "Affiche / panneau de la Braderie de Mayenne"),
@@ -134,13 +140,17 @@
         img("braderie-mayenne", "panneau-imprime", "Panneau grand format imprimé"),
         img("braderie-mayenne", "pose-ville-1", "Panneau posé en ville"),
         img("braderie-mayenne", "pose-ville-2", "Signalétique de la braderie installée dans la rue"),
+        img("la-pizza", "panneau-tarifs", "Panneau tarifs « La Pizza »"),
+        img("la-pizza", "mockup", "Panneau « La Pizza » – mise en situation"),
         img("enseigne-marilou", "proposition-1", "Enseigne Marilou – proposition 1"),
         img("enseigne-marilou", "proposition-2", "Enseigne Marilou – proposition 2"),
         img("enseigne-marilou", "proposition-3", "Enseigne Marilou – proposition 3"),
         img("enseigne-marilou", "proposition-4", "Enseigne Marilou – proposition 4"),
         img("enseigne-marilou", "mockup-devanture", "Simulation de l'enseigne sur la devanture"),
         img("nouveau-regard", "panneau-tarifs", "Panneau tarifs du salon de coiffure « Nouveau Regard »"),
-        img("nouveau-regard", "mockup", "Mise en situation du panneau tarifs")
+        img("nouveau-regard", "mockup", "Mise en situation du panneau tarifs"),
+        img("avolca-curtis-game", "carte-illustree", "Carte illustrée grand format – Avolca Curtis Game"),
+        img("avolca-curtis-game", "mise-en-situation", "Carte illustrée Avolca Curtis Game – panneau extérieur")
       ]
     },
     {
@@ -154,42 +164,43 @@
         img("la-populaire", "depliant-1", "Dépliant – face 1"),
         img("la-populaire", "depliant-2", "Dépliant – face 2"),
         img("la-populaire", "depliant-mockup", "Dépliant – mise en situation"),
-        img("la-populaire", "maquette-1", "Maquette de recherche"),
-        img("la-populaire", "maquette-2", "Maquette de recherche"),
-        img("la-populaire", "maquette-3", "Maquette de recherche"),
-        img("la-populaire", "illustration-coureur", "Illustration préparatoire"),
-        img("la-populaire", "photo-kiosque", "Mise en situation de l'affiche"),
-        img("la-populaire", "photo-affichage", "Affiche installée en vitrine")
+        img("la-populaire", "photo-affichage", "Affiche posée en vitrine"),
+        img("la-populaire", "photo-kiosque", "Affichage sur le terrain"),
+        img("la-populaire", "maquette-1", "Maquette de recherche – proposition 1"),
+        img("la-populaire", "maquette-2", "Maquette de recherche – proposition 2"),
+        img("la-populaire", "maquette-3", "Maquette de recherche – proposition 3"),
+        img("la-populaire", "illustration-coureur", "Illustration vectorielle réalisée pour l'affiche")
       ]
     },
     {
       id: "planete-wok", cat: "print", title: "Carte de restaurant – Planète Wok",
-      caption: "Mise en page d'une carte de restaurant de 8 pages A4, au style ardoise et craie.",
-      context: "Support de communication restaurant", role: "Mise en page et préparation à l'impression",
-      deliverables: "Carte 8 pages A4",
-      countKind: "pages",
+      caption: "Mise en page complète d'une carte de restaurant 8 pages (couverture, doubles pages intérieures en vis-à-vis et 4e de couverture), consultable en feuilleteur interactif.",
+      context: "Support de communication restaurant", role: "Mise en page, hiérarchie typographique et préparation impression",
+      deliverables: "Carte 8 pages (doubles pages ouvertes + feuilleteur)",
+      countLabel: "8 pages · feuilleteur",
+      defaultMode: "flipbook",
+      flipbooks: [
+        { id: "planete-wok", title: "Carte Planète Wok", pages: flipPages("assets/img/planete-wok/flip", 8) }
+      ],
       items: [
-        img("planete-wok", "page-1", "Carte Planète Wok – page 1"),
-        img("planete-wok", "page-2", "Carte Planète Wok – page 2"),
-        img("planete-wok", "page-3", "Carte Planète Wok – page 3"),
-        img("planete-wok", "page-4", "Carte Planète Wok – page 4"),
-        img("planete-wok", "page-5", "Carte Planète Wok – page 5"),
-        img("planete-wok", "page-6", "Carte Planète Wok – page 6"),
-        img("planete-wok", "page-7", "Carte Planète Wok – page 7"),
-        img("planete-wok", "page-8", "Carte Planète Wok – page 8")
+        img("planete-wok", "page-1", "Couverture – page 1"),
+        img("planete-wok", "spread-2-3", "Double page intérieure – pages 2–3"),
+        img("planete-wok", "spread-4-5", "Double page intérieure – pages 4–5"),
+        img("planete-wok", "spread-6-7", "Double page intérieure – pages 6–7"),
+        img("planete-wok", "page-8", "4e de couverture – page 8")
       ]
     },
     {
       id: "plan-evacuation", cat: "signaletique", title: "Plan d'évacuation & sécurité",
-      caption: "Mise en page d'un plan d'évacuation normalisé et simulation de son implantation dans les locaux.",
-      context: "Hygiène, sécurité et environnement", role: "Mise en page et simulation d'implantation",
-      deliverables: "Plan d'évacuation, simulations",
+      caption: "Création de plans d'évacuation normalisés avec pictogrammes, consignes de sécurité et photographies après installation.",
+      context: "Hygiène, sécurité et environnement", role: "Dessin vectoriel, mise aux normes et préparation impression",
+      deliverables: "Plans d'évacuation, simulations et pose sur site",
       items: [
         img("plan-evacuation", "plan-1", "Plan d'évacuation – version 1"),
         img("plan-evacuation", "plan-2", "Plan d'évacuation – version 2"),
-        img("plan-evacuation", "simulation", "Simulation d'implantation du plan"),
-        img("plan-evacuation", "simulation-arriere", "Simulation – autre vue"),
-        img("plan-evacuation", "photo-installation", "Plan affiché sur site")
+        img("plan-evacuation", "simulation", "Simulation sur site – accueil"),
+        img("plan-evacuation", "simulation-arriere", "Simulation sur site – zone arrière"),
+        img("plan-evacuation", "photo-installation", "Plan installé dans les locaux")
       ]
     },
     {
@@ -202,8 +213,7 @@
         img("structure-metal", "flyer-recto", "Flyer Structure Métal – recto"),
         img("structure-metal", "flyer-verso", "Flyer Structure Métal – verso"),
         img("structure-metal", "flyer-mockup", "Flyer Structure Métal – mise en situation"),
-        img("flyers-depliants", "saint-amand-flyer", "Flyer Ferme Saint-Amand – viande en direct du producteur"),
-        img("flyers-depliants", "saint-amand-mockup", "Flyer Ferme Saint-Amand – mise en situation"),
+        img("flyers-depliants", "saint-amand-mockup", "Flyer Ferme Saint-Amand – viande en direct du producteur"),
         img("depliant-agricole", "depliant-face-1", "Dépliant vente directe agricole – face 1"),
         img("depliant-agricole", "depliant-face-2", "Dépliant vente directe agricole – face 2"),
         img("depliant-agricole", "mockup", "Dépliant vente directe agricole – mise en situation")
@@ -211,207 +221,378 @@
     },
     {
       id: "vehicules-lapierre", cat: "signaletique", title: "Marquage de véhicules utilitaires – Lapierre",
-      caption: "Propositions de marquage pour des véhicules utilitaires et déclinaisons sur plusieurs modèles.",
-      context: "Covering et marquage grand format", role: "Conception graphique et déclinaisons",
-      deliverables: "Maquettes de marquage, mises en situation",
+      caption: "Habillage graphique et déclinaisons de marquage adhésif pour une flotte d'utilitaires de menuiserie.",
+      context: "Covering et marquage grand format", role: "Création des maquettes à l'échelle et déclinaisons",
+      deliverables: "Maquettes utilitaires et planche de déclinaisons",
       items: [
-        img("vehicules-lapierre", "maquette-1", "Proposition de marquage – véhicule 1"),
-        img("vehicules-lapierre", "maquette-2", "Proposition de marquage – véhicule 2"),
-        img("vehicules-lapierre", "declinaisons", "Déclinaisons du marquage sur différents utilitaires"),
-        img("vehicules-lapierre", "mockup-1", "Mise en situation – utilitaire vert"),
-        img("vehicules-lapierre", "mockup-2", "Mise en situation – utilitaire bleu")
+        img("vehicules-lapierre", "maquette-1", "Maquette – utilitaire vert"),
+        img("vehicules-lapierre", "maquette-2", "Maquette – utilitaire bleu"),
+        img("vehicules-lapierre", "declinaisons", "Planche de déclinaisons multi-modèles")
       ]
     },
     {
       id: "carterie-petits-imprimes", cat: "print", title: "Carterie & petits imprimés",
-      caption: "Cartes de visite, calendriers, dépliants, enveloppes et livrets brochés réalisés en impression numérique.",
-      context: "Imprimerie", role: "Mise en page, impression numérique et façonnage",
-      deliverables: "Carterie, petits imprimés, livrets brochés",
+      caption: "Sélection de réalisations imprimées : cartes de visite, calendriers, dépliants, enveloppes et livrets brochés en impression numérique.",
+      context: "Imprimerie", role: "Conception, mise en page, imposition, impression numérique Ricoh et façonnage",
+      deliverables: "Carterie variée et livrets brochés",
       items: [
-        img("carterie-petits-imprimes", "carterie", "Carterie et petits imprimés : cartes de visite, calendriers, dépliants, enveloppes et livrets"),
-        img("carterie-petits-imprimes", "livrets-broches", "Livrets brochés en impression numérique, avec façonnage (pliage et agrafage)")
+        img("carterie-petits-imprimes", "carterie", "Carterie et petits imprimés – cartes de visite, calendriers, dépliants et enveloppes"),
+        img("carterie-petits-imprimes", "livrets-broches", "Livrets brochés – impression numérique (presse Ricoh) et façonnage")
       ]
     },
     {
-      id: "becheau-avolca", cat: "print", title: "Calendrier mural Bécheau & carte illustrée Avolca Curtis Game",
-      caption: "Calendrier mural illustré de photographies, et création d'une carte illustrée grand format de Saint-Viance façon carte au trésor pour le jeu touristique Avolca Curtis Game : assemblage haute précision et redessin complet à la main (Profession Médias).",
-      context: "Édition · Profession Médias", role: "Conception et mise en page ; assemblage haute précision et redessin complet à la main",
-      deliverables: "Calendrier mural, carte illustrée grand format",
+      id: "calendrier-becheau", cat: "print", title: "Calendrier mural – Bécheau",
+      caption: "Mise en page d'un calendrier mural complet (couverture, 12 mois et dos) consacré aux montgolfières en Périgord-Dordogne.",
+      context: "Édition · Imprimerie", role: "Mise en page, traitement photographique et préparation à l'impression",
+      deliverables: "Calendrier mural 14 pages (couverture, 12 mois et dos)",
+      cover: "assets/img/calendrier-becheau/couverture-thumb.jpg",
       items: [
-        img("calendrier-becheau", "couverture", "Calendrier mural Bécheau – couverture"),
-        img("calendrier-becheau", "page-2", "Calendrier mural Bécheau – planche 1"),,
-        img("calendrier-becheau", "page-3", "Calendrier mural Bécheau – planche 2"),,
-        img("calendrier-becheau", "page-4", "Calendrier mural Bécheau – planche 3"),,
-        img("calendrier-becheau", "page-5", "Calendrier mural Bécheau – planche 4"),,
-        img("calendrier-becheau", "page-6", "Calendrier mural Bécheau – planche 5"),,
-        img("calendrier-becheau", "page-7", "Calendrier mural Bécheau – planche 6"),,
-        img("calendrier-becheau", "page-8", "Calendrier mural Bécheau – planche 7"),,
-        img("calendrier-becheau", "page-9", "Calendrier mural Bécheau – planche 8"),,
-        img("calendrier-becheau", "page-10", "Calendrier mural Bécheau – planche 9"),,
-        img("calendrier-becheau", "page-11", "Calendrier mural Bécheau – planche 10"),,
-        img("calendrier-becheau", "page-12", "Calendrier mural Bécheau – planche 11"),,
-        img("calendrier-becheau", "page-13", "Calendrier mural Bécheau – planche 12"),
-        img("calendrier-becheau", "dos", "Calendrier mural Bécheau – dos"),
-        img("calendrier-becheau", "mockup", "Calendrier – mise en situation"),
-        img("avolca-curtis-game", "carte-illustree", "Carte illustrée grand format de Saint-Viance – Avolca Curtis Game"),
-        img("avolca-curtis-game", "mise-en-situation", "Mise en situation de la carte illustrée")
+        img("calendrier-becheau", "couverture", "Calendrier Bécheau – couverture"),
+        img("calendrier-becheau", "mockup", "Calendrier mural Bécheau – mise en situation"),
+        img("calendrier-becheau", "page-2", "Calendrier Bécheau – page 2"),
+        img("calendrier-becheau", "page-3", "Calendrier Bécheau – page 3"),
+        img("calendrier-becheau", "page-4", "Calendrier Bécheau – page 4"),
+        img("calendrier-becheau", "page-5", "Calendrier Bécheau – page 5"),
+        img("calendrier-becheau", "page-6", "Calendrier Bécheau – page 6"),
+        img("calendrier-becheau", "page-7", "Calendrier Bécheau – page 7"),
+        img("calendrier-becheau", "page-8", "Calendrier Bécheau – page 8"),
+        img("calendrier-becheau", "page-9", "Calendrier Bécheau – page 9"),
+        img("calendrier-becheau", "page-10", "Calendrier Bécheau – page 10"),
+        img("calendrier-becheau", "page-11", "Calendrier Bécheau – page 11"),
+        img("calendrier-becheau", "page-12", "Calendrier Bécheau – page 12"),
+        img("calendrier-becheau", "page-13", "Calendrier Bécheau – page 13"),
+        img("calendrier-becheau", "dos", "Calendrier Bécheau – dos")
       ]
     }
   ];
 
-  /* ---------- helpers ---------- */
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
-  function countLabel(p) {
-    var vids = p.items.filter(function (it) { return it.type === "video"; }).length;
-    var imgs = p.items.length - vids;
-    if (p.countKind === "pages") return imgs + " pages";
-    if (vids) return imgs + " visuels + " + vids + " vidéos";
-    return imgs + " visuel" + (imgs > 1 ? "s" : "");
-  }
-
-  /* ---------- grille ---------- */
+  /* ---------- grille & filtres ---------- */
   var grid = $("#grid");
-  PROJECTS.forEach(function (p, i) {
-    var cover = p.cover ? { thumb: p.cover, caption: p.title } : p.items[0];
-    var card = document.createElement("article");
-    card.className = "card reveal";
-    card.dataset.cat = p.cat;
-    card.innerHTML =
-      '<button class="card-btn" type="button" aria-label="Ouvrir le projet : ' + esc(p.title) + '">' +
-        '<span class="card-media"><img src="' + cover.thumb + '" alt="' + esc(cover.caption) + '" loading="lazy" decoding="async">' +
-        '<span class="card-open">Voir le projet</span></span>' +
-        '<span class="card-body">' +
-          '<span class="card-meta"><span class="pill">' + esc(CATS[p.cat]) + '</span><span class="count">' + esc(countLabel(p)) + '</span></span>' +
-          '<span class="card-title">' + esc(p.title) + '</span>' +
-          '<span class="card-caption">' + esc(p.caption) + '</span>' +
-        '</span>' +
-      '</button>';
-    card.querySelector(".card-btn").addEventListener("click", function () { openLightbox(i, 0); });
-    grid.appendChild(card);
-  });
-
-  /* ---------- filtres ---------- */
   var filters = $("#filters");
-  var filterDefs = [["all", "Tous"]].concat(Object.keys(CATS).map(function (k) { return [k, CATS[k]]; }));
-  filterDefs.forEach(function (f, idx) {
-    var n = f[0] === "all" ? PROJECTS.length : PROJECTS.filter(function (p) { return p.cat === f[0]; }).length;
+  var catOrder = ["all", "identite", "edition", "signaletique", "print"];
+  var catLabels = { all: "Tous", identite: CATS.identite, edition: CATS.edition, signaletique: CATS.signaletique, print: CATS.print };
+
+  catOrder.forEach(function (key) {
+    var count = key === "all" ? PROJECTS.length : PROJECTS.filter(function (p) { return p.cat === key; }).length;
     var b = document.createElement("button");
     b.type = "button";
-    b.className = "filter" + (idx === 0 ? " is-active" : "");
-    b.dataset.filter = f[0];
-    b.setAttribute("aria-pressed", idx === 0 ? "true" : "false");
-    b.innerHTML = esc(f[1]) + ' <span class="filter-n">' + n + "</span>";
+    b.className = "filter" + (key === "all" ? " is-active" : "");
+    b.dataset.cat = key;
+    b.innerHTML = esc(catLabels[key]) + ' <span class="filter-n">' + count + "</span>";
     b.addEventListener("click", function () {
-      $$(".filter", filters).forEach(function (x) { x.classList.remove("is-active"); x.setAttribute("aria-pressed", "false"); });
-      b.classList.add("is-active"); b.setAttribute("aria-pressed", "true");
-      $$(".card", grid).forEach(function (c) { c.hidden = !(f[0] === "all" || c.dataset.cat === f[0]); });
+      $$(".filter", filters).forEach(function (x) { x.classList.toggle("is-active", x === b); });
+      $$(".card", grid).forEach(function (card) {
+        card.hidden = key !== "all" && card.dataset.cat !== key;
+      });
     });
     filters.appendChild(b);
   });
 
-  /* ---------- lightbox ---------- */
+  PROJECTS.forEach(function (p, i) {
+    var card = document.createElement("article");
+    card.className = "card reveal";
+    card.dataset.cat = p.cat;
+    var cover = p.cover || p.items[0].thumb;
+    var nImgs = p.items.filter(function (x) { return x.type === "image"; }).length;
+    var nVids = p.items.filter(function (x) { return x.type === "video"; }).length;
+    var countLabel = p.countLabel || (nImgs + " visuel" + (nImgs > 1 ? "s" : "") + (nVids ? " · " + nVids + " vidéo" + (nVids > 1 ? "s" : "") : ""));
+    var openLabel = p.flipbooks ? "Ouvrir & feuilleter" : "Voir la galerie";
+    card.innerHTML =
+      '<button type="button" class="card-btn" aria-label="Ouvrir le projet ' + esc(p.title) + '">' +
+        '<span class="card-media">' +
+          '<img src="' + esc(cover) + '" alt="' + esc(p.title) + '" loading="lazy" decoding="async">' +
+          '<span class="card-open">' + openLabel + "</span>" +
+        "</span>" +
+        '<span class="card-body">' +
+          '<span class="card-meta"><span class="pill">' + esc(CATS[p.cat]) + '</span><span class="count">' + esc(countLabel) + "</span></span>" +
+          '<span class="card-title">' + esc(p.title) + "</span>" +
+          '<span class="card-caption">' + esc(p.caption) + "</span>" +
+        "</span>" +
+      "</button>";
+    card.querySelector(".card-btn").addEventListener("click", function () { openLightbox(i, 0); });
+    grid.appendChild(card);
+  });
+
+  /* ---------- clic sur les tuiles de la mosaïque d'accueil ---------- */
+  $$(".mosaic-item[data-project]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = btn.dataset.project;
+      var idx = PROJECTS.findIndex(function (p) { return p.id === id; });
+      if (idx !== -1) openLightbox(idx, 0);
+    });
+  });
+
+  /* ---------- lightbox + feuilleteur numérique (flipbook) ---------- */
   var lb = $("#lightbox");
   var stage = $("#lb-stage");
   var strip = $("#lb-strip");
-  var cur = { p: 0, i: 0 };
-  var lastFocus = null;
+  var booksBar = $("#lb-books");
+  var titleEl = $("#lb-title");
+  var kickerEl = $("#lb-kicker");
+  var capEl = $("#lb-caption");
+  var counterEl = $("#lb-counter");
+  var descEl = $("#lb-desc");
+  var ctxEl = $("#lb-context");
+  var roleEl = $("#lb-role");
+  var delivEl = $("#lb-deliverables");
+  var modeBtn = $("#lb-mode");
+  var zoomBtn = $("#lb-zoom");
+  var fullBtn = $("#lb-full");
+  var closeBtn = $("#lb-close");
+  var prevBtn = $("#lb-prev");
+  var nextBtn = $("#lb-next");
+  var cur = { p: 0, i: 0, mode: "gallery", bookIdx: 0, spreadIdx: 0, opener: null };
 
-  function currentProject() { return PROJECTS[cur.p]; }
+  function isMobileSpread() { return window.innerWidth <= 720; }
 
-  function renderStrip() {
-    var p = currentProject();
-    strip.innerHTML = "";
-    p.items.forEach(function (it, idx) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "lb-thumb" + (it.type === "video" ? " is-video" : "") + (idx === cur.i ? " is-active" : "");
-      b.setAttribute("aria-label", (it.type === "video" ? "Vidéo : " : "Visuel : ") + it.caption);
-      b.innerHTML = '<img src="' + it.thumb + '" alt="" loading="lazy" decoding="async">' + (it.type === "video" ? '<span class="play-badge" aria-hidden="true">▶</span>' : "");
-      b.addEventListener("click", function () { show(idx); });
-      strip.appendChild(b);
-    });
-  }
-
-  function show(idx) {
-    var p = currentProject();
-    cur.i = (idx + p.items.length) % p.items.length;
-    var it = p.items[cur.i];
-    var oldVideo = stage.querySelector("video");
-    if (oldVideo) { oldVideo.pause(); }
-    stage.classList.remove("is-zoomed");
-    if (it.type === "video") {
-      stage.innerHTML = '<video controls playsinline preload="metadata" poster="' + it.poster + '" aria-label="' + esc(it.caption) + '"><source src="' + it.src + '" type="video/mp4"></video>';
-      $("#lb-zoom").hidden = true;
-    } else {
-      stage.innerHTML = '<img src="' + it.src + '" alt="' + esc(it.caption) + '" decoding="async">';
-      $("#lb-zoom").hidden = false;
+  function buildSpreads(pages) {
+    var spreads = [];
+    if (isMobileSpread()) {
+      for (var i = 0; i < pages.length; i++) spreads.push([i]);
+      return spreads;
     }
-    $("#lb-caption").textContent = it.caption;
-    $("#lb-counter").textContent = (cur.i + 1) + " / " + p.items.length;
-    $$(".lb-thumb", strip).forEach(function (t, k) { t.classList.toggle("is-active", k === cur.i); });
-    var active = strip.children[cur.i];
-    if (active && active.scrollIntoView) active.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
-    // préchargement des visuels voisins
-    [cur.i + 1, cur.i - 1].forEach(function (k) {
-      var n = p.items[(k + p.items.length) % p.items.length];
-      if (n && n.type === "image") { var im = new Image(); im.src = n.src; }
-    });
+    spreads.push([0]); // cover alone
+    for (var j = 1; j < pages.length; j += 2) {
+      if (j + 1 < pages.length) spreads.push([j, j + 1]);
+      else spreads.push([j]); // back cover alone
+    }
+    return spreads;
   }
 
-  function openLightbox(pi, ii) {
-    lastFocus = document.activeElement;
-    cur.p = pi;
-    var p = currentProject();
-    $("#lb-kicker").textContent = CATS[p.cat];
-    $("#lb-title").textContent = p.title;
-    $("#lb-desc").textContent = p.caption;
-    $("#lb-context").textContent = p.context;
-    $("#lb-role").textContent = p.role;
-    $("#lb-deliverables").textContent = p.deliverables;
+  function openLightbox(pIdx, iIdx) {
+    cur.opener = document.activeElement;
+    cur.p = pIdx;
+    cur.i = iIdx || 0;
+    cur.bookIdx = 0;
+    cur.spreadIdx = 0;
+    var p = PROJECTS[pIdx];
+    cur.mode = (p.flipbooks && p.defaultMode === "flipbook") ? "flipbook" : "gallery";
+    kickerEl.textContent = CATS[p.cat];
+    titleEl.textContent = p.title;
+    descEl.textContent = p.caption;
+    ctxEl.textContent = p.context;
+    roleEl.textContent = p.role;
+    delivEl.textContent = p.deliverables;
+    modeBtn.hidden = !p.flipbooks;
+    updateModeUI();
     lb.hidden = false;
     document.body.classList.add("no-scroll");
-    renderStrip();
-    show(ii || 0);
-    $("#lb-close").focus();
+    closeBtn.focus();
+  }
+
+  function updateModeUI() {
+    var p = PROJECTS[cur.p];
+    if (cur.mode === "flipbook" && p.flipbooks) {
+      modeBtn.textContent = "🖼 Galerie";
+      modeBtn.classList.add("is-flip");
+      renderBooksBar();
+      renderFlipStrip();
+      showSpread(cur.spreadIdx, null);
+    } else {
+      cur.mode = "gallery";
+      modeBtn.textContent = "📖 Feuilleteur";
+      modeBtn.classList.remove("is-flip");
+      booksBar.hidden = true;
+      booksBar.innerHTML = "";
+      renderGalleryStrip();
+      showGalleryItem(cur.i);
+    }
+  }
+
+  function renderBooksBar() {
+    var p = PROJECTS[cur.p];
+    booksBar.innerHTML = "";
+    if (!p.flipbooks || p.flipbooks.length <= 1) { booksBar.hidden = true; return; }
+    booksBar.hidden = false;
+    p.flipbooks.forEach(function (bk, idx) {
+      var tab = document.createElement("button");
+      tab.type = "button";
+      tab.role = "tab";
+      tab.className = "lb-book-tab" + (idx === cur.bookIdx ? " is-active" : "");
+      tab.textContent = bk.title + " (" + bk.pages.length + " p.)";
+      tab.setAttribute("aria-selected", idx === cur.bookIdx ? "true" : "false");
+      tab.addEventListener("click", function () {
+        if (cur.bookIdx === idx) return;
+        cur.bookIdx = idx;
+        cur.spreadIdx = 0;
+        renderBooksBar();
+        renderFlipStrip();
+        showSpread(0, null);
+      });
+      booksBar.appendChild(tab);
+    });
+  }
+
+  function renderFlipStrip() {
+    var bk = PROJECTS[cur.p].flipbooks[cur.bookIdx];
+    var spreads = buildSpreads(bk.pages);
+    strip.innerHTML = "";
+    spreads.forEach(function (sp, idx) {
+      var tb = document.createElement("button");
+      tb.type = "button";
+      tb.className = "lb-thumb";
+      var label = sp.length === 2 ? ("Pages " + (sp[0] + 1) + "–" + (sp[1] + 1)) : (sp[0] === 0 ? "Couverture" : ("Page " + (sp[0] + 1)));
+      tb.setAttribute("aria-label", label);
+      tb.innerHTML = '<img src="' + esc(bk.pages[sp[0]]) + '" alt="" loading="lazy">';
+      tb.addEventListener("click", function () { showSpread(idx, idx > cur.spreadIdx ? "next" : "prev"); });
+      strip.appendChild(tb);
+    });
+  }
+
+  function preloadSpread(pages, spreads, idx) {
+    if (idx < 0 || idx >= spreads.length) return;
+    spreads[idx].forEach(function (pi) { var im = new Image(); im.src = pages[pi]; });
+  }
+
+  function showSpread(idx, dir) {
+    var bk = PROJECTS[cur.p].flipbooks[cur.bookIdx];
+    var spreads = buildSpreads(bk.pages);
+    cur.spreadIdx = (idx + spreads.length) % spreads.length;
+    var sp = spreads[cur.spreadIdx];
+    stage.classList.remove("is-zoomed");
+    stage.scrollTop = 0; stage.scrollLeft = 0;
+    stage.innerHTML = "";
+
+    var book = document.createElement("div");
+    book.className = "flip-book";
+    var spreadEl = document.createElement("div");
+    spreadEl.className = "flip-spread" + (sp.length === 1 ? " is-single" : "") + (dir === "next" ? " flip-next" : dir === "prev" ? " flip-prev" : "");
+
+    sp.forEach(function (pi, k) {
+      var pageEl = document.createElement("div");
+      pageEl.className = "flip-page" + (sp.length === 2 ? (k === 0 ? " flip-page-left" : " flip-page-right") : "");
+      var im = document.createElement("img");
+      im.src = bk.pages[pi];
+      im.alt = bk.title + " – page " + (pi + 1);
+      im.addEventListener("click", toggleZoom);
+      pageEl.appendChild(im);
+      spreadEl.appendChild(pageEl);
+    });
+    book.appendChild(spreadEl);
+    stage.appendChild(book);
+
+    zoomBtn.hidden = false;
+    var total = bk.pages.length;
+    var pageDesc = sp.length === 2
+      ? ("Pages " + (sp[0] + 1) + "–" + (sp[1] + 1) + " / " + total)
+      : (sp[0] === 0 ? ("Couverture · 1 / " + total) : (sp[0] === total - 1 ? ("4e de couverture · " + total + " / " + total) : ("Page " + (sp[0] + 1) + " / " + total)));
+    capEl.textContent = bk.title + " — " + pageDesc;
+    counterEl.textContent = (cur.spreadIdx + 1) + " / " + spreads.length;
+
+    $$(".lb-thumb", strip).forEach(function (t, j) {
+      t.classList.toggle("is-active", j === cur.spreadIdx);
+      if (j === cur.spreadIdx) t.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    });
+
+    preloadSpread(bk.pages, spreads, cur.spreadIdx + 1);
+    preloadSpread(bk.pages, spreads, cur.spreadIdx - 1);
+  }
+
+  function renderGalleryStrip() {
+    var p = PROJECTS[cur.p];
+    strip.innerHTML = "";
+    p.items.forEach(function (it, idx) {
+      var tb = document.createElement("button");
+      tb.type = "button";
+      tb.className = "lb-thumb" + (it.type === "video" ? " is-video" : "");
+      tb.setAttribute("aria-label", it.caption);
+      tb.innerHTML = '<img src="' + esc(it.thumb) + '" alt="" loading="lazy">' + (it.type === "video" ? '<span class="play-badge" aria-hidden="true">▶</span>' : "");
+      tb.addEventListener("click", function () { showGalleryItem(idx); });
+      strip.appendChild(tb);
+    });
+  }
+
+  function showGalleryItem(idx) {
+    var p = PROJECTS[cur.p];
+    var n = p.items.length;
+    cur.i = (idx + n) % n;
+    var it = p.items[cur.i];
+    var oldVideo = stage.querySelector("video");
+    if (oldVideo) oldVideo.pause();
+    stage.classList.remove("is-zoomed");
+    stage.scrollTop = 0; stage.scrollLeft = 0;
+    stage.innerHTML = "";
+
+    if (it.type === "video") {
+      var v = document.createElement("video");
+      v.src = it.src;
+      v.poster = it.poster;
+      v.controls = true;
+      v.playsInline = true;
+      v.preload = "metadata";
+      stage.appendChild(v);
+      zoomBtn.hidden = true;
+    } else {
+      var im = document.createElement("img");
+      im.src = it.src;
+      im.alt = it.caption;
+      im.addEventListener("click", toggleZoom);
+      stage.appendChild(im);
+      zoomBtn.hidden = false;
+    }
+    capEl.textContent = it.caption;
+    counterEl.textContent = (cur.i + 1) + " / " + n;
+    $$(".lb-thumb", strip).forEach(function (t, j) {
+      t.classList.toggle("is-active", j === cur.i);
+      if (j === cur.i) t.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    });
+    var next = p.items[(cur.i + 1) % n];
+    if (next && next.type === "image") { var pre = new Image(); pre.src = next.src; }
+  }
+
+  function step(delta) {
+    if (cur.mode === "flipbook") showSpread(cur.spreadIdx + delta, delta > 0 ? "next" : "prev");
+    else showGalleryItem(cur.i + delta);
   }
 
   function closeLightbox() {
     var v = stage.querySelector("video");
     if (v) v.pause();
-    stage.innerHTML = "";
+    if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
     lb.hidden = true;
     document.body.classList.remove("no-scroll");
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    if (cur.opener && cur.opener.focus) cur.opener.focus();
   }
 
-  $("#lb-close").addEventListener("click", closeLightbox);
-  $("#lb-prev").addEventListener("click", function () { show(cur.i - 1); });
-  $("#lb-next").addEventListener("click", function () { show(cur.i + 1); });
-  $("#lb-zoom").addEventListener("click", function () {
+  function toggleZoom() {
     var im = stage.querySelector("img");
     if (!im) return;
     stage.classList.toggle("is-zoomed");
+  }
+
+  function toggleFull() {
+    var el = stage.querySelector("video") || lb;
+    if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+    else if (el.requestFullscreen) el.requestFullscreen().catch(function () {});
+  }
+
+  modeBtn.addEventListener("click", function () {
+    cur.mode = cur.mode === "flipbook" ? "gallery" : "flipbook";
+    updateModeUI();
   });
-  stage.addEventListener("click", function (e) {
-    if (e.target.tagName === "IMG") stage.classList.toggle("is-zoomed");
-  });
-  $("#lb-full").addEventListener("click", function () {
-    var el = stage.querySelector("video") || stage.querySelector("img");
-    if (!el) return;
-    if (document.fullscreenElement) { document.exitFullscreen(); return; }
-    if (el.requestFullscreen) el.requestFullscreen();
-    else if (el.webkitEnterFullscreen) el.webkitEnterFullscreen();
-  });
+  prevBtn.addEventListener("click", function () { step(-1); });
+  nextBtn.addEventListener("click", function () { step(1); });
+  closeBtn.addEventListener("click", closeLightbox);
+  zoomBtn.addEventListener("click", toggleZoom);
+  fullBtn.addEventListener("click", toggleFull);
   lb.addEventListener("click", function (e) { if (e.target === lb) closeLightbox(); });
+
+  window.addEventListener("resize", function () {
+    if (!lb.hidden && cur.mode === "flipbook") {
+      renderFlipStrip();
+      showSpread(cur.spreadIdx, null);
+    }
+  });
 
   document.addEventListener("keydown", function (e) {
     if (lb.hidden) return;
-    if (e.key === "Escape") { if (!document.fullscreenElement) closeLightbox(); }
-    else if (e.key === "ArrowRight") { show(cur.i + 1); }
-    else if (e.key === "ArrowLeft") { show(cur.i - 1); }
+    if (e.key === "Escape") closeLightbox();
+    else if (e.key === "ArrowRight") step(1);
+    else if (e.key === "ArrowLeft") step(-1);
     else if (e.key === "Tab") {
       var f = $$("button, video, a[href]", lb).filter(function (x) { return !x.hidden && x.offsetParent !== null; });
       if (!f.length) return;
@@ -427,7 +608,7 @@
   stage.addEventListener("touchend", function (e) {
     if (tx === null) return;
     var dx = e.changedTouches[0].clientX - tx;
-    if (Math.abs(dx) > 50 && !stage.classList.contains("is-zoomed")) show(cur.i + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 50 && !stage.classList.contains("is-zoomed")) step(dx < 0 ? 1 : -1);
     tx = null;
   }, { passive: true });
 
