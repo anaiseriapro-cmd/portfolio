@@ -811,3 +811,6 @@ body { background: var(--bg); }
 .press-toggle.is-paused .press-ico-pause { display: none; }
 .press-toggle.is-paused .press-ico-play { display: inline; }
 .press-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+/* eyebrow Portfolio du hero : magenta, pour l'équilibrer avec le cyan du titre */
+.hero .eyebrow { color: #E6007E; }
