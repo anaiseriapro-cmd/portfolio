@@ -25,159 +25,161 @@
   var PROJECTS = [
     {
       id: "ns-chiro", cat: "identite", title: "Identité visuelle – Cabinet NS Chiro",
-      caption: "Création du logo, de la carte de visite, du dépliant 20 × 20 cm et de la vitrophanie d'un cabinet de chiropraxie.",
-      context: "Éditions Résiac", role: "Conception graphique, déclinaisons et préparation des fichiers d'impression",
-      deliverables: "Logo, carte de visite, dépliant 20 × 20 cm, vitrophanie de devanture",
+      caption: "Création du logo, de la carte de visite, du dépliant 20 × 20 cm et de la vitrophanie d'un cabinet de chiropraxie.",
+      context: "Éditions Résiac", role: "Conception graphique, déclinaisons et préparation des fichiers d'impression",
+      deliverables: "Logo, carte de visite, dépliant 20 × 20 cm, vitrophanie de devanture",
       items: [
-        img("ns-chiro", "logo", "Logo NS Chiro et déclinaisons de couleurs"),
-        img("ns-chiro", "carte-recto", "Carte de visite – recto"),
-        img("ns-chiro", "carte-verso", "Carte de visite – verso"),
-        img("ns-chiro", "carte-mockup", "Mise en situation de la carte de visite"),
-        img("ns-chiro", "depliant-exterieur", "Dépliant 20 × 20 cm – face extérieure"),
-        img("ns-chiro", "depliant-interieur", "Dépliant 20 × 20 cm – face intérieure"),
-        img("ns-chiro", "depliant-mockup", "Dépliant 20 × 20 cm – mise en situation"),
-        img("ns-chiro", "vitrophanie-simulation", "Simulation de la vitrophanie sur la devanture"),
+        img("ns-chiro", "logo", "Logo NS Chiro et déclinaisons de couleurs"),
+        img("ns-chiro", "carte-recto", "Carte de visite – recto"),
+        img("ns-chiro", "carte-verso", "Carte de visite – verso"),
+        img("ns-chiro", "carte-mockup", "Mise en situation de la carte de visite"),
+        img("ns-chiro", "depliant-exterieur", "Dépliant 20 × 20 cm – face extérieure"),
+        img("ns-chiro", "depliant-interieur", "Dépliant 20 × 20 cm – face intérieure"),
+        img("ns-chiro", "depliant-mockup", "Dépliant 20 × 20 cm – mise en situation"),
+        img("ns-chiro", "vitrophanie-simulation", "Simulation de la vitrophanie sur la devanture"),
         img("ns-chiro", "vitrophanie-posee", "Vitrophanie posée – vue rapprochée"),
-        img("ns-chiro", "vitrophanie-facade", "Vitrophanie posée – vue de la façade")
+        img("ns-chiro", "vitrophanie-facade", "Vitrophanie posée – vue de la façade")
       ]
     },
     {
-      id: "livres-resiac", cat: "edition", title: "Édition – Livres & feuilletage (Éditions Résiac)",
-      caption: "Création de couvertures et mise en page intérieure d'ouvrages. Chaque ouvrage filmé est suivi de sa vidéo de feuilletage page après page.",
-      context: "Éditions Résiac", role: "Création de couvertures, mise en page intérieure, suivi de fabrication",
-      deliverables: "Couvertures, mises en situation, 6 vidéos de feuilletage",
+      id: "livres-resiac", cat: "edition", title: "Édition – Livres & feuilletage",
+      caption: "Création de couvertures et mise en page intérieure d'ouvrages. Chaque ouvrage filmé est suivi de sa vidéo de feuilletage page après page.",
+      context: "Éditions Résiac", role: "Création de couvertures, mise en page intérieure, suivi de fabrication",
+      deliverables: "Couvertures, mises en situation, 6 vidéos de feuilletage",
       cover: "assets/img/livres-resiac/mockup-kerizinen-thumb.jpg",
-      countLabel: "12 ouvrages · 6 vidéos",
+      countLabel: "12 ouvrages · 6 vidéos",
       items: [
         img("livres-resiac", "mockup-kerizinen", "Kérizinen – couverture"),
         vid("kerizinen", "Feuilletage – Kérizinen"),
-        img("livres-resiac", "mockup-manuel-survie", "Manuel de survie de la fin des temps – couverture"),
-        vid("manuel-de-survie", "Feuilletage – Manuel de survie de la fin des temps"),
-        img("livres-resiac", "mockup-pas-a-pas", "Pas à pas avec l'Évangile de Saint Jean – couverture"),
-        vid("pas-a-pas", "Feuilletage – Pas à pas avec l'Évangile de Saint Jean"),
-        img("livres-resiac", "mockup-remedes", "Remèdes de Marie-Julie Jahenny – couverture"),
-        vid("remedes", "Feuilletage – Remèdes de Marie-Julie Jahenny"),
-        img("livres-resiac", "mockup-tu-m-as-conduite", "Tu m'as conduite vers la Vie – couverture"),
-        vid("camille-plume", "Feuilletage – Tu m'as conduite vers la Vie (Camille Plume)"),
-        img("livres-resiac", "mockup-venue-seigneur", "La Seconde Venue du Seigneur – couverture"),
-        vid("jean-de-roquefort", "Feuilletage – La Seconde Venue du Seigneur (Jean de Roquefort)"),
-        img("livres-resiac", "mockup-dozule", "Dozulé – La Croix glorieuse"),
-        img("livres-resiac", "mockup-tilly", "Les Apparitions mariales de Tilly-sur-Seulles"),
-        img("livres-resiac", "mockup-livre-prieres", "Livre de prières pour l'Alliance des Cœurs Unis"),
-        img("livres-resiac", "mockup-celui-que-tu-aimes", "Seigneur, celui que tu aimes est malade"),
-        img("livres-resiac", "couverture-amour-haine", "L'Amour contre la haine – Tome 6"),
-        img("livres-resiac", "couverture-saint-joseph", "Saint Joseph et la bonne mort")
+        img("livres-resiac", "mockup-manuel-survie", "Manuel de survie de la fin des temps – couverture"),
+        vid("manuel-de-survie", "Feuilletage – Manuel de survie de la fin des temps"),
+        img("livres-resiac", "mockup-pas-a-pas", "Pas à pas avec l'Évangile de Saint Jean – couverture"),
+        vid("pas-a-pas", "Feuilletage – Pas à pas avec l'Évangile de Saint Jean"),
+        img("livres-resiac", "mockup-remedes", "Remèdes de Marie-Julie Jahenny – couverture"),
+        vid("remedes", "Feuilletage – Remèdes de Marie-Julie Jahenny"),
+        img("livres-resiac", "mockup-tu-m-as-conduite", "Tu m'as conduite vers la Vie – couverture"),
+        vid("camille-plume", "Feuilletage – Tu m'as conduite vers la Vie (Camille Plume)"),
+        img("livres-resiac", "mockup-venue-seigneur", "La Seconde Venue du Seigneur – couverture"),
+        vid("jean-de-roquefort", "Feuilletage – La Seconde Venue du Seigneur (Jean de Roquefort)"),
+        img("livres-resiac", "mockup-dozule", "Dozulé – La Croix glorieuse"),
+        img("livres-resiac", "mockup-tilly", "Les Apparitions mariales de Tilly-sur-Seulles"),
+        img("livres-resiac", "mockup-livre-prieres", "Livre de prières pour l'Alliance des Cœurs Unis"),
+        img("livres-resiac", "mockup-celui-que-tu-aimes", "Seigneur, celui que tu aimes est malade"),
+        img("livres-resiac", "couverture-amour-haine", "L'Amour contre la haine – Tome 6"),
+        img("livres-resiac", "couverture-saint-joseph", "Saint Joseph et la bonne mort")
       ]
     },
     {
-      id: "catalogues-resiac", cat: "edition", title: "Catalogues & 4-pages commerciaux (Éditions Résiac)",
-      caption: "Mise en page de catalogues produits saisonniers et mensuels (feuilleteur numérique interactif inclus) et d'un 4-pages déstockage.",
-      context: "Éditions Résiac", role: "Mise en page PAO, photogravure, imposition, préparation prépresse et BAT",
-      deliverables: "5 catalogues complets (feuilleteur interactif), 4-pages commercial",
-      cover: "assets/img/catalogues-resiac/livres-resiac-couverture-thumb.jpg",
-      countLabel: "5 catalogues · feuilleteur",
+      id: "catalogues-resiac", cat: "edition", title: "Catalogues & 4-pages commerciaux",
+      caption: "Mise en page de catalogues produits saisonniers et mensuels, du mensuel « Le Sourire de Marie » et d'un 4-pages déstockage (feuilleteur numérique interactif inclus).",
+      context: "Éditions Résiac", role: "Mise en page PAO, photogravure, imposition, préparation prépresse et BAT",
+      deliverables: "5 catalogues complets (feuilleteur interactif), mensuel « Le Sourire de Marie », 4-pages commercial",
+      cover: "assets/img/catalogues-resiac/eventail-catalogues-thumb.jpg",
+      defaultMode: "flipbook",
+      countLabel: "5 catalogues + mensuel · feuilleteur",
       flipbooks: [
         { id: "livres-resiac", title: "Catalogue Livres Résiac", pages: flipPages("assets/img/catalogues-resiac/flip/livres-resiac", 56) },
         { id: "sante", title: "Catalogue Santé", pages: flipPages("assets/img/catalogues-resiac/flip/sante", 32) },
         { id: "bibles-missels", title: "Bibles & Missels", pages: flipPages("assets/img/catalogues-resiac/flip/bibles-missels", 32) },
-        { id: "articles-piete", title: "Articles de piété", pages: flipPages("assets/img/catalogues-resiac/flip/articles-piete", 64) },
+        { id: "articles-piete", title: "Articles de piété", pages: flipPages("assets/img/catalogues-resiac/flip/articles-piete", 64) },
         { id: "selection-janvier", title: "Sélection mensuelle", pages: flipPages("assets/img/catalogues-resiac/flip/selection-janvier", 13) }
       ],
       items: [
         img("catalogues-resiac", "livres-resiac-couverture", "Catalogue Livres Résiac – couverture"),
         img("catalogues-resiac", "livres-resiac-pages-2-3", "Catalogue Livres Résiac – double page 2–3"),
         img("catalogues-resiac", "livres-resiac-pages-4-5", "Catalogue Livres Résiac – double page 4–5"),
-        img("catalogues-resiac", "livres-resiac-mockup", "Catalogue Livres Résiac – mise en situation"),
+        img("catalogues-resiac", "livres-resiac-mockup", "Catalogue Livres Résiac – mise en situation"),
         img("catalogues-resiac", "sante-couverture", "Catalogue Santé – couverture"),
         img("catalogues-resiac", "sante-pages-2-3", "Catalogue Santé – double page 2–3"),
         img("catalogues-resiac", "sante-pages-4-5", "Catalogue Santé – double page 4–5"),
-        img("catalogues-resiac", "sante-mockup", "Catalogue Santé – mise en situation"),
+        img("catalogues-resiac", "sante-mockup", "Catalogue Santé – mise en situation"),
         img("catalogues-resiac", "bibles-missels-couverture", "Catalogue Bibles & Missels – couverture"),
         img("catalogues-resiac", "bibles-missels-pages-2-3", "Catalogue Bibles & Missels – double page 2–3"),
         img("catalogues-resiac", "bibles-missels-pages-4-5", "Catalogue Bibles & Missels – double page 4–5"),
-        img("catalogues-resiac", "bibles-missels-mockup", "Catalogue Bibles & Missels – mise en situation"),
-        img("catalogues-resiac", "articles-piete-couverture", "Catalogue Articles de piété – couverture"),
-        img("catalogues-resiac", "articles-piete-pages-2-3", "Catalogue Articles de piété – double page 2–3"),
-        img("catalogues-resiac", "articles-piete-pages-4-5", "Catalogue Articles de piété – double page 4–5"),
-        img("catalogues-resiac", "articles-piete-mockup", "Catalogue Articles de piété – mise en situation"),
+        img("catalogues-resiac", "bibles-missels-mockup", "Catalogue Bibles & Missels – mise en situation"),
+        img("catalogues-resiac", "articles-piete-couverture", "Catalogue Articles de piété – couverture"),
+        img("catalogues-resiac", "articles-piete-pages-2-3", "Catalogue Articles de piété – double page 2–3"),
+        img("catalogues-resiac", "articles-piete-pages-4-5", "Catalogue Articles de piété – double page 4–5"),
+        img("catalogues-resiac", "articles-piete-mockup", "Catalogue Articles de piété – mise en situation"),
         img("catalogues-resiac", "selection-janvier-couverture", "Sélection mensuelle – couverture"),
         img("catalogues-resiac", "selection-janvier-pages-2-3", "Sélection mensuelle – double page 2–3"),
         img("catalogues-resiac", "selection-janvier-pages-4-5", "Sélection mensuelle – double page 4–5"),
-        img("catalogues-resiac", "selection-janvier-mockup", "Sélection mensuelle – mise en situation"),
+        img("catalogues-resiac", "selection-janvier-mockup", "Sélection mensuelle – mise en situation"),
+        img("catalogues-resiac", "le-sourire-de-marie", "Mensuel « Le Sourire de Marie » – exemplaires imprimés"),
         img("catalogues-resiac", "quatre-pages-destockage", "4-pages Déstockage & opérations commerciales – exemplaires imprimés")
       ]
     },
     {
       id: "lactalis", cat: "signaletique", title: "Signalétique industrielle – Lactalis",
-      caption: "Conception d'une gamme de panneaux de signalétique pour un site industriel, de l'entrée du site à la sortie, avec photos des panneaux installés.",
-      context: "Stage en imprimerie – DDP Imprimerie", role: "Conception graphique et préparation impression grand format",
-      deliverables: "Gamme complète de panneaux directionnels, sécurité et accueil",
+      caption: "Conception d'une gamme de panneaux de signalétique pour un site industriel, de l'entrée du site à la sortie, avec photos des panneaux installés.",
+      context: "Stage en imprimerie – DDP Imprimerie", role: "Conception graphique et préparation impression grand format",
+      deliverables: "Gamme complète de panneaux directionnels, sécurité et accueil",
       items: [
-        img("lactalis", "entree-site", "Panneau d'entrée du site – consignes et accueil"),
-        img("lactalis", "photo-site-1", "Panneau directionnel installé sur le site"),
-        img("lactalis", "photo-site-2", "Panneau d'accueil installé sur le site"),
+        img("lactalis", "entree-site", "Panneau d'entrée du site – consignes et accueil"),
+        img("lactalis", "photo-site-1", "Panneau directionnel installé sur le site"),
+        img("lactalis", "photo-site-2", "Panneau d'accueil installé sur le site"),
         img("lactalis", "accueil", "Panneau Accueil"),
         img("lactalis", "accueil-chargement", "Panneau Accueil & chargement"),
         img("lactalis", "accueil-slm-chauffeurs", "Panneau Accueil chauffeurs"),
         img("lactalis", "direction-chauffeurs", "Panneau directionnel chauffeurs"),
-        img("lactalis", "chauffeurs-divers", "Panneaux de circulation chauffeurs"),
+        img("lactalis", "chauffeurs-divers", "Panneaux de circulation chauffeurs"),
         img("lactalis", "entree-visiteurs", "Panneau Entrée visiteurs"),
         img("lactalis", "parking-visiteurs", "Panneau Parking visiteurs"),
         img("lactalis", "magasin-pieces-detachees", "Panneau Magasin pièces détachées"),
-        img("lactalis", "salle-de-pause-chauffeurs", "Panneau Salle de pause chauffeurs"),
-        img("lactalis", "sortie-site", "Panneau de sortie du site")
+        img("lactalis", "salle-de-pause-chauffeurs", "Panneau Salle de pause chauffeurs"),
+        img("lactalis", "sortie-site", "Panneau de sortie du site")
       ]
     },
     {
       id: "signaletique-enseignes", cat: "signaletique", title: "Signalétique, enseignes & panneaux",
-      caption: "Panneaux grand format de la Braderie de Mayenne, panneau tarifs « La Pizza », enseigne Marilou, salon « Nouveau Regard » et carte illustrée Avolca Curtis Game.",
-      context: "DDP Imprimerie · commerces de proximité · Profession Médias", role: "Conception graphique, mise en page, préparation impression traceur et découpe",
+      caption: "Panneaux grand format de la Braderie de Mayenne, panneau tarifs « La Pizza », enseigne Marilou, salon « Nouveau Regard » et carte illustrée Avolca Curtis Game.",
+      context: "DDP Imprimerie · commerces de proximité · Profession Médias", role: "Conception graphique, mise en page, préparation impression traceur et découpe",
       deliverables: "Panneaux grand format, enseignes, panneaux tarifs, carte illustrée extérieure",
       cover: "assets/img/braderie-mayenne/pose-ville-2-thumb.jpg",
       items: [
-        img("braderie-mayenne", "affiche", "Affiche / panneau de la Braderie de Mayenne"),
-        img("braderie-mayenne", "impression-traceur", "Impression grand format sur traceur, en atelier"),
+        img("braderie-mayenne", "affiche", "Affiche / panneau de la Braderie de Mayenne"),
+        img("braderie-mayenne", "impression-traceur", "Impression grand format sur traceur, en atelier"),
         img("braderie-mayenne", "panneau-imprime", "Panneau grand format imprimé"),
-        img("braderie-mayenne", "pose-ville-1", "Panneau posé en ville"),
-        img("braderie-mayenne", "pose-ville-2", "Signalétique de la braderie installée dans la rue"),
-        img("la-pizza", "panneau-tarifs", "Panneau tarifs « La Pizza »"),
-        img("la-pizza", "mockup", "Panneau « La Pizza » – mise en situation"),
+        img("braderie-mayenne", "pose-ville-1", "Panneau posé en ville"),
+        img("braderie-mayenne", "pose-ville-2", "Signalétique de la braderie installée dans la rue"),
+        img("la-pizza", "panneau-tarifs", "Panneau tarifs « La Pizza »"),
+        img("la-pizza", "mockup", "Panneau « La Pizza » – mise en situation"),
         img("enseigne-marilou", "proposition-1", "Enseigne Marilou – proposition 1"),
         img("enseigne-marilou", "proposition-2", "Enseigne Marilou – proposition 2"),
         img("enseigne-marilou", "proposition-3", "Enseigne Marilou – proposition 3"),
         img("enseigne-marilou", "proposition-4", "Enseigne Marilou – proposition 4"),
-        img("enseigne-marilou", "mockup-devanture", "Simulation de l'enseigne sur la devanture"),
-        img("nouveau-regard", "panneau-tarifs", "Panneau tarifs du salon de coiffure « Nouveau Regard »"),
-        img("nouveau-regard", "mockup", "Mise en situation du panneau tarifs"),
+        img("enseigne-marilou", "mockup-devanture", "Simulation de l'enseigne sur la devanture"),
+        img("nouveau-regard", "panneau-tarifs", "Panneau tarifs du salon de coiffure « Nouveau Regard »"),
+        img("nouveau-regard", "mockup", "Mise en situation du panneau tarifs"),
         img("avolca-curtis-game", "carte-illustree", "Carte illustrée grand format – Avolca Curtis Game"),
         img("avolca-curtis-game", "mise-en-situation", "Carte illustrée Avolca Curtis Game – panneau extérieur")
       ]
     },
     {
-      id: "la-populaire", cat: "print", title: "Événement « La Populaire » – Le Son de Vie",
-      caption: "Affiche et dépliant pour l'événement « La Populaire » : recherches graphiques, illustrations et supports imprimés.",
-      context: "Projet de communication – Le Son de Vie", role: "Conception graphique, illustration et mise en page",
-      deliverables: "Affiche, dépliant, maquettes de recherche",
+      id: "la-populaire", cat: "print", title: "Événement « La Populaire » – Le Son de Vie",
+      caption: "Affiche et dépliant pour l'événement « La Populaire » : recherches graphiques, illustrations et supports imprimés.",
+      context: "Projet de communication – Le Son de Vie", role: "Conception graphique, illustration et mise en page",
+      deliverables: "Affiche, dépliant, maquettes de recherche",
       items: [
-        img("la-populaire", "affiche", "Affiche de l'événement « La Populaire »"),
-        img("la-populaire", "affiche-mockup", "Affiche – mise en situation"),
+        img("la-populaire", "affiche", "Affiche de l'événement « La Populaire »"),
+        img("la-populaire", "affiche-mockup", "Affiche – mise en situation"),
         img("la-populaire", "depliant-1", "Dépliant – face 1"),
         img("la-populaire", "depliant-2", "Dépliant – face 2"),
-        img("la-populaire", "depliant-mockup", "Dépliant – mise en situation"),
-        img("la-populaire", "photo-affichage", "Affiche posée en vitrine"),
-        img("la-populaire", "photo-kiosque", "Affichage sur le terrain"),
-        img("la-populaire", "maquette-1", "Maquette de recherche – proposition 1"),
-        img("la-populaire", "maquette-2", "Maquette de recherche – proposition 2"),
-        img("la-populaire", "maquette-3", "Maquette de recherche – proposition 3"),
-        img("la-populaire", "illustration-coureur", "Illustration vectorielle réalisée pour l'affiche")
+        img("la-populaire", "depliant-mockup", "Dépliant – mise en situation"),
+        img("la-populaire", "photo-affichage", "Affiche posée en vitrine"),
+        img("la-populaire", "photo-kiosque", "Affichage sur le terrain"),
+        img("la-populaire", "maquette-1", "Maquette de recherche – proposition 1"),
+        img("la-populaire", "maquette-2", "Maquette de recherche – proposition 2"),
+        img("la-populaire", "maquette-3", "Maquette de recherche – proposition 3"),
+        img("la-populaire", "illustration-coureur", "Illustration vectorielle réalisée pour l'affiche")
       ]
     },
     {
-      id: "planete-wok", cat: "print", title: "Carte de restaurant – Planète Wok",
-      caption: "Mise en page complète d'une carte de restaurant 8 pages (couverture, doubles pages intérieures en vis-à-vis et 4e de couverture), consultable en feuilleteur interactif.",
-      context: "Support de communication restaurant", role: "Mise en page, hiérarchie typographique et préparation impression",
-      deliverables: "Carte 8 pages (doubles pages ouvertes + feuilleteur)",
-      countLabel: "8 pages · feuilleteur",
+      id: "planete-wok", cat: "print", title: "Carte de restaurant – Planète Wok",
+      caption: "Mise en page complète d'une carte de restaurant 8 pages (couverture, doubles pages intérieures en vis-à-vis et 4e de couverture), consultable en feuilleteur interactif.",
+      context: "Support de communication restaurant", role: "Mise en page, hiérarchie typographique et préparation impression",
+      deliverables: "Carte 8 pages (doubles pages ouvertes + feuilleteur)",
+      countLabel: "8 pages · feuilleteur",
       defaultMode: "flipbook",
       flipbooks: [
         { id: "planete-wok", title: "Carte Planète Wok", pages: flipPages("assets/img/planete-wok/flip", 8) }
@@ -187,68 +189,68 @@
         img("planete-wok", "spread-2-3", "Double page intérieure – pages 2–3"),
         img("planete-wok", "spread-4-5", "Double page intérieure – pages 4–5"),
         img("planete-wok", "spread-6-7", "Double page intérieure – pages 6–7"),
-        img("planete-wok", "page-8", "4e de couverture – page 8")
+        img("planete-wok", "page-8", "4e de couverture – page 8")
       ]
     },
     {
       id: "plan-evacuation", cat: "signaletique", title: "Plan d'évacuation & sécurité",
-      caption: "Création de plans d'évacuation normalisés avec pictogrammes, consignes de sécurité et photographies après installation.",
-      context: "Hygiène, sécurité et environnement", role: "Dessin vectoriel, mise aux normes et préparation impression",
-      deliverables: "Plans d'évacuation, simulations et pose sur site",
+      caption: "Création de plans d'évacuation normalisés avec pictogrammes, consignes de sécurité et photographies après installation.",
+      context: "Hygiène, sécurité et environnement", role: "Dessin vectoriel, mise aux normes et préparation impression",
+      deliverables: "Plans d'évacuation, simulations et pose sur site",
       items: [
         img("plan-evacuation", "plan-1", "Plan d'évacuation – version 1"),
         img("plan-evacuation", "plan-2", "Plan d'évacuation – version 2"),
-        img("plan-evacuation", "simulation", "Simulation sur site – accueil"),
-        img("plan-evacuation", "simulation-arriere", "Simulation sur site – zone arrière"),
-        img("plan-evacuation", "photo-installation", "Plan installé dans les locaux")
+        img("plan-evacuation", "simulation", "Simulation sur site – accueil"),
+        img("plan-evacuation", "simulation-arriere", "Simulation sur site – zone arrière"),
+        img("plan-evacuation", "photo-installation", "Plan installé dans les locaux")
       ]
     },
     {
       id: "flyers-depliants", cat: "print", title: "Flyers & dépliants",
-      caption: "Flyer Structure Métal, flyer de la Ferme Saint-Amand et dépliant promotionnel vente directe pour un producteur agricole (stage DDP).",
-      context: "Supports promotionnels · stage DDP Imprimerie", role: "Conception, mise en page et préparation à l'impression",
+      caption: "Flyer Structure Métal, flyer de la Ferme Saint-Amand et dépliant promotionnel vente directe pour un producteur agricole (stage DDP).",
+      context: "Supports promotionnels · stage DDP Imprimerie", role: "Conception, mise en page et préparation à l'impression",
       deliverables: "Flyers recto verso, dépliant promotionnel",
       cover: "assets/img/structure-metal/flyer-recto-thumb.jpg",
       items: [
         img("structure-metal", "flyer-recto", "Flyer Structure Métal – recto"),
         img("structure-metal", "flyer-verso", "Flyer Structure Métal – verso"),
-        img("structure-metal", "flyer-mockup", "Flyer Structure Métal – mise en situation"),
-        img("flyers-depliants", "saint-amand-mockup", "Flyer Ferme Saint-Amand – viande en direct du producteur"),
+        img("structure-metal", "flyer-mockup", "Flyer Structure Métal – mise en situation"),
+        img("flyers-depliants", "saint-amand-mockup", "Flyer Ferme Saint-Amand – viande en direct du producteur"),
         img("depliant-agricole", "depliant-face-1", "Dépliant vente directe agricole – face 1"),
         img("depliant-agricole", "depliant-face-2", "Dépliant vente directe agricole – face 2"),
-        img("depliant-agricole", "mockup", "Dépliant vente directe agricole – mise en situation")
+        img("depliant-agricole", "mockup", "Dépliant vente directe agricole – mise en situation")
       ]
     },
     {
-      id: "vehicules-lapierre", cat: "signaletique", title: "Marquage de véhicules utilitaires – Lapierre",
-      caption: "Habillage graphique et déclinaisons de marquage adhésif pour une flotte d'utilitaires de menuiserie.",
-      context: "Covering et marquage grand format", role: "Création des maquettes à l'échelle et déclinaisons",
-      deliverables: "Maquettes utilitaires et planche de déclinaisons",
+      id: "vehicules-lapierre", cat: "signaletique", title: "Marquage de véhicules utilitaires",
+      caption: "Habillage graphique et déclinaisons de marquage adhésif pour une flotte d'utilitaires de menuiserie.",
+      context: "Covering et marquage grand format", role: "Création des maquettes à l'échelle et déclinaisons",
+      deliverables: "Maquettes utilitaires et planche de déclinaisons",
       items: [
         img("vehicules-lapierre", "maquette-1", "Maquette – utilitaire vert"),
         img("vehicules-lapierre", "maquette-2", "Maquette – utilitaire bleu"),
-        img("vehicules-lapierre", "declinaisons", "Planche de déclinaisons multi-modèles")
+        img("vehicules-lapierre", "declinaisons", "Planche de déclinaisons multi-modèles")
       ]
     },
     {
       id: "carterie-petits-imprimes", cat: "print", title: "Carterie & petits imprimés",
-      caption: "Sélection de réalisations imprimées : cartes de visite, calendriers, dépliants, enveloppes et livrets brochés en impression numérique.",
-      context: "Imprimerie", role: "Conception, mise en page, imposition, impression numérique Ricoh et façonnage",
-      deliverables: "Carterie variée et livrets brochés",
+      caption: "Sélection de réalisations imprimées : cartes de visite, calendriers, dépliants, enveloppes et livrets brochés en impression numérique.",
+      context: "Imprimerie", role: "Conception, mise en page, imposition, impression numérique Ricoh et façonnage",
+      deliverables: "Carterie variée et livrets brochés",
       items: [
-        img("carterie-petits-imprimes", "carterie", "Carterie et petits imprimés – cartes de visite, calendriers, dépliants et enveloppes"),
-        img("carterie-petits-imprimes", "livrets-broches", "Livrets brochés – impression numérique (presse Ricoh) et façonnage")
+        img("carterie-petits-imprimes", "carterie", "Carterie et petits imprimés – cartes de visite, calendriers, dépliants et enveloppes"),
+        img("carterie-petits-imprimes", "livrets-broches", "Livrets brochés – impression numérique (presse Ricoh) et façonnage")
       ]
     },
     {
-      id: "calendrier-becheau", cat: "print", title: "Calendrier mural – Bécheau",
-      caption: "Mise en page d'un calendrier mural complet (couverture, 12 mois et dos) consacré aux montgolfières en Périgord-Dordogne.",
-      context: "Édition · Imprimerie", role: "Mise en page, traitement photographique et préparation à l'impression",
-      deliverables: "Calendrier mural 14 pages (couverture, 12 mois et dos)",
+      id: "calendrier-becheau", cat: "print", title: "Calendrier mural",
+      caption: "Mise en page d'un calendrier mural complet (couverture, 12 mois et dos) consacré aux montgolfières en Périgord-Dordogne.",
+      context: "Édition · Imprimerie", role: "Mise en page, traitement photographique et préparation à l'impression",
+      deliverables: "Calendrier mural 14 pages (couverture, 12 mois et dos)",
       cover: "assets/img/calendrier-becheau/couverture-thumb.jpg",
       items: [
         img("calendrier-becheau", "couverture", "Calendrier Bécheau – couverture"),
-        img("calendrier-becheau", "mockup", "Calendrier mural Bécheau – mise en situation"),
+        img("calendrier-becheau", "mockup", "Calendrier mural Bécheau – mise en situation"),
         img("calendrier-becheau", "page-2", "Calendrier Bécheau – page 2"),
         img("calendrier-becheau", "page-3", "Calendrier Bécheau – page 3"),
         img("calendrier-becheau", "page-4", "Calendrier Bécheau – page 4"),
@@ -300,9 +302,9 @@
     var nImgs = p.items.filter(function (x) { return x.type === "image"; }).length;
     var nVids = p.items.filter(function (x) { return x.type === "video"; }).length;
     var countLabel = p.countLabel || (nImgs + " visuel" + (nImgs > 1 ? "s" : "") + (nVids ? " · " + nVids + " vidéo" + (nVids > 1 ? "s" : "") : ""));
-    var openLabel = p.flipbooks ? "Ouvrir & feuilleter" : "Voir la galerie";
+    var openLabel = p.flipbooks ? "Ouvrir & feuilleter" : "Voir la galerie";
     card.innerHTML =
-      '<button type="button" class="card-btn" aria-label="Ouvrir le projet ' + esc(p.title) + '">' +
+      '<button type="button" class="card-btn" aria-label="Ouvrir le projet ' + esc(p.title) + '">' +
         '<span class="card-media">' +
           '<img src="' + esc(cover) + '" alt="' + esc(p.title) + '" loading="lazy" decoding="async">' +
           '<span class="card-open">' + openLabel + "</span>" +
@@ -479,7 +481,7 @@
     var total = bk.pages.length;
     var pageDesc = sp.length === 2
       ? ("Pages " + (sp[0] + 1) + "–" + (sp[1] + 1) + " / " + total)
-      : (sp[0] === 0 ? ("Couverture · 1 / " + total) : (sp[0] === total - 1 ? ("4e de couverture · " + total + " / " + total) : ("Page " + (sp[0] + 1) + " / " + total)));
+      : (sp[0] === 0 ? ("Couverture · 1 / " + total) : (sp[0] === total - 1 ? ("4e de couverture · " + total + " / " + total) : ("Page " + (sp[0] + 1) + " / " + total)));
     capEl.textContent = bk.title + " — " + pageDesc;
     counterEl.textContent = (cur.spreadIdx + 1) + " / " + spreads.length;
 
@@ -570,7 +572,24 @@
     else if (el.requestFullscreen) el.requestFullscreen().catch(function () {});
   }
 
+  function bookForGalleryItem() {
+    var p = PROJECTS[cur.p];
+    if (!p.flipbooks || p.flipbooks.length < 2 || cur.mode !== "gallery") return null;
+    var it = p.items[cur.i];
+    if (!it) return null;
+    var file = it.src.split("/").pop();
+    for (var k = 0; k < p.flipbooks.length; k++) {
+      if (file.indexOf(p.flipbooks[k].id + "-") === 0) return k;
+    }
+    return null;
+  }
+
   modeBtn.addEventListener("click", function () {
+    if (cur.mode === "gallery") {
+      var b = bookForGalleryItem();
+      if (b !== null) cur.bookIdx = b;
+      cur.spreadIdx = 0;
+    }
     cur.mode = cur.mode === "flipbook" ? "gallery" : "flipbook";
     updateModeUI();
   });
