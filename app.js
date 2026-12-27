@@ -320,15 +320,6 @@
     grid.appendChild(card);
   });
 
-  /* ---------- clic sur les tuiles de la mosaïque d'accueil ---------- */
-  $$(".mosaic-item[data-project]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var id = btn.dataset.project;
-      var idx = PROJECTS.findIndex(function (p) { return p.id === id; });
-      if (idx !== -1) openLightbox(idx, 0);
-    });
-  });
-
   /* ---------- lightbox + feuilleteur numérique (flipbook) ---------- */
   var lb = $("#lightbox");
   var stage = $("#lb-stage");
@@ -658,4 +649,93 @@
   }
 
   $("#year").textContent = new Date().getFullYear();
+
+  /* ---------- sortie de presse offset feuille à feuille (hero) ---------- */
+  (function () {
+    var press = $("#hero-press");
+    if (!press) return;
+    var sheets = $$(".press-sheet", press);
+    var dots = $$(".press-dot", press);
+    var counter = $(".press-cur", press);
+    var stage = $(".press-stage", press);
+    var n = sheets.length, cur = 0, busy = false, timer = null, hovered = false, focused = false;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var DUR = 650, INTERVAL = 3500;
+
+    function pad(i) { return (i < 9 ? "0" : "") + (i + 1); }
+    function sync() {
+      sheets.forEach(function (s, i) {
+        var on = i === cur;
+        if (on) { s.removeAttribute("tabindex"); s.removeAttribute("aria-hidden"); }
+        else { s.setAttribute("tabindex", "-1"); s.setAttribute("aria-hidden", "true"); }
+      });
+      dots.forEach(function (d, i) { if (i === cur) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
+      counter.textContent = pad(cur);
+    }
+    function go(to, animate) {
+      to = (to + n) % n;
+      if (busy || to === cur) return;
+      var from = sheets[cur], next = sheets[to];
+      var img = next.querySelector("img"); if (img) img.loading = "eager";
+      cur = to;
+      if (!animate || reduce.matches) {
+        from.classList.remove("is-current");
+        next.classList.add("is-current");
+        sync();
+        return;
+      }
+      busy = true;
+      from.classList.remove("is-current");
+      from.classList.add("is-under");
+      next.classList.add("is-entering");
+      void next.offsetWidth;
+      next.classList.add("is-in");
+      sync();
+      var done = false;
+      function finish() {
+        if (done) return; done = true;
+        next.classList.remove("is-entering", "is-in");
+        next.classList.add("is-current");
+        from.classList.remove("is-under");
+        busy = false;
+      }
+      next.addEventListener("transitionend", finish, { once: true });
+      setTimeout(finish, DUR + 200);
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function start() {
+      stop();
+      if (reduce.matches || hovered || focused || document.hidden) return;
+      timer = setInterval(function () {
+        var lb = $("#lightbox");
+        if (lb && !lb.hidden) return;
+        go(cur + 1, true);
+      }, INTERVAL);
+    }
+    function manual(to) { go(to, true); start(); }
+
+    $(".press-next", press).addEventListener("click", function () { manual(cur + 1); });
+    $(".press-prev", press).addEventListener("click", function () { manual(cur - 1); });
+    dots.forEach(function (d) { d.addEventListener("click", function () { manual(+d.dataset.goto); }); });
+    sheets.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (btn !== sheets[cur]) return;
+        var idx = PROJECTS.findIndex(function (p) { return p.id === btn.dataset.project; });
+        if (idx !== -1) openLightbox(idx, 0);
+      });
+    });
+    press.addEventListener("mouseenter", function () { hovered = true; stop(); });
+    press.addEventListener("mouseleave", function () { hovered = false; start(); });
+    press.addEventListener("focusin", function () { focused = true; stop(); });
+    press.addEventListener("focusout", function (e) { if (!press.contains(e.relatedTarget)) { focused = false; start(); } });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else start(); });
+    if (reduce.addEventListener) reduce.addEventListener("change", start);
+    stage.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); manual(cur + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); manual(cur - 1); }
+    });
+    sync();
+    start();
+  })();
+
 })();
