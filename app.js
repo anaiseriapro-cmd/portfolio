@@ -292,6 +292,7 @@
       $$(".card", grid).forEach(function (card) {
         card.hidden = key !== "all" && card.dataset.cat !== key;
       });
+      layoutImpo();
     });
     filters.appendChild(b);
   });
@@ -311,6 +312,7 @@
           '<img src="' + esc(cover) + '" alt="' + esc(p.title) + '" loading="lazy" decoding="async">' +
           '<span class="card-open">' + openLabel + "</span>" +
         "</span>" +
+        '<span class="card-folio" aria-hidden="true">' + pad2(i + 1) + "</span>" +
         '<span class="card-body">' +
           '<span class="card-meta"><span class="pill">' + esc(CATS[p.cat]) + '</span><span class="count">' + esc(countLabel) + "</span></span>" +
           '<span class="card-title">' + esc(p.title) + "</span>" +
@@ -320,6 +322,83 @@
     card.querySelector(".card-btn").addEventListener("click", function () { openLightbox(i, 0); });
     grid.appendChild(card);
   });
+
+
+  function layoutImpo() {
+    var svg = document.querySelector(".impo-guides");
+    if (!svg) return;
+    var cards = $$(".card", grid).filter(function (c) { return !c.hidden; });
+    var box = grid.getBoundingClientRect();
+    var w = Math.max(1, box.width), h = Math.max(1, box.height);
+    svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+    svg.setAttribute("width", w);
+    svg.setAttribute("height", h);
+    var sheet = svg.parentElement.getBoundingClientRect();
+    svg.style.left = (box.left - sheet.left) + "px";
+    svg.style.top = (box.top - sheet.top) + "px";
+    svg.style.width = w + "px";
+    svg.style.height = h + "px";
+    var items = cards.map(function (c) {
+      var r = c.getBoundingClientRect();
+      return { l: r.left - box.left, t: r.top - box.top, r: r.right - box.left, b: r.bottom - box.top };
+    });
+    items.sort(function (a, b) { return a.t - b.t || a.l - b.l; });
+    var rows = [];
+    items.forEach(function (it) {
+      var row = null;
+      for (var k = 0; k < rows.length; k++) if (Math.abs(rows[k].t - it.t) < 12) row = rows[k];
+      if (!row) { row = { t: it.t, items: [] }; rows.push(row); }
+      row.items.push(it);
+    });
+    rows.forEach(function (row) { row.items.sort(function (a, b) { return a.l - b.l; }); });
+    var lines = [];
+    var verts = [];
+    rows.forEach(function (row) {
+      for (var i = 0; i < row.items.length - 1; i++) {
+        var a = row.items[i], b = row.items[i + 1];
+        var x = (a.r + b.l) / 2;
+        var y1 = Math.min(a.t, b.t);
+        var y2 = Math.max(a.b, b.b);
+        verts.push({ x: x, y1: y1, y2: y2 });
+        lines.push('<line x1="' + x.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="rgba(17,19,24,.28)" stroke-width="1" stroke-dasharray="3 4"/>');
+      }
+    });
+    var hors = [];
+    for (var ri = 0; ri < rows.length - 1; ri++) {
+      var up = rows[ri].items, dn = rows[ri + 1].items;
+      var y = (Math.max.apply(null, up.map(function (c) { return c.b; })) + Math.min.apply(null, dn.map(function (c) { return c.t; }))) / 2;
+      var segs = [];
+      dn.forEach(function (d) {
+        var above = up.some(function (u) { return Math.min(u.r, d.r) - Math.max(u.l, d.l) > 8; });
+        if (above) segs.push({ x1: d.l, x2: d.r });
+      });
+      segs.sort(function (a, b) { return a.x1 - b.x1; });
+      var merged = [];
+      segs.forEach(function (sg) {
+        var last = merged[merged.length - 1];
+        if (last && sg.x1 - last.x2 < 48) last.x2 = Math.max(last.x2, sg.x2);
+        else merged.push({ x1: sg.x1, x2: sg.x2 });
+      });
+      merged.forEach(function (sg) {
+        hors.push({ y: y, x1: sg.x1, x2: sg.x2 });
+        lines.push('<line x1="' + sg.x1.toFixed(1) + '" y1="' + y.toFixed(1) + '" x2="' + sg.x2.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="rgba(17,19,24,.28)" stroke-width="1" stroke-dasharray="3 4"/>');
+      });
+    }
+    verts.forEach(function (v) {
+      hors.forEach(function (hh) {
+        if (v.x < hh.x1 - 2 || v.x > hh.x2 + 2) return;
+        if (hh.y < v.y1 - 28 || hh.y > v.y2 + 28) return;
+        var g = 3, L = 7;
+        var x = v.x, y = hh.y;
+        lines.push('<path d="M' + (x - g - L).toFixed(1) + ' ' + y.toFixed(1) + 'H' + (x - g).toFixed(1) + 'M' + (x + g).toFixed(1) + ' ' + y.toFixed(1) + 'H' + (x + g + L).toFixed(1) + 'M' + x.toFixed(1) + ' ' + (y - g - L).toFixed(1) + 'V' + (y - g).toFixed(1) + 'M' + x.toFixed(1) + ' ' + (y + g).toFixed(1) + 'V' + (y + g + L).toFixed(1) + '" fill="none" stroke="rgba(17,19,24,.55)" stroke-width="1"/>');
+      });
+    });
+    svg.innerHTML = lines.join("");
+  }
+  layoutImpo();
+  if (window.ResizeObserver) new ResizeObserver(function () { layoutImpo(); }).observe(grid);
+  window.addEventListener("resize", layoutImpo);
+  window.addEventListener("load", layoutImpo);
 
   /* ---------- lightbox + feuilleteur numérique (flipbook) ---------- */
   var lb = $("#lightbox");
