@@ -790,12 +790,12 @@ body { background: var(--bg); }
 /* ---- titre hero : annotations BAT jaune / cyan / magenta ---- */
 .hero h1 .h1-mark {
   position: relative; display: inline-block; isolation: isolate; z-index: 0;
-  color: #111318; padding: .04em .16em .06em .14em; margin-left: -.04em;
+  color: #FAF8F4; padding: .04em .16em .06em .14em; margin-left: -.04em;
 }
 .hero h1 .h1-mark::before {
   content: ""; position: absolute; z-index: -1; pointer-events: none;
-  left: -.02em; right: -.01em; top: .14em; bottom: .02em;
-  background: #FFD400;
+  left: -.02em; right: -.01em; top: .48em; bottom: -.02em;
+  background: rgba(255, 212, 0, 0.34);
   transform: skewX(-7deg) rotate(-0.6deg);
   border-radius: .04em .12em .05em .1em;
   clip-path: polygon(1.2% 8%, 99.2% 0%, 100% 90%, 0% 100%);
