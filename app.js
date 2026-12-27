@@ -25,7 +25,7 @@
   var PROJECTS = [
     {
       id: "ns-chiro", cat: "identite", title: "Identité visuelle – Cabinet NS Chiro",
-      cover: "assets/img/ns-chiro/identite-ns-chiro-montage-thumb.jpg",
+      cover: "assets/img/ns-chiro/identite-ns-chiro-montage-thumb.jpg?v=20261227-1",
       caption: "Création du logo, de la carte de visite, du dépliant 20 × 20 cm et de la vitrophanie d'un cabinet de chiropraxie.",
       context: "Éditions Résiac", role: "Conception graphique, déclinaisons et préparation des fichiers d'impression",
       deliverables: "Logo, carte de visite, dépliant 20 × 20 cm, vitrophanie de devanture",
@@ -47,7 +47,7 @@
       caption: "Création de couvertures et mise en page intérieure d'ouvrages. Chaque ouvrage filmé est suivi de sa vidéo de feuilletage page après page.",
       context: "Éditions Résiac", role: "Création de couvertures, mise en page intérieure, suivi de fabrication",
       deliverables: "Couvertures, mises en situation, 6 vidéos de feuilletage",
-      cover: "assets/img/livres-resiac/trio-livres-resiac-thumb.jpg",
+      cover: "assets/img/livres-resiac/trio-livres-resiac-thumb.jpg?v=20261227-1",
       countLabel: "12 ouvrages · 6 vidéos",
       items: [
         img("livres-resiac", "mockup-kerizinen", "Kérizinen – couverture"),
@@ -75,7 +75,7 @@
       caption: "Mise en page de catalogues produits saisonniers et mensuels, du mensuel « Le Sourire de Marie » et d'un 4-pages déstockage (feuilleteur numérique interactif inclus).",
       context: "Éditions Résiac", role: "Mise en page PAO, photogravure, imposition, préparation prépresse et BAT",
       deliverables: "5 catalogues complets (feuilleteur interactif), mensuel « Le Sourire de Marie », 4-pages commercial",
-      cover: "assets/img/catalogues-resiac/eventail-catalogues-blanc-thumb.jpg",
+      cover: "assets/img/catalogues-resiac/eventail-catalogues-blanc-thumb.jpg?v=20261227-1",
       defaultMode: "flipbook",
       countLabel: "5 catalogues + mensuel · feuilleteur",
       flipbooks: [
@@ -177,7 +177,7 @@
     },
     {
       id: "planete-wok", cat: "print", title: "Carte de restaurant – Planète Wok",
-      cover: "assets/img/planete-wok/spread-4-5-thumb.jpg",
+      cover: "assets/img/planete-wok/spread-4-5-thumb.jpg?v=20261227-1",
       caption: "Mise en page complète d'une carte de restaurant 8 pages (couverture, doubles pages intérieures en vis-à-vis et 4e de couverture), consultable en feuilleteur interactif.",
       context: "Support de communication restaurant", role: "Mise en page, hiérarchie typographique et préparation impression",
       deliverables: "Carte 8 pages (doubles pages ouvertes + feuilleteur)",
