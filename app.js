@@ -25,6 +25,7 @@
   var PROJECTS = [
     {
       id: "ns-chiro", cat: "identite", title: "Identité visuelle – Cabinet NS Chiro",
+      cover: "assets/img/ns-chiro/logo-seul-thumb.jpg",
       caption: "Création du logo, de la carte de visite, du dépliant 20 × 20 cm et de la vitrophanie d'un cabinet de chiropraxie.",
       context: "Éditions Résiac", role: "Conception graphique, déclinaisons et préparation des fichiers d'impression",
       deliverables: "Logo, carte de visite, dépliant 20 × 20 cm, vitrophanie de devanture",
