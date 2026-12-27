@@ -25,7 +25,7 @@
   var PROJECTS = [
     {
       id: "ns-chiro", cat: "identite", title: "Identité visuelle – Cabinet NS Chiro",
-      cover: "assets/img/ns-chiro/logo-seul-thumb.jpg",
+      cover: "assets/img/ns-chiro/identite-ns-chiro-montage-thumb.jpg",
       caption: "Création du logo, de la carte de visite, du dépliant 20 × 20 cm et de la vitrophanie d'un cabinet de chiropraxie.",
       context: "Éditions Résiac", role: "Conception graphique, déclinaisons et préparation des fichiers d'impression",
       deliverables: "Logo, carte de visite, dépliant 20 × 20 cm, vitrophanie de devanture",
@@ -177,6 +177,7 @@
     },
     {
       id: "planete-wok", cat: "print", title: "Carte de restaurant – Planète Wok",
+      cover: "assets/img/planete-wok/spread-4-5-thumb.jpg",
       caption: "Mise en page complète d'une carte de restaurant 8 pages (couverture, doubles pages intérieures en vis-à-vis et 4e de couverture), consultable en feuilleteur interactif.",
       context: "Support de communication restaurant", role: "Mise en page, hiérarchie typographique et préparation impression",
       deliverables: "Carte 8 pages (doubles pages ouvertes + feuilleteur)",
@@ -650,57 +651,83 @@
 
   $("#year").textContent = new Date().getFullYear();
 
-  /* ---------- sortie de presse offset feuille à feuille (hero) ---------- */
+
+  /* ---------- sortie de presse offset feuille à feuille (hero) : pile physique ---------- */
   (function () {
     var press = $("#hero-press");
     if (!press) return;
-    var sheets = $$(".press-sheet", press);
+    var templates = $$(".press-templates .press-sheet", press);
+    var sheetsBox = $("#press-sheets", press);
     var dots = $$(".press-dot", press);
     var counter = $(".press-cur", press);
     var stage = $(".press-stage", press);
-    var n = sheets.length, cur = 0, busy = false, timer = null, hovered = false, focused = false;
+    var n = templates.length, cur = 0, busy = false, timer = null, hovered = false, focused = false;
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    var DUR = 650, INTERVAL = 3500;
+    var DUR = 720, INTERVAL = 3500, KEEP = 6, delivered = 0;
+    var pile = [];
+    /* décalage et micro-rotation par profondeur (0 = feuille du dessus, bien droite) */
+    var OFF = [[0, 0, 0], [2, 2, 0.8], [-2, 4, -1.1], [3, 6, 0.6], [-3, 8, -0.9], [2, 10, 1.2], [-2, 12, -0.7]];
 
     function pad(i) { return (i < 9 ? "0" : "") + (i + 1); }
-    function sync() {
-      sheets.forEach(function (s, i) {
-        var on = i === cur;
-        if (on) { s.removeAttribute("tabindex"); s.removeAttribute("aria-hidden"); }
-        else { s.setAttribute("tabindex", "-1"); s.setAttribute("aria-hidden", "true"); }
+    function place(el, depth) {
+      var o = OFF[Math.min(depth, OFF.length - 1)];
+      var sign = (el._k % 2) ? -1 : 1;
+      el.style.setProperty("--dx", (depth ? o[0] * sign : 0) + "px");
+      el.style.setProperty("--dy", o[1] + "px");
+      el.style.setProperty("--rot", (depth ? o[2] * sign : 0) + "deg");
+      el.style.setProperty("--z", String(20 - depth));
+    }
+    function mark(el, top) {
+      el.classList.toggle("is-top", top);
+      if (top) { el.removeAttribute("tabindex"); el.removeAttribute("aria-hidden"); el.style.pointerEvents = ""; }
+      else { el.setAttribute("tabindex", "-1"); el.setAttribute("aria-hidden", "true"); }
+    }
+    function relayout() {
+      var len = pile.length;
+      pile.forEach(function (el, i) {
+        var depth = len - 1 - i;
+        place(el, depth);
+        mark(el, depth === 0);
       });
+      while (pile.length > KEEP) { var old = pile.shift(); old.remove(); }
+    }
+    function syncDots() {
       dots.forEach(function (d, i) { if (i === cur) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
       counter.textContent = pad(cur);
     }
-    function go(to, animate) {
-      to = (to + n) % n;
-      if (busy || to === cur) return;
-      var from = sheets[cur], next = sheets[to];
-      var img = next.querySelector("img"); if (img) img.loading = "eager";
-      cur = to;
-      if (!animate || reduce.matches) {
-        from.classList.remove("is-current");
-        next.classList.add("is-current");
-        sync();
-        return;
-      }
+    function make(i) {
+      var el = templates[i].cloneNode(true);
+      el.classList.remove("is-current", "is-under", "is-entering", "is-in");
+      el._k = delivered++;
+      var img = el.querySelector("img"); if (img) { img.loading = "eager"; img.removeAttribute("fetchpriority"); }
+      return el;
+    }
+    function deliver(i, animate) {
+      var el = make(i);
+      pile.push(el);
+      sheetsBox.appendChild(el);
+      relayout();
+      if (!animate || reduce.matches) return;
       busy = true;
-      from.classList.remove("is-current");
-      from.classList.add("is-under");
-      next.classList.add("is-entering");
-      void next.offsetWidth;
-      next.classList.add("is-in");
-      sync();
+      el.classList.add("is-flying");
+      void el.offsetWidth;
+      el.classList.add("is-in");
       var done = false;
-      function finish() {
+      function finish(ev) {
+        if (ev && ev.target !== el) return;
         if (done) return; done = true;
-        next.classList.remove("is-entering", "is-in");
-        next.classList.add("is-current");
-        from.classList.remove("is-under");
+        el.classList.remove("is-flying", "is-in");
         busy = false;
       }
-      next.addEventListener("transitionend", finish, { once: true });
-      setTimeout(finish, DUR + 200);
+      el.addEventListener("transitionend", finish);
+      setTimeout(finish, DUR + 250);
+    }
+    function go(to) {
+      to = (to + n) % n;
+      if (busy || to === cur) return;
+      cur = to;
+      syncDots();
+      deliver(to, true);
     }
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
     function start() {
@@ -709,20 +736,19 @@
       timer = setInterval(function () {
         var lb = $("#lightbox");
         if (lb && !lb.hidden) return;
-        go(cur + 1, true);
+        go(cur + 1);
       }, INTERVAL);
     }
-    function manual(to) { go(to, true); start(); }
+    function manual(to) { go(to); start(); }
 
     $(".press-next", press).addEventListener("click", function () { manual(cur + 1); });
     $(".press-prev", press).addEventListener("click", function () { manual(cur - 1); });
     dots.forEach(function (d) { d.addEventListener("click", function () { manual(+d.dataset.goto); }); });
-    sheets.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        if (btn !== sheets[cur]) return;
-        var idx = PROJECTS.findIndex(function (p) { return p.id === btn.dataset.project; });
-        if (idx !== -1) openLightbox(idx, 0);
-      });
+    sheetsBox.addEventListener("click", function (e) {
+      var btn = e.target.closest(".press-sheet");
+      if (!btn || !btn.classList.contains("is-top")) return;
+      var idx = PROJECTS.findIndex(function (p) { return p.id === btn.dataset.project; });
+      if (idx !== -1) openLightbox(idx, 0);
     });
     press.addEventListener("mouseenter", function () { hovered = true; stop(); });
     press.addEventListener("mouseleave", function () { hovered = false; start(); });
@@ -734,7 +760,8 @@
       if (e.key === "ArrowRight") { e.preventDefault(); manual(cur + 1); }
       if (e.key === "ArrowLeft") { e.preventDefault(); manual(cur - 1); }
     });
-    sync();
+    deliver(0, false);
+    syncDots();
     start();
   })();
 
