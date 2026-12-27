@@ -661,8 +661,7 @@
     var dots = $$(".press-dot", press);
     var counter = $(".press-cur", press);
     var stage = $(".press-stage", press);
-    var n = templates.length, cur = 0, busy = false, timer = null, hovered = false, focused = false;
-    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var n = templates.length, cur = 0, busy = false, timer = null, hovered = false, focused = false, userPaused = false;
     var fineHover = window.matchMedia("(hover: hover) and (pointer: fine)");
     var DUR = 850, FIRST = 1800, INTERVAL = 3200, KEEP = 6, delivered = 0;
     var started = false;
@@ -709,7 +708,7 @@
       pile.push(el);
       sheetsBox.appendChild(el);
       relayout();
-      if (!animate || reduce.matches) return;
+      if (!animate) return;
       busy = true;
       el.classList.add("is-flying");
       void el.offsetWidth;
@@ -738,10 +737,10 @@
     }
     function schedule(delay) {
       stop();
-      if (reduce.matches || hovered || focused || document.hidden) return;
+      if (userPaused || hovered || focused || document.hidden) return;
       timer = setTimeout(function tick() {
         timer = null;
-        if (reduce.matches || hovered || focused || document.hidden) return;
+        if (userPaused || hovered || focused || document.hidden) return;
         if (!lightboxOpen() && !busy) go(cur + 1);
         timer = setTimeout(tick, INTERVAL);
       }, delay);
@@ -761,14 +760,33 @@
       var idx = PROJECTS.findIndex(function (p) { return p.id === btn.dataset.project; });
       if (idx !== -1) openLightbox(idx, 0);
     });
-    press.addEventListener("mouseenter", function () {
+    sheetsBox.addEventListener("mouseenter", function () {
       if (!fineHover.matches) return;
       hovered = true; stop();
     });
-    press.addEventListener("mouseleave", function () {
+    sheetsBox.addEventListener("mouseleave", function () {
       if (!hovered) return;
       hovered = false; start();
     });
+    var toggle = $(".press-toggle", press);
+    function syncToggle() {
+      if (!toggle) return;
+      toggle.setAttribute("aria-pressed", userPaused ? "true" : "false");
+      toggle.setAttribute("aria-label", userPaused ? "Reprendre le défilement" : "Mettre en pause le défilement");
+      toggle.classList.toggle("is-paused", userPaused);
+    }
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        userPaused = !userPaused;
+        syncToggle();
+        if (userPaused) stop();
+        else {
+          if (document.activeElement === toggle) focused = false;
+          start();
+        }
+      });
+      syncToggle();
+    }
     press.addEventListener("focusin", function (e) {
       var kb = false;
       try { kb = e.target.matches(":focus-visible"); } catch (err) { kb = false; }
@@ -779,7 +797,6 @@
       if (!press.contains(e.relatedTarget)) { focused = false; start(); }
     });
     document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else start(); });
-    if (reduce.addEventListener) reduce.addEventListener("change", start);
     stage.addEventListener("keydown", function (e) {
       if (e.key === "ArrowRight") { e.preventDefault(); manual(cur + 1); }
       if (e.key === "ArrowLeft") { e.preventDefault(); manual(cur - 1); }
