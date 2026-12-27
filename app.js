@@ -47,7 +47,7 @@
       caption: "Création de couvertures et mise en page intérieure d'ouvrages. Chaque ouvrage filmé est suivi de sa vidéo de feuilletage page après page.",
       context: "Éditions Résiac", role: "Création de couvertures, mise en page intérieure, suivi de fabrication",
       deliverables: "Couvertures, mises en situation, 6 vidéos de feuilletage",
-      cover: "assets/img/livres-resiac/mockup-kerizinen-thumb.jpg",
+      cover: "assets/img/livres-resiac/trio-livres-resiac-thumb.jpg",
       countLabel: "12 ouvrages · 6 vidéos",
       items: [
         img("livres-resiac", "mockup-kerizinen", "Kérizinen – couverture"),
@@ -75,7 +75,7 @@
       caption: "Mise en page de catalogues produits saisonniers et mensuels, du mensuel « Le Sourire de Marie » et d'un 4-pages déstockage (feuilleteur numérique interactif inclus).",
       context: "Éditions Résiac", role: "Mise en page PAO, photogravure, imposition, préparation prépresse et BAT",
       deliverables: "5 catalogues complets (feuilleteur interactif), mensuel « Le Sourire de Marie », 4-pages commercial",
-      cover: "assets/img/catalogues-resiac/eventail-catalogues-thumb.jpg",
+      cover: "assets/img/catalogues-resiac/eventail-catalogues-blanc-thumb.jpg",
       defaultMode: "flipbook",
       countLabel: "5 catalogues + mensuel · feuilleteur",
       flipbooks: [
@@ -663,7 +663,9 @@
     var stage = $(".press-stage", press);
     var n = templates.length, cur = 0, busy = false, timer = null, hovered = false, focused = false;
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    var DUR = 720, INTERVAL = 3500, KEEP = 6, delivered = 0;
+    var fineHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+    var DUR = 850, FIRST = 1800, INTERVAL = 3200, KEEP = 6, delivered = 0;
+    var started = false;
     var pile = [];
     /* décalage et micro-rotation par profondeur (0 = feuille du dessus, bien droite) */
     var OFF = [[0, 0, 0], [2, 2, 0.8], [-2, 4, -1.1], [3, 6, 0.6], [-3, 8, -0.9], [2, 10, 1.2], [-2, 12, -0.7]];
@@ -729,15 +731,24 @@
       syncDots();
       deliver(to, true);
     }
-    function stop() { if (timer) { clearInterval(timer); timer = null; } }
-    function start() {
+    function stop() { if (timer) { clearTimeout(timer); timer = null; } }
+    function lightboxOpen() {
+      var lb = $("#lightbox");
+      return !!(lb && !lb.hidden);
+    }
+    function schedule(delay) {
       stop();
       if (reduce.matches || hovered || focused || document.hidden) return;
-      timer = setInterval(function () {
-        var lb = $("#lightbox");
-        if (lb && !lb.hidden) return;
-        go(cur + 1);
-      }, INTERVAL);
+      timer = setTimeout(function tick() {
+        timer = null;
+        if (reduce.matches || hovered || focused || document.hidden) return;
+        if (!lightboxOpen() && !busy) go(cur + 1);
+        timer = setTimeout(tick, INTERVAL);
+      }, delay);
+    }
+    function start() {
+      schedule(started ? INTERVAL : FIRST);
+      started = true;
     }
     function manual(to) { go(to); start(); }
 
@@ -750,10 +761,23 @@
       var idx = PROJECTS.findIndex(function (p) { return p.id === btn.dataset.project; });
       if (idx !== -1) openLightbox(idx, 0);
     });
-    press.addEventListener("mouseenter", function () { hovered = true; stop(); });
-    press.addEventListener("mouseleave", function () { hovered = false; start(); });
-    press.addEventListener("focusin", function () { focused = true; stop(); });
-    press.addEventListener("focusout", function (e) { if (!press.contains(e.relatedTarget)) { focused = false; start(); } });
+    press.addEventListener("mouseenter", function () {
+      if (!fineHover.matches) return;
+      hovered = true; stop();
+    });
+    press.addEventListener("mouseleave", function () {
+      if (!hovered) return;
+      hovered = false; start();
+    });
+    press.addEventListener("focusin", function (e) {
+      var kb = false;
+      try { kb = e.target.matches(":focus-visible"); } catch (err) { kb = false; }
+      if (!kb) return;
+      focused = true; stop();
+    });
+    press.addEventListener("focusout", function (e) {
+      if (!press.contains(e.relatedTarget)) { focused = false; start(); }
+    });
     document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else start(); });
     if (reduce.addEventListener) reduce.addEventListener("change", start);
     stage.addEventListener("keydown", function (e) {
