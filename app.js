@@ -631,6 +631,12 @@
     tx = null;
   }, { passive: true });
 
+  /* ---------- header : bascule au défilement ---------- */
+  var siteHeader = $(".site-header");
+  function syncHeader() { siteHeader.classList.toggle("is-scrolled", window.scrollY > 24); }
+  syncHeader();
+  window.addEventListener("scroll", syncHeader, { passive: true });
+
   /* ---------- navigation mobile ---------- */
   var navToggle = $("#nav-toggle");
   var nav = $("#nav");
