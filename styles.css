@@ -387,13 +387,18 @@ h1, h2, h3, h4, .card-title, .pillar-title, .about-highlight-title { text-wrap: 
 .hero-reg { position: absolute; z-index: -1; pointer-events: none; color: var(--paper-light); opacity: .07; width: clamp(420px, 46vw, 720px); height: auto; left: -6%; top: 50%; transform: translateY(-50%); }
 .hero .eyebrow { color: #00AEEF; }
 .hero h1 { color: var(--paper-light); }
-.hero h1 em { color: #FFFFFF; }
+.hero h1 em { color: var(--cyan); }
 .hero .hero-lead { color: rgba(247,244,238,.82); }
 .hero .btn-primary { background: var(--magenta); border-color: var(--magenta); color: #fff; box-shadow: 0 14px 30px -16px rgba(230,0,126,.55); }
 .hero .btn-primary:hover { background: var(--magenta); border-color: var(--magenta); }
 .hero .btn-ghost { color: var(--paper-light); border-color: rgba(247,244,238,.45); }
 .hero .btn-ghost:hover { background: var(--paper-light); border-color: var(--paper-light); color: var(--ink-night); }
-.hero .hero-tags-row li { color: rgba(247,244,238,.78); border-bottom-color: rgba(247,244,238,.22); }
+.hero .hero-tags-row li { color: rgba(247,244,238,.78); border-bottom: 2px solid rgba(247,244,238,.22); }
+.hero .hero-tags-row:first-child li:nth-child(1),
+.hero .hero-tags-row:first-child li:nth-child(3) { border-bottom-color: var(--cyan); }
+.hero .hero-tags-row:first-child li:nth-child(2) { border-bottom-color: var(--magenta); }
+.hero .hero-tags-row:last-child li:nth-child(1) { border-bottom-color: var(--yellow); }
+.hero .hero-tags-row:last-child li:nth-child(2) { border-bottom-color: #FAF8F4; }
 .hero-mosaic figcaption { color: rgba(247,244,238,.74); }
 .hero-visual::before, .hero-mosaic::before { display: none; }
 .mosaic-item { border-color: rgba(247,244,238,.14); box-shadow: 0 18px 36px -20px rgba(0,0,0,.7); }
@@ -485,8 +490,8 @@ body { background: var(--bg); }
 }
 .hero .eyebrow { color: var(--cyan); }
 .hero h1 em {
-  font-style: normal; color: #FFFFFF;
-  text-shadow: -1.5px -1.5px 0 var(--cyan), 1.5px 1.5px 0 var(--magenta);
+  font-style: normal; color: var(--cyan);
+  text-shadow: none;
 }
 .hero .btn-primary {
   background: var(--magenta); border-color: var(--magenta); color: #fff;
