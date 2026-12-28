@@ -1451,3 +1451,9 @@ body { background: var(--bg); }
     animation: stabiloLoop 5.8s cubic-bezier(.45, .05, .25, 1) infinite !important;
   }
 }
+
+/* respiration verticale du hero desktop */
+@media (min-width: 1101px) {
+  .hero { padding-top: 48px; }
+  .hero .hero-inner { padding-bottom: 48px; }
+}
