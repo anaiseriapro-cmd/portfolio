@@ -10,7 +10,13 @@
   };
 
   function img(dir, name, caption) {
-    return { type: "image", src: "assets/img/" + dir + "/" + name + ".jpg", thumb: "assets/img/" + dir + "/" + name + "-thumb.jpg", caption: caption };
+    var bust = "";
+    if ((dir === "catalogues-resiac" && (name === "quatre-pages-destockage" || name === "le-sourire-de-marie")) ||
+        (dir === "vehicules-lapierre" && name === "maquette-2") ||
+        (dir === "carterie-petits-imprimes" && (name === "carterie" || name === "livrets-broches"))) {
+      bust = "?v=20261228-5";
+    }
+    return { type: "image", src: "assets/img/" + dir + "/" + name + ".jpg" + bust, thumb: "assets/img/" + dir + "/" + name + "-thumb.jpg" + bust, caption: caption };
   }
   function vid(name, caption) {
     return { type: "video", src: "assets/video/" + name + ".mp4", poster: "assets/video/" + name + "-poster.jpg", thumb: "assets/video/" + name + "-poster.jpg", caption: caption };
@@ -284,9 +290,10 @@
     b.innerHTML = esc(catLabels[key]) + ' <span class="filter-n">' + count + "</span>";
     b.addEventListener("click", function () {
       $$(".filter", filters).forEach(function (x) { x.classList.toggle("is-active", x === b); });
-      $$(".card", grid).forEach(function (card) {
+      $$(".card", document.getElementById("imposition")).forEach(function (card) {
         card.hidden = key !== "all" && card.dataset.cat !== key;
       });
+      distributeSheets();
       layoutImpo();
     });
     filters.appendChild(b);
@@ -390,8 +397,95 @@
     });
     svg.innerHTML = lines.join("");
   }
+  function distributeSheets() {
+    var recto = document.getElementById("grid");
+    var verso = document.getElementById("grid-verso");
+    var versoUnit = document.querySelector(".impo-verso");
+    if (!recto || !verso || !versoUnit) return;
+    var cards = $$(".card", document.getElementById("imposition"));
+    cards.sort(function (a, b) {
+      return Number(a.querySelector(".card-folio").textContent) - Number(b.querySelector(".card-folio").textContent);
+    });
+    var visible = cards.filter(function (c) { return !c.hidden; });
+    visible.forEach(function (card, i) {
+      var target = (visible.length > 6 && i >= 6) ? verso : recto;
+      if (card.parentElement !== target) target.appendChild(card);
+    });
+    cards.filter(function (c) { return c.hidden; }).forEach(function (card) {
+      if (card.parentElement !== recto) recto.appendChild(card);
+    });
+    versoUnit.hidden = visible.length <= 6;
+  }
+
+  function layoutOne(svg) {
+    if (!svg) return;
+    var sheet = svg.parentElement;
+    var gridEl = sheet.querySelector(".grid");
+    var cards = $$(".card", gridEl).filter(function (c) { return !c.hidden; });
+    var box = gridEl.getBoundingClientRect();
+    var w = Math.max(1, box.width), h = Math.max(1, box.height);
+    svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+    svg.setAttribute("width", w);
+    svg.setAttribute("height", h);
+    var sheetBox = sheet.getBoundingClientRect();
+    svg.style.left = (box.left - sheetBox.left) + "px";
+    svg.style.top = (box.top - sheetBox.top) + "px";
+    svg.style.width = w + "px";
+    svg.style.height = h + "px";
+    var items = cards.map(function (c) {
+      var r = c.getBoundingClientRect();
+      return { l: r.left - box.left, t: r.top - box.top, r: r.right - box.left, b: r.bottom - box.top };
+    });
+    items.sort(function (a, b) { return a.t - b.t || a.l - b.l; });
+    var rows = [];
+    items.forEach(function (it) {
+      var row = null;
+      for (var k = 0; k < rows.length; k++) if (Math.abs(rows[k].t - it.t) < 12) row = rows[k];
+      if (!row) { row = { t: it.t, items: [] }; rows.push(row); }
+      row.items.push(it);
+    });
+    rows.forEach(function (row) { row.items.sort(function (a, b) { return a.l - b.l; }); });
+    var lines = [];
+    rows.forEach(function (row) {
+      for (var i = 0; i < row.items.length - 1; i++) {
+        var a = row.items[i], b = row.items[i + 1];
+        var x = (a.r + b.l) / 2;
+        var y1 = Math.min(a.t, b.t);
+        var y2 = Math.max(a.b, b.b);
+        lines.push('<line x1="' + x.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="rgba(17,19,24,.22)" stroke-width="1" stroke-dasharray="2 5"/>');
+      }
+    });
+    if (rows.length > 1) {
+      for (var ri = 0; ri < rows.length - 1; ri++) {
+        var up = rows[ri].items, dn = rows[ri + 1].items;
+        var y = (Math.max.apply(null, up.map(function (c) { return c.b; })) + Math.min.apply(null, dn.map(function (c) { return c.t; }))) / 2;
+        var x1 = Math.min.apply(null, up.concat(dn).map(function (c) { return c.l; }));
+        var x2 = Math.max.apply(null, up.concat(dn).map(function (c) { return c.r; }));
+        lines.push('<line x1="' + x1.toFixed(1) + '" y1="' + y.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="rgba(17,19,24,.55)" stroke-width="1.15"/>');
+        var cols = [];
+        up.concat(dn).forEach(function (c) {
+          var cx = (c.l + c.r) / 2;
+          if (!cols.some(function (v) { return Math.abs(v - cx) < 12; })) cols.push(cx);
+        });
+        cols.forEach(function (cx) {
+          var green = "#2E8B57";
+          var bar = 9, stem = 8, gap = 5;
+          // ⊥ above fold
+          lines.push('<path d="M' + (cx - bar).toFixed(1) + ' ' + (y - gap).toFixed(1) + 'H' + (cx + bar).toFixed(1) + 'M' + cx.toFixed(1) + ' ' + (y - gap - stem).toFixed(1) + 'V' + (y - gap).toFixed(1) + '" fill="none" stroke="' + green + '" stroke-width="1.15"/>');
+          // ⊤ below fold
+          lines.push('<path d="M' + (cx - bar).toFixed(1) + ' ' + (y + gap).toFixed(1) + 'H' + (cx + bar).toFixed(1) + 'M' + cx.toFixed(1) + ' ' + (y + gap).toFixed(1) + 'V' + (y + gap + stem).toFixed(1) + '" fill="none" stroke="' + green + '" stroke-width="1.15"/>');
+        });
+      }
+    }
+    svg.innerHTML = lines.join("");
+  }
+
+  function layoutImpo() {
+    distributeSheets();
+    $$(".impo-guides").forEach(layoutOne);
+  }
   layoutImpo();
-  if (window.ResizeObserver) new ResizeObserver(function () { layoutImpo(); }).observe(grid);
+  if (window.ResizeObserver) new ResizeObserver(function () { layoutImpo(); }).observe(document.getElementById("imposition"));
   window.addEventListener("resize", layoutImpo);
   window.addEventListener("load", layoutImpo);
 

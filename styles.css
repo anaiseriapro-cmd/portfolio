@@ -943,3 +943,141 @@ body { background: var(--bg); }
   #portfolio .card-meta { flex-wrap: wrap; row-gap: 3px; align-content: flex-start; min-height: 2.5em; }
   #portfolio .count { margin-left: auto; }
 }
+
+
+/* ---- traits de coupe séparés (jamais de L fermé) ---- */
+.hero-frame { background: none; }
+.hero-frame::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  --crop: rgba(250,248,244,.55);
+  --cl: 16px;
+  --cg: 5px;
+  inset: calc(-1 * (var(--cl) + var(--cg)));
+  background:
+    linear-gradient(var(--crop), var(--crop)) left calc(var(--cl) + var(--cg)) top 0 / 1px var(--cl) no-repeat,
+    linear-gradient(var(--crop), var(--crop)) left 0 top calc(var(--cl) + var(--cg)) / var(--cl) 1px no-repeat,
+    linear-gradient(var(--crop), var(--crop)) right calc(var(--cl) + var(--cg)) top 0 / 1px var(--cl) no-repeat,
+    linear-gradient(var(--crop), var(--crop)) right 0 top calc(var(--cl) + var(--cg)) / var(--cl) 1px no-repeat,
+    linear-gradient(var(--crop), var(--crop)) left calc(var(--cl) + var(--cg)) bottom 0 / 1px var(--cl) no-repeat,
+    linear-gradient(var(--crop), var(--crop)) left 0 bottom calc(var(--cl) + var(--cg)) / var(--cl) 1px no-repeat,
+    linear-gradient(var(--crop), var(--crop)) right calc(var(--cl) + var(--cg)) bottom 0 / 1px var(--cl) no-repeat,
+    linear-gradient(var(--crop), var(--crop)) right 0 bottom calc(var(--cl) + var(--cg)) / var(--cl) 1px no-repeat;
+}
+
+.mosaic::before, .about-photo::after {
+  --cg: 5px;
+  inset: calc(-1 * (var(--cl) + var(--cg)));
+  background:
+    linear-gradient(var(--crop), var(--crop)) left calc(var(--cl) + var(--cg)) top 0 / 1px var(--cl) no-repeat,
+    linear-gradient(var(--crop), var(--crop)) left 0 top calc(var(--cl) + var(--cg)) / var(--cl) 1px no-repeat,
+    linear-gradient(var(--crop), var(--crop)) right calc(var(--cl) + var(--cg)) top 0 / 1px var(--cl) no-repeat,
+    linear-gradient(var(--crop), var(--crop)) right 0 top calc(var(--cl) + var(--cg)) / var(--cl) 1px no-repeat,
+    linear-gradient(var(--crop), var(--crop)) left calc(var(--cl) + var(--cg)) bottom 0 / 1px var(--cl) no-repeat,
+    linear-gradient(var(--crop), var(--crop)) left 0 bottom calc(var(--cl) + var(--cg)) / var(--cl) 1px no-repeat,
+    linear-gradient(var(--crop), var(--crop)) right calc(var(--cl) + var(--cg)) bottom 0 / 1px var(--cl) no-repeat,
+    linear-gradient(var(--crop), var(--crop)) right 0 bottom calc(var(--cl) + var(--cg)) / var(--cl) 1px no-repeat;
+}
+
+.card::after {
+  --cl: 12px;
+  --cg: 5px;
+  inset: calc(-1 * (var(--cl) + var(--cg)));
+  background:
+    linear-gradient(var(--cat), var(--cat)) left calc(var(--cl) + var(--cg)) top 0 / 1px var(--cl) no-repeat,
+    linear-gradient(var(--cat), var(--cat)) left 0 top calc(var(--cl) + var(--cg)) / var(--cl) 1px no-repeat,
+    linear-gradient(var(--cat), var(--cat)) right calc(var(--cl) + var(--cg)) top 0 / 1px var(--cl) no-repeat,
+    linear-gradient(var(--cat), var(--cat)) right 0 top calc(var(--cl) + var(--cg)) / var(--cl) 1px no-repeat,
+    linear-gradient(var(--cat), var(--cat)) left calc(var(--cl) + var(--cg)) bottom 0 / 1px var(--cl) no-repeat,
+    linear-gradient(var(--cat), var(--cat)) left 0 bottom calc(var(--cl) + var(--cg)) / var(--cl) 1px no-repeat,
+    linear-gradient(var(--cat), var(--cat)) right calc(var(--cl) + var(--cg)) bottom 0 / 1px var(--cl) no-repeat,
+    linear-gradient(var(--cat), var(--cat)) right 0 bottom calc(var(--cl) + var(--cg)) / var(--cl) 1px no-repeat;
+}
+
+/* ---- imposition DynaStrip : 1 F recto / 1 B verso ---- */
+#portfolio .impo { padding: 8px 0 0; display: flex; flex-direction: column; gap: 34px; }
+#portfolio .impo-title {
+  margin: 0 0 10px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .22em;
+  color: rgba(17, 19, 24, .62);
+}
+#portfolio .impo-plate {
+  position: relative;
+  padding: 34px 32px 32px;
+  border: 1px solid rgba(17, 19, 24, .12);
+  box-shadow: 0 18px 40px rgba(17, 19, 24, .07);
+}
+#portfolio .impo-recto .impo-plate { background: #DFE2E7; }
+#portfolio .impo-verso .impo-plate { background: #D6E7F5; }
+#portfolio .impo-unit[hidden] { display: none; }
+#portfolio .impo-sheet {
+  background: #FFFFFF;
+  border: 1px solid rgba(17, 19, 24, .10);
+  box-shadow: none;
+  padding: 16px 22px 0;
+}
+#portfolio .impo-frame {
+  inset: 0;
+  --crop: rgba(17, 19, 24, .7);
+  --cl: 16px;
+  --cg: 5px;
+  background: none;
+}
+#portfolio .impo-frame::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: calc(-1 * (var(--cl) + var(--cg)));
+  background:
+    linear-gradient(var(--crop), var(--crop)) left calc(var(--cl) + var(--cg)) top 0 / 1px var(--cl) no-repeat,
+    linear-gradient(var(--crop), var(--crop)) left 0 top calc(var(--cl) + var(--cg)) / var(--cl) 1px no-repeat,
+    linear-gradient(var(--crop), var(--crop)) right calc(var(--cl) + var(--cg)) top 0 / 1px var(--cl) no-repeat,
+    linear-gradient(var(--crop), var(--crop)) right 0 top calc(var(--cl) + var(--cg)) / var(--cl) 1px no-repeat,
+    linear-gradient(var(--crop), var(--crop)) left calc(var(--cl) + var(--cg)) bottom 0 / 1px var(--cl) no-repeat,
+    linear-gradient(var(--crop), var(--crop)) left 0 bottom calc(var(--cl) + var(--cg)) / var(--cl) 1px no-repeat,
+    linear-gradient(var(--crop), var(--crop)) right calc(var(--cl) + var(--cg)) bottom 0 / 1px var(--cl) no-repeat,
+    linear-gradient(var(--crop), var(--crop)) right 0 bottom calc(var(--cl) + var(--cg)) / var(--cl) 1px no-repeat;
+}
+#portfolio .impo-grip {
+  margin: 26px -22px 0;
+  height: 42px;
+  border-top: 0;
+  background: #fff;
+  gap: 12px;
+  flex-direction: column;
+  justify-content: center;
+}
+#portfolio .impo-grip-bar {
+  display: block;
+  width: min(280px, 46%);
+  height: 7px;
+  background: #111318;
+}
+#portfolio .impo-grip span {
+  background: transparent;
+  padding: 0;
+  letter-spacing: .16em;
+}
+@media (max-width: 760px) {
+  #portfolio .impo-plate { padding: 26px 16px 22px; }
+  #portfolio .impo { padding: 8px 0 0; }
+  #portfolio .impo-frame { inset: 0; }
+  #portfolio .impo-grip { margin-left: -16px; margin-right: -16px; }
+}
+@media (max-width: 560px) {
+  #portfolio .impo-plate { padding: 22px 12px 18px; }
+  #portfolio .impo { padding: 4px 0 0; }
+  #portfolio .impo-frame { inset: 0; }
+  #portfolio .impo-grip { margin-left: -12px; margin-right: -12px; }
+}
+#portfolio .impo-title { margin-bottom: 26px; }
+#portfolio .impo-unit { padding: 0 22px; }
+@media (max-width: 560px) {
+  #portfolio .impo-unit { padding: 0 16px; }
+  #portfolio .impo-frame { --cl: 10px; --cg: 4px; }
+  .hero-frame::before { --cl: 12px; --cg: 4px; }
+}
