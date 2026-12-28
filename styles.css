@@ -1407,3 +1407,47 @@ body { background: var(--bg); }
 }
 .hero .pupitre-screen .hero-lead .desk-br { display: none; }
 .hero h1 .h1-comma { margin-left: -.11em; }
+
+/* =====================================================================
+   Hero v7c : 5 tiroirs empilés + touches − / + des encriers
+   ===================================================================== */
+.pupitre-drawers { display: block; }
+.drawer { border-right: 0; }
+.drawer:not(:last-child) { border-bottom: 1px solid rgba(250,248,244,.16); }
+
+.ink-meter { display: flex; align-items: flex-end; justify-content: center; gap: 7px; }
+.ink-meter .ink-bars { flex: 0 0 auto; }
+.ink-key {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 15px; height: 15px; margin-bottom: 1px;
+  border: 1px solid rgba(250,248,244,.38); border-radius: 2px;
+  font-family: var(--mono); font-size: 11px; line-height: 1; color: rgba(250,248,244,.85);
+}
+
+@media (min-width: 1101px) {
+  .drawer { height: 38px; }
+}
+@media (max-width: 560px) {
+  .ink-meter { gap: 8px; }
+  .ink-key { width: 16px; height: 16px; font-size: 12px; }
+  .drawer-label { font-size: 10px; letter-spacing: .18em; }
+  .drawer-tick { left: 14px; width: 20px; }
+}
+
+/* stabilo de Communication : tracé de droite à gauche en boucle douce (continue même en reduced-motion) */
+@keyframes stabiloLoop {
+  0% { clip-path: inset(0 0 0 100%); opacity: 1; }
+  17% { clip-path: inset(0 0 0 0); opacity: 1; }
+  66% { clip-path: inset(0 0 0 0); opacity: 1; }
+  77% { clip-path: inset(0 0 0 0); opacity: 0; }
+  88% { clip-path: inset(0 0 0 100%); opacity: 0; }
+  100% { clip-path: inset(0 0 0 100%); opacity: 1; }
+}
+.hero h1 .hero-stabilo-svg {
+  animation: stabiloLoop 5.8s cubic-bezier(.45, .05, .25, 1) infinite !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 .hero-stabilo-svg {
+    animation: stabiloLoop 5.8s cubic-bezier(.45, .05, .25, 1) infinite !important;
+  }
+}
