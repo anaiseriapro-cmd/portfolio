@@ -1151,3 +1151,14 @@ body { background: var(--bg); }
   #portfolio .impo-press { padding: 16px 12px 14px; }
   #portfolio .impo-grip { margin-left: 0; margin-right: 0; }
 }
+
+
+/* ---- en-tête de signature : gamme CMJN seule, centrée ---- */
+#portfolio .impo-head {
+  justify-content: center;
+  padding: 0 0 12px;
+  margin-bottom: 20px;
+}
+@media (max-width: 760px) {
+  #portfolio .impo-head { align-items: center; gap: 0; padding-bottom: 10px; margin-bottom: 16px; }
+}

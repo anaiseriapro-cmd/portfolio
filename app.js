@@ -420,12 +420,10 @@
     var versoTitle = document.querySelector(".impo-verso .impo-title");
     var rectoGrip = document.querySelector(".impo-recto .impo-grip span");
     var versoGrip = document.querySelector(".impo-verso .impo-grip span");
-    if (rectoTitle) rectoTitle.textContent = two ? "1 R · RECTO · CAHIER IN-12" : "1 R · RECTO";
-    if (versoTitle) versoTitle.textContent = "1 V · VERSO · RETIRATION";
-    if (rectoGrip) rectoGrip.textContent = two
-      ? "PORTFOLIO_ANAIS_DA_SILVA_AMARAL · IN-12 · CAHIER 01 · 1 R RECTO · CMJN · PRISE DE PINCE 15 MM"
-      : "PORTFOLIO_ANAIS_DA_SILVA_AMARAL · 1 R RECTO · CMJN · PRISE DE PINCE 15 MM";
-    if (versoGrip) versoGrip.textContent = "PORTFOLIO_ANAIS_DA_SILVA_AMARAL · IN-12 · CAHIER 01 · 1 V VERSO · RETIRATION · CMJN · PRISE DE PINCE 15 MM";
+    if (rectoTitle) rectoTitle.textContent = "1 R";
+    if (versoTitle) versoTitle.textContent = "1 V";
+    if (rectoGrip) rectoGrip.textContent = "PORTFOLIO_ANAIS_CMJN · 1 R · PRISE DE PINCE 15 MM";
+    if (versoGrip) versoGrip.textContent = "PORTFOLIO_ANAIS_CMJN · 1 V · PRISE DE PINCE 15 MM";
   }
 
   function layoutOne(svg) {
