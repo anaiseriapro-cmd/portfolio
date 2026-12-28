@@ -1363,3 +1363,47 @@ body { background: var(--bg); }
   .drawer-tick { left: 14px; width: 20px; }
   .pupitre-monitor .hero-actions { flex-direction: column; }
 }
+
+/* =====================================================================
+   Hero v7b : pupitre compact (1440x800), casiers doubles, fond sans repères
+   ===================================================================== */
+.hero .hero-frame { display: none; }
+.hero h1 .h1-mark { padding-right: 0; }
+.hero h1 .h1-comma { margin-left: -.015em; }
+#competences { scroll-margin-top: 12px; }
+
+.ink-name { justify-content: center; font-size: 10px; letter-spacing: .12em; color: rgba(250,248,244,.92); }
+.ink-zone { gap: 5px; padding: 7px 6px 6px; }
+
+.pupitre-drawers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.drawer { border-right: 1px solid rgba(250,248,244,.16); min-width: 0; }
+.drawer:nth-child(2n), .drawer-wide { border-right: 0; }
+.drawer:nth-child(-n+4) { border-bottom: 1px solid rgba(250,248,244,.16); }
+.drawer-wide { grid-column: 1 / -1; }
+.drawer:last-child { border-bottom: 0; }
+
+@media (min-width: 1101px) {
+  .hero { padding-top: 14px; }
+  .hero .hero-inner { padding-top: 6px; padding-bottom: 14px; }
+  .pupitre-hood { height: 26px; }
+  .pupitre-d50 { padding: 10px 26px 7px; }
+  .pupitre-screen { padding: 12px 18px 14px; }
+  .hero .pupitre-screen .eyebrow { margin-bottom: 8px; }
+  .hero .pupitre-screen h1 { line-height: 1.14; }
+  .hero .pupitre-screen .hero-lead { margin-top: 14px; line-height: 1.55; }
+  .drawer { height: 36px; }
+}
+@media (max-width: 560px) {
+  .drawer-tick { left: 10px; width: 16px; }
+  .drawer-label { font-size: 9.5px; letter-spacing: .12em; }
+  .ink-name { font-size: 10px; letter-spacing: .12em; }
+}
+
+/* eyebrow et sous-titre alignés à gauche, virgule collée */
+.hero .pupitre-screen .eyebrow { display: flex; width: 100%; justify-content: flex-start; text-align: left; }
+.hero .pupitre-screen .hero-lead {
+  text-align: left; margin-left: 0; margin-right: 0; max-width: none;
+  text-wrap: pretty;
+}
+.hero .pupitre-screen .hero-lead .desk-br { display: none; }
+.hero h1 .h1-comma { margin-left: -.11em; }
