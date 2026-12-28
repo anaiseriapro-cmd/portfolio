@@ -1497,3 +1497,16 @@ body { background: var(--bg); }
   .colorbar-hero { height: 26px; flex-direction: row; }
   .colorbar-hero .colorbar-patches { height: 100%; }
 }
+
+/* tiroirs : libellé au fer à gauche à côté du trait couleur, poignée à droite */
+.drawer { justify-content: flex-start; padding-left: 66px; padding-right: 96px; }
+.drawer-label { text-align: left; white-space: nowrap; }
+.drawer-handle { left: auto; right: 26px; bottom: auto; top: 50%; transform: translateY(-50%); }
+@media (max-width: 1100px) {
+  .drawer { padding-left: 46px; padding-right: 84px; }
+  .drawer-handle { right: 16px; }
+}
+@media (max-width: 560px) {
+  .drawer { padding-left: 46px; padding-right: 80px; }
+  .drawer-handle { right: 14px; width: 44px; }
+}
