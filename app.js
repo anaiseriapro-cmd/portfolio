@@ -89,7 +89,6 @@
         img("catalogues-resiac", "livres-resiac-couverture", "Catalogue Livres Résiac – couverture"),
         img("catalogues-resiac", "livres-resiac-pages-2-3", "Catalogue Livres Résiac – double page 2–3"),
         img("catalogues-resiac", "livres-resiac-pages-4-5", "Catalogue Livres Résiac – double page 4–5"),
-        img("catalogues-resiac", "livres-resiac-mockup", "Catalogue Livres Résiac – mise en situation"),
         img("catalogues-resiac", "sante-couverture", "Catalogue Santé – couverture"),
         img("catalogues-resiac", "sante-pages-2-3", "Catalogue Santé – double page 2–3"),
         img("catalogues-resiac", "sante-pages-4-5", "Catalogue Santé – double page 4–5"),
