@@ -1490,3 +1490,10 @@ body { background: var(--bg); }
 /* la virgule de Communication, reste dans le coup de stabilo */
 .hero h1 .h1-mark .h1-comma { position: absolute; left: 100%; top: 0; margin-left: .05em; }
 .hero h1 .h1-mark .hero-stabilo-svg { width: calc(100% + .46em) !important; }
+
+/* gamme de contrôle du hero : patchs bord à bord, sans libellé */
+.colorbar-hero .colorbar-patches { width: 100%; height: 100%; }
+@media (max-width: 560px) {
+  .colorbar-hero { height: 26px; flex-direction: row; }
+  .colorbar-hero .colorbar-patches { height: 100%; }
+}
