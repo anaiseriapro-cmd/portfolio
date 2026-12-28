@@ -983,4 +983,17 @@
     start();
   })();
 
+
+  /* ---------- tiroirs du pupitre hero : filtre portfolio ---------- */
+  (function () {
+    var links = document.querySelectorAll(".drawer[data-hero-filter]");
+    if (!links.length) return;
+    links.forEach(function (a) {
+      a.addEventListener("click", function () {
+        var key = a.getAttribute("data-hero-filter");
+        var btn = document.querySelector('#filters .filter[data-cat="' + key + '"]');
+        if (btn) btn.click();
+      });
+    });
+  })();
 })();
