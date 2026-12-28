@@ -1457,3 +1457,20 @@ body { background: var(--bg); }
   .hero { padding-top: 48px; }
   .hero .hero-inner { padding-bottom: 48px; }
 }
+
+/* hero plein écran sur desktop : la gamme CMJN au ras du bas de la fenêtre */
+@media (min-width: 1101px) {
+  .hero {
+    display: flex; flex-direction: column;
+    min-height: calc(100vh - 75px);
+    min-height: calc(100svh - 75px);
+    padding-top: 0;
+  }
+  .hero .hero-inner {
+    flex: 1 0 auto;
+    align-content: center;
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+  .hero .colorbar-hero { flex: 0 0 auto; }
+}
