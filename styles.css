@@ -1081,3 +1081,27 @@ body { background: var(--bg); }
   #portfolio .impo-frame { --cl: 10px; --cg: 4px; }
   .hero-frame::before { --cl: 12px; --cg: 4px; }
 }
+
+/* identification de prise de pince */
+#portfolio .impo-grip {
+  height: auto;
+  min-height: 48px;
+  padding: 8px 14px 12px;
+}
+#portfolio .impo-grip span {
+  display: block;
+  max-width: 100%;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.45;
+  letter-spacing: .12em;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  #portfolio .impo-grip span { font-size: 9px; letter-spacing: .08em; }
+}
+@media (max-width: 560px) {
+  #portfolio .impo-grip span { font-size: 8px; letter-spacing: .04em; }
+  #portfolio .impo-title { letter-spacing: .14em; }
+}

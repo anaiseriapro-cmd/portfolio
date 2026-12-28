@@ -415,6 +415,17 @@
       if (card.parentElement !== recto) recto.appendChild(card);
     });
     versoUnit.hidden = visible.length <= 6;
+    var two = visible.length > 6;
+    var rectoTitle = document.querySelector(".impo-recto .impo-title");
+    var versoTitle = document.querySelector(".impo-verso .impo-title");
+    var rectoGrip = document.querySelector(".impo-recto .impo-grip span");
+    var versoGrip = document.querySelector(".impo-verso .impo-grip span");
+    if (rectoTitle) rectoTitle.textContent = two ? "1 F · RECTO · CAHIER IN-12" : "1 F · RECTO";
+    if (versoTitle) versoTitle.textContent = "1 B · VERSO · RETIRATION";
+    if (rectoGrip) rectoGrip.textContent = two
+      ? "PORTFOLIO_ANAIS_DA_SILVA_AMARAL · IN-12 · CAHIER 01 · 1 F RECTO · CMJN · PRISE DE PINCE 10 MM"
+      : "PORTFOLIO_ANAIS_DA_SILVA_AMARAL · 1 F RECTO · CMJN · PRISE DE PINCE 10 MM";
+    if (versoGrip) versoGrip.textContent = "PORTFOLIO_ANAIS_DA_SILVA_AMARAL · IN-12 · CAHIER 01 · 1 B VERSO · RETIRATION · CMJN · PRISE DE PINCE 10 MM";
   }
 
   function layoutOne(svg) {
