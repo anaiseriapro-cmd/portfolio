@@ -1510,3 +1510,15 @@ body { background: var(--bg); }
   .drawer { padding-left: 46px; padding-right: 80px; }
   .drawer-handle { right: 14px; width: 44px; }
 }
+
+/* poignées centrées au milieu de chaque tiroir, comme sur un meuble à plans */
+.drawer-label { letter-spacing: .16em; }
+.drawer-handle { left: 50%; right: auto; width: 48px; transform: translate(-50%, -50%); }
+@media (min-width: 1101px) and (max-width: 1279px) {
+  .drawer-label { font-size: 10.5px; letter-spacing: .08em; }
+  .drawer-handle { width: 44px; }
+}
+@media (max-width: 560px) {
+  .drawer-label { letter-spacing: .07em; }
+  .drawer-handle { width: 40px; }
+}
