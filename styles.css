@@ -1522,3 +1522,30 @@ body { background: var(--bg); }
   .drawer-label { letter-spacing: .07em; }
   .drawer-handle { width: 40px; }
 }
+
+/* correction du débordement mobile : les commandes de la presse élargissaient la colonne commune au pupitre */
+@media (max-width: 1100px) {
+  .hero .hero-inner { grid-template-columns: minmax(0, 1fr); }
+  .hero .pupitre-col, .hero .hero-press { min-width: 0; }
+}
+
+@media (max-width: 560px) {
+  .hero .hero-inner {
+    --hero-side: clamp(14px, calc(14px + (100vw - 480px) * .175), 28px);
+    width: calc(100% - 2 * var(--hero-side));
+    padding-left: 0; padding-right: 0;
+  }
+  .hero .press-controls { gap: 6px; margin-right: 0; }
+  .hero .press-nav { width: 28px; height: 28px; flex: 0 0 28px; }
+  .hero .press-dots { gap: 0; flex: 0 0 auto; }
+  .hero .press-dot { width: 18px; }
+  .hero .press-counter { letter-spacing: .06em; }
+}
+@media (max-width: 480px) {
+  .drawer { padding-left: 31px; padding-right: 10px; }
+  .drawer-tick { left: 9px; width: 14px; }
+  .drawer-handle { width: 32px; }
+}
+@media (max-width: 399px) {
+  .drawer-label { letter-spacing: .03em; }
+}
