@@ -1578,3 +1578,91 @@ body { background: var(--bg); }
   .lb-mode-btn { margin-right: auto; }
   .lb-tool { width: 38px; height: 38px; flex: 0 0 38px; padding: 0; }
 }
+
+/* ---- Cylindres : Expérience clé ---- */
+.cyl-steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 330px 1fr; }
+.cyl-step { position: relative; z-index: 2; display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: start; height: 172px; padding: 0; }
+.cyl-step .cyl { grid-column: 2; justify-self: start; }
+.cyl-step:nth-child(even) .cyl { justify-self: end; }
+.cyl-step .cyl-text { grid-column: 1; grid-row: 1; padding: 10px 64px 0 0; }
+.cyl-step:nth-child(even) .cyl-text { grid-column: 3; padding: 10px 0 0 64px; }
+.cyl { position: relative; display: block; width: 210px; height: 210px; }
+.cyl svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.cyl circle { fill: #111318; }
+.cyl-outer { stroke: var(--c); stroke-width: 1.5; }
+.cyl-mid { stroke: var(--c); stroke-width: .6; opacity: .4; }
+.cyl-in { stroke: rgba(250,248,244,.14); stroke-width: .8; }
+.cyl-rot { fill: none; stroke: var(--c); stroke-width: 1; opacity: .75; }
+.cyl-rot-h { fill: var(--c); opacity: .75; }
+.cyl-k { position: absolute; left: 0; right: 0; top: 52px; text-align: center; font-family: var(--mono); font-size: 12px; letter-spacing: .22em; color: var(--c); }
+.cyl-n { position: absolute; left: 0; right: 0; top: 70px; text-align: center; font-family: var(--serif); font-weight: 500; font-size: 74px; line-height: 1; color: #FAF8F4; }
+.cyl-label { display: none; }
+.cyl-text h3 { color: #fff; font-size: 1.35rem; line-height: 1.25; margin: 0 0 12px; }
+.cyl-text p { margin: 0; color: #CBD5E1; font-size: .97rem; line-height: 1.7; text-wrap: pretty; }
+.cyl-text strong { color: #fff; font-weight: 600; }
+.cyl-band { position: absolute; inset: 0; z-index: 1; pointer-events: none; list-style: none; }
+.cyl-band-svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+
+@media (max-width: 980px) {
+  .cyl-steps { display: block; }
+  .cyl-step { display: grid; grid-template-columns: 84px 1fr; column-gap: 26px; padding: 0; margin: 0 0 40px; height: auto; }
+  .cyl-step .cyl, .cyl-step:nth-child(even) .cyl { grid-column: 1; justify-self: start; width: 84px; height: 84px; }
+  .cyl-step .cyl-text, .cyl-step:nth-child(even) .cyl-text { grid-column: 2; grid-row: 1; padding: 0; }
+  .cyl-k { top: 17px; font-size: 9px; }
+  .cyl-n { top: 27px; font-size: 30px; }
+  .cyl-text h3 { font-size: 1.2rem; }
+  .cyl-text p { font-size: .95rem; }
+}
+#chaumeil .nw { white-space: nowrap; }
+@media (min-width: 981px) { #chaumeil .nw-desk { white-space: nowrap; } }
+
+/* ---- Révisions : réservoir d'encre ---- */
+.ink-reservoir { position: relative; margin-top: 34px; padding: 26px 0 64px; }
+.ink-reservoir .section-lead { position: relative; z-index: 1; margin-top: 0; }
+.ink-reservoir-svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.cyl-rot { stroke-width: 1.4; opacity: .95; }
+.cyl-rot-h { opacity: .95; }
+@media (max-width: 980px) {
+  .ink-reservoir { margin-top: 28px; padding: 20px 0 52px; }
+}
+
+@media (max-width: 980px) {
+  .cyl-rot { stroke-width: 3.6; }
+}
+
+@media (max-width: 980px) {
+  .cyl-rot-cw { transform-box: view-box; transform-origin: 129.5px 64.1px; transform: scale(1.85); }
+  .cyl-rot-ccw { transform-box: view-box; transform-origin: 32px 59.8px; transform: scale(1.85); }
+}
+
+.ink-reservoir { z-index: 3; }
+/* Les tracés restent alignés pendant l'apparition de la section. */
+#chaumeil .reveal { transform: none; }
+#chaumeil .cyl-text { text-align: left; }
+
+/* Tablette : même disposition que sur mobile, avec des cylindres plus lisibles */
+@media (min-width: 761px) and (max-width: 980px) {
+  .cyl-step { grid-template-columns: 112px 1fr; column-gap: 36px; }
+  .cyl-step .cyl, .cyl-step:nth-child(even) .cyl { width: 112px; height: 112px; }
+  .cyl-n { top: 38px; font-size: 40px; }
+}
+/* Petits écrans de bureau : colonnes de texte élargies */
+@media (min-width: 981px) and (max-width: 1280px) {
+  .cyl-steps { grid-template-columns: minmax(0, 1fr) 280px minmax(0, 1fr); padding-bottom: 0; }
+  .cyl-step { height: 194px; }
+  .cyl-step .cyl-text { padding: 10px 36px 0 0; }
+  .cyl-step:nth-child(even) .cyl-text { padding: 10px 0 0 36px; }
+  .cyl-text h3 { font-size: 1.2rem; }
+  .cyl-text p { font-size: .94rem; line-height: 1.6; }
+  .cyl-steps { margin-bottom: 18px; }
+}
+@media (min-width: 981px) and (max-width: 1100px) {
+  #chaumeil .nw-desk { white-space: normal; }
+}
+
+/* Fin de la section : place pour la sortie de la bande de papier */
+#chaumeil .cyl-steps { margin-bottom: 24px; }
+
+/* gamme de contrôle du pied de page : patchs bord à bord, sans libellé */
+.colorbar-footer { height: 12px; flex-direction: row; }
+.colorbar-footer .colorbar-patches { width: 100%; height: 100%; }
