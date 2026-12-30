@@ -77,7 +77,7 @@
       ]
     },
     {
-      id: "catalogues-resiac", cat: "edition", title: "Catalogues & 4 pages commerciaux",
+      id: "catalogues-resiac", cat: "edition", title: "Catalogues & 4 pages commerciaux",
       caption: "Mise en page de catalogues produits saisonniers et mensuels, du mensuel « Le Sourire de Marie » et de deux 4 pages déstockage (feuilleteur numérique interactif inclus).",
       context: "Éditions Résiac", role: "Mise en page PAO, photogravure, imposition, préparation prépresse et BAT",
       deliverables: "5 catalogues complets (feuilleteur interactif), mensuel « Le Sourire de Marie », 2 dépliants 4 pages (feuilleteur interactif)",
