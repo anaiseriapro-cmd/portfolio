@@ -2059,6 +2059,22 @@ sup.ordinal { font-size: .65em; line-height: 0; vertical-align: baseline; positi
   .photo-reg-right { right: -13px; }
 }
 
+/* Vidéo verticale de la section photographie */
+.photo-video .photo-frame { display: block; background: var(--bg-alt); }
+.photo-video video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.photo-video-toggle { appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; color: var(--press); }
+.photo-video-toggle:focus-visible { outline: 2px solid var(--press); outline-offset: 4px; }
+.photo-video-icon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: rgba(250,248,244,.92); color: var(--press); box-shadow: 0 1px 4px rgba(17,19,24,.2); }
+.photo-video-icon svg { width: 24px; height: 24px; display: block; }
+.photo-video-icon .icon-pause, .photo-video.is-playing .photo-video-icon .icon-play { display: none; }
+.photo-video.is-playing .photo-video-icon .icon-pause { display: block; }
+.photo-video.is-playing .photo-video-icon { left: auto; top: auto; right: 10px; bottom: 10px; transform: none; width: 36px; height: 36px; }
+.photo-video.is-playing .photo-video-icon svg { width: 18px; height: 18px; }
+@media (max-width: 760px) {
+  .photo-row > .photo-video:only-child { flex: 1 1 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: center; }
+  .photo-row > .photo-video:only-child figcaption { margin: 0; font-size: 1.1rem; }
+}
+
 .photo-lightbox { width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none; margin: 0; padding: 12px 16px 16px; border: 0; background: var(--press); color: #FAF8F4; }
 .photo-lightbox[open] { display: flex; flex-direction: column; gap: 10px; }
 .photo-lightbox::backdrop { background: var(--press); }

@@ -1167,7 +1167,11 @@
     /* Remplacer une photo : dans assets/img/photographie/, remplacer les 3 fichiers
        NOM.jpg, NOM.webp (même format) et NOM-800.jpg (vignette, 800 px max).
        Modifier ensuite la ligne correspondante ci-dessous : nom sans extension, légende
-       (sans lieu ni date), largeur w et hauteur h de la photo, wide: true pour un panorama.
+       (sans lieu ni date, sauf exception validée), largeur w et hauteur h de la photo,
+       wide: true pour un panorama.
+       Remplacer une vidéo : mettre le MP4 muet et son image d'aperçu dans assets/video/,
+       puis modifier la ligne video dans la même liste : src (MP4), poster (image),
+       caption, w et h. La vidéo se lit sur place et n'ouvre pas la visionneuse photo.
        Avec un nouveau nom de fichier, aucun cache à vider. Si le nom reste identique,
        changer PHOTO_VERSION. L'ordre de la liste donne l'ordre d'affichage. */
     var PHOTO_VERSION = "20261230-25";
@@ -1180,7 +1184,10 @@
     { name: "06-meduse", caption: "Méduse sur fond bleu", w: 1500, h: 2000 },
     { name: "07-statue", caption: "Sculptures en bronze", w: 1500, h: 2000 },
     { name: "08-passerelle", caption: "Passerelle en bois au bord de la mer", w: 1500, h: 2000 },
+    { video: true, src: "assets/video/bruges-paysages.mp4", poster: "assets/video/bruges-poster.jpg", caption: "Une journée à Bruges, montage vidéo", w: 540, h: 960 },
     ];
+
+    var LIGHTBOX_PHOTOS = PHOTOS.filter(function (p) { return !p.video; });
 
     function photoText(t) {
       var small = /^(à|a|au|aux|ce|ces|cet|de|des|du|en|et|est|la|le|les|ma|mes|mon|ne|ni|ou|où|par|pour|sa|se|ses|son|sur|un|une|dans|avec|sans|dont|que|qui|entre|vers|dès|sous|&)$/i;
@@ -1211,20 +1218,21 @@
     var current = 0, opener = null;
 
     function show(i) {
-      current = (i + PHOTOS.length) % PHOTOS.length;
-      var p = PHOTOS[current];
+      current = (i + LIGHTBOX_PHOTOS.length) % LIGHTBOX_PHOTOS.length;
+      var p = LIGHTBOX_PHOTOS[current];
       lbSource.srcset = url(p, ".webp");
       lbImg.src = url(p, ".jpg");
       lbImg.width = p.w;
       lbImg.height = p.h;
       lbImg.alt = p.caption.replace(/\u00a0/g, " ");
       lbCap.innerHTML = rich(photoText(p.caption));
-      lbCount.textContent = (current + 1) + " / " + PHOTOS.length;
+      lbCount.textContent = (current + 1) + " / " + LIGHTBOX_PHOTOS.length;
     }
     function open(i, button) {
       opener = button;
       show(i);
       dialog.showModal();
+      videoPlayers.forEach(function (v) { v.pause(); });
       document.body.classList.add("no-scroll");
       dialog.querySelector(".photo-lb-close").focus();
     }
@@ -1263,18 +1271,99 @@
       touchX = null;
     }, { passive: true });
 
+    var reducedPhoto = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var videoPlayers = [];
+    function createVideo(fig, p, alt) {
+      var media = esc(p.src + "?v=" + PHOTO_VERSION);
+      fig.classList.add("photo-video");
+      fig.innerHTML =
+        '<span class="photo-frame"><video muted playsinline loop preload="none" poster="' +
+        esc(p.poster + "?v=" + PHOTO_VERSION) + '" width="' + p.w + '" height="' + p.h +
+        '" src="' + media + '" aria-label="' + esc(alt) + '"></video>' +
+        '<button type="button" class="photo-video-toggle" aria-label="' + esc("Lire la vidéo : " + alt) + '">' +
+        '<span class="photo-video-icon" aria-hidden="true">' +
+        '<svg class="icon-play" viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>' +
+        '<svg class="icon-pause" viewBox="0 0 24 24" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>' +
+        '</span></button></span><figcaption>' + rich(photoText(p.caption)) + '</figcaption>';
+      var video = fig.querySelector("video");
+      var toggle = fig.querySelector("button");
+      video.muted = true;
+      video.defaultMuted = true;
+      var visible = false, manualPaused = false, manualPlayed = false;
+
+      function sync() {
+        var playing = !video.paused && !video.ended;
+        fig.classList.toggle("is-playing", playing);
+        toggle.setAttribute("aria-label", (playing ? "Mettre en pause la vidéo : " : "Lire la vidéo : ") + alt);
+      }
+      function play() {
+        video.muted = true;
+        var promise = video.play();
+        if (promise && promise.catch) promise.catch(function () { sync(); });
+        sync();
+      }
+      function update() {
+        var allowed = !manualPaused && (!reducedPhoto.matches || manualPlayed);
+        if (visible && allowed && !dialog.open) {
+          if (video.paused) play();
+        } else if (!video.paused) {
+          video.pause();
+        }
+      }
+      toggle.addEventListener("click", function () {
+        if (video.paused) {
+          manualPaused = false;
+          manualPlayed = true;
+          play();
+        } else {
+          manualPaused = true;
+          manualPlayed = false;
+          video.pause();
+        }
+        sync();
+      });
+      video.addEventListener("play", sync);
+      video.addEventListener("pause", sync);
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            visible = entry.isIntersecting && entry.intersectionRatio > 0;
+            if (!visible && reducedPhoto.matches) manualPlayed = false;
+            update();
+          });
+        }, { threshold: [0, 0.2] });
+        observer.observe(video);
+      }
+      reducedPhoto.addEventListener("change", function () {
+        manualPlayed = false;
+        update();
+      });
+      videoPlayers.push({
+        pause: function () { if (!video.paused) video.pause(); },
+        update: update
+      });
+    }
+
+    dialog.addEventListener("close", function () {
+      videoPlayers.forEach(function (v) { v.update(); });
+    });
+
     var figures = PHOTOS.map(function (p, i) {
       var fig = document.createElement("figure");
       fig.className = "photo-item reveal" + (p.wide ? " photo-wide" : "");
       fig.style.setProperty("--photo-ratio", String(p.w / p.h));
       var alt = p.caption.replace(/\u00a0/g, " ");
+      if (p.video) {
+        createVideo(fig, p, alt);
+        return fig;
+      }
       fig.innerHTML =
         '<button type="button" class="photo-open" aria-label="' + esc("Agrandir la photo : " + alt) + '">' +
         '<span class="photo-frame"><img src="' + esc(url(p, "-800.jpg")) + '" alt="' + esc(alt) +
         '" width="' + p.w + '" height="' + p.h + '" loading="lazy" decoding="async"></span></button>' +
         '<figcaption>' + rich(photoText(p.caption)) + '</figcaption>';
       var button = fig.querySelector("button");
-      button.addEventListener("click", function () { open(i, button); });
+      button.addEventListener("click", function () { open(LIGHTBOX_PHOTOS.indexOf(p), button); });
       return fig;
     });
 
@@ -1284,7 +1373,8 @@
     function layoutPhotos() {
       var mobile = mobilePhoto.matches;
       var counts = mobile ? [1, 1, 2, 2, 2] : [2, 3, 3];
-      if (PHOTOS.length !== 8) {
+      if (PHOTOS.length === 9 && PHOTOS[8].video) counts = mobile ? [1, 1, 2, 2, 2, 1] : [2, 3, 4];
+      else if (PHOTOS.length !== 8) {
         counts = [];
         var n = 0;
         while (n < PHOTOS.length) {
