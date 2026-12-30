@@ -1673,3 +1673,7 @@ sup.ordinal { font-size: .65em; line-height: 0; vertical-align: baseline; positi
 @media (max-width: 340px) {
   #portfolio .card[data-project="calendrier-becheau"] .card-caption { font-size: .8rem; }
 }
+
+/* Compétences : numéros dans la couleur de leur carte */
+#competences .pillar .pillar-n { color: var(--plate, var(--cyan)); font-size: .82rem; font-weight: 600; }
+#competences .pillar:nth-child(3) .pillar-n { color: #AD9200; }
