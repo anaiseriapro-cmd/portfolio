@@ -1998,3 +1998,8 @@ sup.ordinal { font-size: .65em; line-height: 0; vertical-align: baseline; positi
 
 /* Compétences : coupures maîtrisées à la main (groupes .keep), pas de rééquilibrage automatique */
 .skill-list li { text-wrap: wrap; }
+
+/* Étiquettes avec retour forcé : même espace vertical qu'horizontal (8 px) */
+.chips:has(.chips-break) { row-gap: 0; margin-bottom: -8px; }
+.chips:has(.chips-break) > span { margin-bottom: 8px; }
+.chips-break { margin-top: 0; }
