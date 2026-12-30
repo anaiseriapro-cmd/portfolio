@@ -77,13 +77,13 @@
       ]
     },
     {
-      id: "catalogues-resiac", cat: "edition", title: "Catalogues & 4-pages commerciaux",
-      caption: "Mise en page de catalogues produits saisonniers et mensuels, du mensuel « Le Sourire de Marie » et d'un 4-pages déstockage (feuilleteur numérique interactif inclus).",
+      id: "catalogues-resiac", cat: "edition", title: "Catalogues & 4 pages commerciaux",
+      caption: "Mise en page de catalogues produits saisonniers et mensuels, du mensuel « Le Sourire de Marie » et d'un 4 pages déstockage (feuilleteur numérique interactif inclus).",
       context: "Éditions Résiac", role: "Mise en page PAO, photogravure, imposition, préparation prépresse et BAT",
-      deliverables: "5 catalogues complets (feuilleteur interactif), mensuel « Le Sourire de Marie », 4-pages commercial",
+      deliverables: "5 catalogues complets (feuilleteur interactif), mensuel « Le Sourire de Marie », 4 pages commercial",
       cover: "assets/img/catalogues-resiac/eventail-catalogues-blanc-thumb.jpg?v=20261227-3",
       defaultMode: "flipbook",
-      countLabel: "5 catalogues + mensuel · feuilleteur",
+      countLabel: "5 catalogues + mensuel · feuilleteur",
       flipbooks: [
         { id: "livres-resiac", title: "Catalogue Livres Résiac", pages: flipPages("assets/img/catalogues-resiac/flip/livres-resiac", 56) },
         { id: "sante", title: "Catalogue Santé", pages: flipPages("assets/img/catalogues-resiac/flip/sante", 32) },
@@ -108,7 +108,7 @@
         img("catalogues-resiac", "selection-janvier-pages-2-3", "Sélection mensuelle – double page 2–3"),
         img("catalogues-resiac", "selection-janvier-pages-4-5", "Sélection mensuelle – double page 4–5"),
         img("catalogues-resiac", "le-sourire-de-marie", "Mensuel « Le Sourire de Marie » – exemplaires imprimés"),
-        img("catalogues-resiac", "quatre-pages-destockage", "4-pages Déstockage & opérations commerciales – exemplaires imprimés")
+        img("catalogues-resiac", "quatre-pages-destockage", "4 pages Déstockage & opérations commerciales – exemplaires imprimés")
       ]
     },
     {

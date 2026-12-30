@@ -1549,3 +1549,12 @@ body { background: var(--bg); }
 @media (max-width: 399px) {
   .drawer-label { letter-spacing: .03em; }
 }
+
+/* cartes du portfolio : la mention passe à la ligne, alignée à droite, si elle ne tient plus à côté de la catégorie */
+#portfolio .card-meta { flex-wrap: wrap; row-gap: 3px; }
+#portfolio .count { max-width: 100%; min-width: 0; flex: 0 1 auto; white-space: normal; margin-left: auto; text-align: right; text-wrap: balance; }
+@media (max-width: 560px) {
+  #portfolio .card-meta { row-gap: 4px; }
+}
+#portfolio .pill { max-width: 100%; min-width: 0; white-space: normal; }
+#portfolio .pill::before { flex: 0 0 auto; }
