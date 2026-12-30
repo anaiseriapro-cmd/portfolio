@@ -326,6 +326,36 @@
   });
 
 
+  /* cartes du portfolio : mention seule sur sa ligne alignée à gauche */
+  (function () {
+    var metas = $$(".card-meta", grid);
+    function align() {
+      var states = metas.map(function (meta) {
+        var pill = meta.querySelector(".pill"), count = meta.querySelector(".count");
+        if (!pill || !count) return false;
+        var pr = pill.getBoundingClientRect(), co = count.getBoundingClientRect();
+        if (!pr.width && !co.width) return null;
+        return co.top >= pr.bottom - 1;
+      });
+      metas.forEach(function (meta, i) {
+        if (states[i] === null) return;
+        meta.querySelector(".count").classList.toggle("is-stacked", states[i]);
+      });
+    }
+    align();
+    if ("ResizeObserver" in window) {
+      var observer = new ResizeObserver(align);
+      metas.forEach(function (meta) {
+        observer.observe(meta);
+        Array.prototype.forEach.call(meta.children, function (child) { observer.observe(child); });
+      });
+    } else {
+      window.addEventListener("resize", align);
+      window.addEventListener("load", align);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
+    }
+  })();
+
   function layoutImpo() {
     var svg = document.querySelector(".impo-guides");
     if (!svg) return;
