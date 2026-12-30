@@ -22,9 +22,9 @@
     return { type: "video", src: "assets/video/" + name + ".mp4", poster: "assets/video/" + name + "-poster.jpg", thumb: "assets/video/" + name + "-poster.jpg", caption: caption };
   }
   function pad2(n) { return n < 10 ? "0" + n : "" + n; }
-  function flipPages(base, count) {
+  function flipPages(base, count, hd) {
     var arr = [];
-    for (var i = 1; i <= count; i++) arr.push(base + "/p-" + pad2(i) + ".jpg");
+    for (var i = 1; i <= count; i++) arr.push(base + "/p-" + pad2(i) + (hd ? ".webp?v=20261230-2" : ".jpg"));
     return arr;
   }
 
@@ -85,11 +85,11 @@
       defaultMode: "flipbook",
       countLabel: "5 catalogues + mensuel · feuilleteur",
       flipbooks: [
-        { id: "livres-resiac", title: "Catalogue Livres Résiac", pages: flipPages("assets/img/catalogues-resiac/flip/livres-resiac", 56) },
-        { id: "sante", title: "Catalogue Santé", pages: flipPages("assets/img/catalogues-resiac/flip/sante", 32) },
-        { id: "bibles-missels", title: "Bibles & Missels", pages: flipPages("assets/img/catalogues-resiac/flip/bibles-missels", 32) },
-        { id: "articles-piete", title: "Articles de piété", pages: flipPages("assets/img/catalogues-resiac/flip/articles-piete", 64) },
-        { id: "selection-janvier", title: "Sélection mensuelle", pages: flipPages("assets/img/catalogues-resiac/flip/selection-janvier", 13) }
+        { id: "livres-resiac", title: "Catalogue Livres Résiac", pages: flipPages("assets/img/catalogues-resiac/flip/livres-resiac", 56, true) },
+        { id: "sante", title: "Catalogue Santé", pages: flipPages("assets/img/catalogues-resiac/flip/sante", 32, true) },
+        { id: "bibles-missels", title: "Bibles & Missels", pages: flipPages("assets/img/catalogues-resiac/flip/bibles-missels", 32, true) },
+        { id: "articles-piete", title: "Articles de piété", pages: flipPages("assets/img/catalogues-resiac/flip/articles-piete", 64, true) },
+        { id: "selection-janvier", title: "Sélection mensuelle", pages: flipPages("assets/img/catalogues-resiac/flip/selection-janvier", 13, true) }
       ],
       items: [
         img("catalogues-resiac", "livres-resiac-couverture", "Catalogue Livres Résiac – couverture"),
@@ -599,19 +599,38 @@
     });
   }
 
+  var flipThumbObserver = null;
   function renderFlipStrip() {
     var bk = PROJECTS[cur.p].flipbooks[cur.bookIdx];
     var spreads = buildSpreads(bk.pages);
+    if (flipThumbObserver) { flipThumbObserver.disconnect(); flipThumbObserver = null; }
     strip.innerHTML = "";
+    var hd = PROJECTS[cur.p].id === "catalogues-resiac";
+    if (hd && "IntersectionObserver" in window) {
+      flipThumbObserver = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var im = entry.target;
+          if (im.dataset.src) { im.src = im.dataset.src; im.removeAttribute("data-src"); }
+          observer.unobserve(im);
+        });
+      }, { root: strip, rootMargin: "0px 160px" });
+    }
     spreads.forEach(function (sp, idx) {
       var tb = document.createElement("button");
       tb.type = "button";
       tb.className = "lb-thumb";
       var label = sp.length === 2 ? ("Pages " + (sp[0] + 1) + "–" + (sp[1] + 1)) : (sp[0] === 0 ? "Couverture" : ("Page " + (sp[0] + 1)));
       tb.setAttribute("aria-label", label);
-      tb.innerHTML = '<img src="' + esc(bk.pages[sp[0]]) + '" alt="" loading="lazy">';
+      if (hd) {
+        var thumb = bk.pages[sp[0]].replace(/\/p-(\d+)\.webp/, "/thumbs/p-$1.webp");
+        tb.innerHTML = '<img ' + (flipThumbObserver ? 'data-src' : 'src') + '="' + esc(thumb) + '" alt="" loading="lazy" decoding="async">';
+      } else {
+        tb.innerHTML = '<img src="' + esc(bk.pages[sp[0]]) + '" alt="" loading="lazy">';
+      }
       tb.addEventListener("click", function () { showSpread(idx, idx > cur.spreadIdx ? "next" : "prev"); });
       strip.appendChild(tb);
+      if (flipThumbObserver) flipThumbObserver.observe(tb.querySelector("img"));
     });
   }
 
@@ -639,6 +658,7 @@
       pageEl.className = "flip-page" + (sp.length === 2 ? (k === 0 ? " flip-page-left" : " flip-page-right") : "");
       var im = document.createElement("img");
       im.src = bk.pages[pi];
+      if (PROJECTS[cur.p].id === "catalogues-resiac") im.decoding = "async";
       im.alt = bk.title + " – page " + (pi + 1);
       im.addEventListener("click", toggleZoom);
       pageEl.appendChild(im);
