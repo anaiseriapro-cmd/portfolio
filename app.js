@@ -300,7 +300,20 @@
       else out += '<span class="nowrap">' + esc(m[0]) + '</span>';
       last = m.index + m[0].length;
     }
-    return out + esc(text.slice(last));
+    return paren(out + esc(text.slice(last)));
+  }
+  /* Texte entre parenthèses en italique, parenthèses comprises (hors balises). */
+  function paren(html) {
+    var r = "", open = false, inTag = false;
+    for (var i = 0; i < html.length; i++) {
+      var c = html[i];
+      if (c === "<") inTag = true;
+      if (!inTag && c === "(" && !open) { r += '<span class="paren">('; open = true; continue; }
+      if (!inTag && c === ")" && open) { r += ')</span>'; open = false; continue; }
+      if (c === ">") inTag = false;
+      r += c;
+    }
+    return open ? r + "</span>" : r;
   }
   function setRich(el, s) { el.innerHTML = rich(s); }
 
