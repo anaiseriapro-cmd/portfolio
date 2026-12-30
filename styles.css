@@ -1981,3 +1981,7 @@ sup.ordinal { font-size: .65em; line-height: 0; vertical-align: baseline; positi
 /* À propos : lien vers Chaumeil en magenta */
 #apropos .about-bat .about-highlight a { color: var(--magenta); text-decoration-color: currentColor; }
 #apropos .about-bat .about-highlight a:hover { color: #B8005F; }
+
+/* Groupes insécables et retour à la ligne forcé dans les étiquettes */
+.keep { white-space: nowrap; }
+.chips-break { flex-basis: 100%; height: 0; margin-top: -8px; }
