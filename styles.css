@@ -1680,3 +1680,4 @@ sup.ordinal { font-size: .65em; line-height: 0; vertical-align: baseline; positi
 
 /* Texte entre parenthèses en italique */
 .paren { font-style: italic; }
+@media (min-width: 361px) { .nw-361 { white-space: nowrap; } }
