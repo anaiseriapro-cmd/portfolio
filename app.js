@@ -85,30 +85,30 @@
       defaultMode: "flipbook",
       countLabel: "5 catalogues + mensuel · feuilleteur",
       flipbooks: [
-        { id: "livres-resiac", title: "Catalogue Livres Résiac", pages: flipPages("assets/img/catalogues-resiac/flip/livres-resiac", 56, true) },
-        { id: "sante", title: "Catalogue Santé", pages: flipPages("assets/img/catalogues-resiac/flip/sante", 32, true) },
         { id: "bibles-missels", title: "Bibles & Missels", pages: flipPages("assets/img/catalogues-resiac/flip/bibles-missels", 32, true) },
+        { id: "sante", title: "Catalogue Santé", pages: flipPages("assets/img/catalogues-resiac/flip/sante", 32, true) },
+        { id: "selection-janvier", title: "Sélection mensuelle", pages: flipPages("assets/img/catalogues-resiac/flip/selection-janvier", 13, true) },
         { id: "articles-piete", title: "Articles de piété", pages: flipPages("assets/img/catalogues-resiac/flip/articles-piete", 64, true) },
-        { id: "selection-janvier", title: "Sélection mensuelle", pages: flipPages("assets/img/catalogues-resiac/flip/selection-janvier", 13, true) }
+        { id: "livres-resiac", title: "Catalogue Livres Résiac", pages: flipPages("assets/img/catalogues-resiac/flip/livres-resiac", 56, true) }
       ],
       items: [
-        img("catalogues-resiac", "livres-resiac-couverture", "Catalogue Livres Résiac – couverture"),
-        img("catalogues-resiac", "livres-resiac-pages-2-3", "Catalogue Livres Résiac – double page 2–3"),
-        img("catalogues-resiac", "livres-resiac-pages-4-5", "Catalogue Livres Résiac – double page 4–5"),
+        img("catalogues-resiac", "bibles-missels-pages-2-3", "Catalogue Bibles & Missels – double page 2–3"),
+        img("catalogues-resiac", "bibles-missels-pages-4-5", "Catalogue Bibles & Missels – double page 4–5"),
+        img("catalogues-resiac", "bibles-missels-couverture", "Catalogue Bibles & Missels – couverture"),
         img("catalogues-resiac", "sante-couverture", "Catalogue Santé – couverture"),
         img("catalogues-resiac", "sante-pages-2-3", "Catalogue Santé – double page 2–3"),
         img("catalogues-resiac", "sante-pages-4-5", "Catalogue Santé – double page 4–5"),
-        img("catalogues-resiac", "bibles-missels-couverture", "Catalogue Bibles & Missels – couverture"),
-        img("catalogues-resiac", "bibles-missels-pages-2-3", "Catalogue Bibles & Missels – double page 2–3"),
-        img("catalogues-resiac", "bibles-missels-pages-4-5", "Catalogue Bibles & Missels – double page 4–5"),
-        img("catalogues-resiac", "articles-piete-couverture", "Catalogue Articles de piété – couverture"),
-        img("catalogues-resiac", "articles-piete-pages-2-3", "Catalogue Articles de piété – double page 2–3"),
-        img("catalogues-resiac", "articles-piete-pages-4-5", "Catalogue Articles de piété – double page 4–5"),
+        img("catalogues-resiac", "le-sourire-de-marie", "Mensuel « Le Sourire de Marie » – exemplaires imprimés"),
+        img("catalogues-resiac", "quatre-pages-destockage", "4 pages Déstockage & opérations commerciales – exemplaires imprimés"),
         img("catalogues-resiac", "selection-janvier-couverture", "Sélection mensuelle – couverture"),
         img("catalogues-resiac", "selection-janvier-pages-2-3", "Sélection mensuelle – double page 2–3"),
         img("catalogues-resiac", "selection-janvier-pages-4-5", "Sélection mensuelle – double page 4–5"),
-        img("catalogues-resiac", "le-sourire-de-marie", "Mensuel « Le Sourire de Marie » – exemplaires imprimés"),
-        img("catalogues-resiac", "quatre-pages-destockage", "4 pages Déstockage & opérations commerciales – exemplaires imprimés")
+        img("catalogues-resiac", "articles-piete-couverture", "Catalogue Articles de piété – couverture"),
+        img("catalogues-resiac", "articles-piete-pages-2-3", "Catalogue Articles de piété – double page 2–3"),
+        img("catalogues-resiac", "articles-piete-pages-4-5", "Catalogue Articles de piété – double page 4–5"),
+        img("catalogues-resiac", "livres-resiac-couverture", "Catalogue Livres Résiac – couverture"),
+        img("catalogues-resiac", "livres-resiac-pages-2-3", "Catalogue Livres Résiac – double page 2–3"),
+        img("catalogues-resiac", "livres-resiac-pages-4-5", "Catalogue Livres Résiac – double page 4–5")
       ]
     },
     {
