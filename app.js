@@ -1158,6 +1158,158 @@
   });
   $$("a", nav).forEach(function (a) { a.addEventListener("click", function () { nav.classList.remove("is-open"); navToggle.setAttribute("aria-expanded", "false"); }); });
 
+
+  /* ---------- Passion : la photographie ---------- */
+  (function () {
+    var gridPhoto = document.getElementById("photo-grid");
+    if (!gridPhoto) return;
+
+    /* Remplacer une photo : dans assets/img/photographie/, remplacer les 3 fichiers
+       NOM.jpg, NOM.webp (même format) et NOM-800.jpg (vignette, 800 px max).
+       Modifier ensuite la ligne correspondante ci-dessous : nom sans extension, légende
+       (sans lieu ni date), largeur w et hauteur h de la photo, wide: true pour un panorama.
+       Avec un nouveau nom de fichier, aucun cache à vider. Si le nom reste identique,
+       changer PHOTO_VERSION. L'ordre de la liste donne l'ordre d'affichage. */
+    var PHOTO_VERSION = "20261230-25";
+    var PHOTOS = [
+    { name: "01-alternative-chateau", caption: "Château et jardin fleuri", w: 1500, h: 2000 },
+    { name: "02-chateau-vallee", caption: "Château dominant la vallée", w: 2000, h: 1002, wide: true },
+    { name: "03-alternative-cascade", caption: "Cascade dans une grotte", w: 1333, h: 2000 },
+    { name: "04-rose", caption: "Rose rouge", w: 2000, h: 1333 },
+    { name: "05-perruche", caption: "Perruche verte", w: 2000, h: 1333 },
+    { name: "06-meduse", caption: "Méduse sur fond bleu", w: 1500, h: 2000 },
+    { name: "07-statue", caption: "Sculptures en bronze", w: 1500, h: 2000 },
+    { name: "08-passerelle", caption: "Passerelle en bois au bord de la mer", w: 1500, h: 2000 },
+    ];
+
+    function photoText(t) {
+      var small = /^(à|a|au|aux|ce|ces|cet|de|des|du|en|et|est|la|le|les|ma|mes|mon|ne|ni|ou|où|par|pour|sa|se|ses|son|sur|un|une|dans|avec|sans|dont|que|qui|entre|vers|dès|sous|&)$/i;
+      var words = String(t).split(" ");
+      var out = words[0];
+      for (var i = 1; i < words.length; i++) {
+        out += (small.test(words[i - 1].replace(/^\(/, "")) || /^[:;!?»]/.test(words[i])) ? "\u00a0" : " ";
+        out += words[i];
+      }
+      return out;
+    }
+    function url(p, suffix) { return "assets/img/photographie/" + p.name + suffix + "?v=" + PHOTO_VERSION; }
+
+    var dialog = document.createElement("dialog");
+    dialog.className = "photo-lightbox";
+    dialog.setAttribute("aria-label", "Passion\u00a0: la photographie");
+    dialog.innerHTML =
+      '<div class="photo-lb-top"><span class="photo-lb-count" aria-live="polite"></span>' +
+      '<button type="button" class="photo-lb-close" aria-label="Fermer">✕</button></div>' +
+      '<div class="photo-lb-main"><button type="button" class="photo-lb-prev" aria-label="Photo précédente">‹</button>' +
+      '<figure class="photo-lb-figure"><picture><source type="image/webp"><img alt=""></picture><figcaption></figcaption></figure>' +
+      '<button type="button" class="photo-lb-next" aria-label="Photo suivante">›</button></div>';
+    document.body.appendChild(dialog);
+    var lbImg = dialog.querySelector("img");
+    var lbSource = dialog.querySelector("source");
+    var lbCap = dialog.querySelector("figcaption");
+    var lbCount = dialog.querySelector(".photo-lb-count");
+    var current = 0, opener = null;
+
+    function show(i) {
+      current = (i + PHOTOS.length) % PHOTOS.length;
+      var p = PHOTOS[current];
+      lbSource.srcset = url(p, ".webp");
+      lbImg.src = url(p, ".jpg");
+      lbImg.width = p.w;
+      lbImg.height = p.h;
+      lbImg.alt = p.caption.replace(/\u00a0/g, " ");
+      lbCap.innerHTML = rich(photoText(p.caption));
+      lbCount.textContent = (current + 1) + " / " + PHOTOS.length;
+    }
+    function open(i, button) {
+      opener = button;
+      show(i);
+      dialog.showModal();
+      document.body.classList.add("no-scroll");
+      dialog.querySelector(".photo-lb-close").focus();
+    }
+    function close() { if (dialog.open) dialog.close(); }
+    dialog.addEventListener("close", function () {
+      document.body.classList.remove("no-scroll");
+      lbSource.removeAttribute("srcset");
+      lbImg.removeAttribute("src");
+      if (opener) opener.focus({ preventScroll: true });
+    });
+    dialog.querySelector(".photo-lb-close").addEventListener("click", close);
+    dialog.querySelector(".photo-lb-prev").addEventListener("click", function () { show(current - 1); });
+    dialog.querySelector(".photo-lb-next").addEventListener("click", function () { show(current + 1); });
+    dialog.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(current - 1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); show(current + 1); }
+      else if (e.key === "Escape") { e.preventDefault(); close(); }
+      else if (e.key === "Tab") {
+        var buttons = Array.prototype.slice.call(dialog.querySelectorAll("button"));
+        var first = buttons[0], last = buttons[buttons.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    dialog.addEventListener("click", function (e) {
+      if (e.target === dialog || e.target.classList.contains("photo-lb-main")) close();
+    });
+    var touchX = null, touchY = null;
+    dialog.addEventListener("touchstart", function (e) {
+      touchX = e.changedTouches[0].clientX; touchY = e.changedTouches[0].clientY;
+    }, { passive: true });
+    dialog.addEventListener("touchend", function (e) {
+      if (touchX === null) return;
+      var dx = e.changedTouches[0].clientX - touchX, dy = e.changedTouches[0].clientY - touchY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(current + (dx < 0 ? 1 : -1));
+      touchX = null;
+    }, { passive: true });
+
+    var figures = PHOTOS.map(function (p, i) {
+      var fig = document.createElement("figure");
+      fig.className = "photo-item reveal" + (p.wide ? " photo-wide" : "");
+      fig.style.setProperty("--photo-ratio", String(p.w / p.h));
+      var alt = p.caption.replace(/\u00a0/g, " ");
+      fig.innerHTML =
+        '<button type="button" class="photo-open" aria-label="' + esc("Agrandir la photo : " + alt) + '">' +
+        '<span class="photo-frame"><img src="' + esc(url(p, "-800.jpg")) + '" alt="' + esc(alt) +
+        '" width="' + p.w + '" height="' + p.h + '" loading="lazy" decoding="async"></span></button>' +
+        '<figcaption>' + rich(photoText(p.caption)) + '</figcaption>';
+      var button = fig.querySelector("button");
+      button.addEventListener("click", function () { open(i, button); });
+      return fig;
+    });
+
+    /* Répartition en rangées, dans l'ordre de la liste : nombre de photos par rangée.
+       Les photos conservent leur format d'origine. */
+    var mobilePhoto = window.matchMedia("(max-width: 760px)");
+    function layoutPhotos() {
+      var mobile = mobilePhoto.matches;
+      var counts = mobile ? [1, 1, 2, 2, 2] : [2, 3, 3];
+      if (PHOTOS.length !== 8) {
+        counts = [];
+        var n = 0;
+        while (n < PHOTOS.length) {
+          var size = PHOTOS[n].wide ? 1 : Math.min(mobile ? 2 : 3, PHOTOS.length - n);
+          counts.push(size);
+          n += size;
+        }
+      }
+      gridPhoto.replaceChildren();
+      var index = 0;
+      counts.forEach(function (count) {
+        var row = document.createElement("div");
+        row.className = "photo-row";
+        for (var j = 0; j < count; j++) row.appendChild(figures[index++]);
+        gridPhoto.appendChild(row);
+      });
+    }
+    layoutPhotos();
+    mobilePhoto.addEventListener("change", function () {
+      var focused = document.activeElement;
+      layoutPhotos();
+      if (focused && gridPhoto.contains(focused)) focused.focus({ preventScroll: true });
+    });
+  })();
+
   /* ---------- apparition au défilement ---------- */
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
