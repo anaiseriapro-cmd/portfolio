@@ -1681,3 +1681,14 @@ sup.ordinal { font-size: .65em; line-height: 0; vertical-align: baseline; positi
 /* Texte entre parenthèses en italique */
 .paren { font-style: italic; }
 @media (min-width: 361px) { .nw-361 { white-space: nowrap; } }
+
+/* =====================================================================
+   Fonds sombres harmonisés : même noir (--press) et même trame partout
+   ===================================================================== */
+.hero, .section-case { background: var(--press); }
+.hero::before, .section-case::before {
+  opacity: .05;
+  background-image: radial-gradient(circle, #FAF8F4 1.1px, transparent 1.3px);
+  background-size: 9px 9px;
+  -webkit-mask-image: none; mask-image: none;
+}
