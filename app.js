@@ -16,10 +16,10 @@
         (dir === "carterie-petits-imprimes" && (name === "carterie" || name === "livrets-broches"))) {
       bust = "?v=20261228-5";
     }
-    return { type: "image", src: "assets/img/" + dir + "/" + name + ".jpg" + bust, thumb: "assets/img/" + dir + "/" + name + "-thumb.jpg" + bust, caption: caption };
+    return { type: "image", src: "assets/img/" + dir + "/" + name + ".jpg" + bust, thumb: "assets/img/" + dir + "/" + name + "-thumb.jpg" + bust, preview: "assets/img/gallery-previews/" + dir + "/" + name + ".jpg?v=20261230-5", caption: caption };
   }
   function vid(name, caption) {
-    return { type: "video", src: "assets/video/" + name + ".mp4", poster: "assets/video/" + name + "-poster.jpg", thumb: "assets/video/" + name + "-poster.jpg", caption: caption };
+    return { type: "video", src: "assets/video/" + name + ".mp4", poster: "assets/video/" + name + "-poster.jpg", thumb: "assets/video/" + name + "-poster.jpg", preview: "assets/img/gallery-previews/video/" + name + ".jpg?v=20261230-5", caption: caption };
   }
   function pad2(n) { return n < 10 ? "0" + n : "" + n; }
   function flipPages(base, count, hd) {
@@ -78,28 +78,28 @@
     },
     {
       id: "catalogues-resiac", cat: "edition", title: "Catalogues & 4 pages commerciaux",
-      caption: "Mise en page de catalogues produits saisonniers et mensuels, du mensuel « Le Sourire de Marie » et d'un 4 pages déstockage (feuilleteur numérique interactif inclus).",
+      caption: "Mise en page de catalogues produits saisonniers et mensuels, du mensuel « Le Sourire de Marie » et de deux 4 pages déstockage (feuilleteur numérique interactif inclus).",
       context: "Éditions Résiac", role: "Mise en page PAO, photogravure, imposition, préparation prépresse et BAT",
-      deliverables: "5 catalogues complets (feuilleteur interactif), mensuel « Le Sourire de Marie », 4 pages commercial",
+      deliverables: "5 catalogues complets (feuilleteur interactif), mensuel « Le Sourire de Marie », 2 dépliants 4 pages (feuilleteur interactif)",
       cover: "assets/img/catalogues-resiac/eventail-catalogues-blanc-thumb.jpg?v=20261227-3",
       defaultMode: "flipbook",
-      countLabel: "5 catalogues + mensuel · feuilleteur",
+      countLabel: "5 catalogues, 2 dépliants, mensuel · feuilleteur",
       flipbooks: [
         { id: "bibles-missels", title: "Bibles & Missels", pages: flipPages("assets/img/catalogues-resiac/flip/bibles-missels", 32, true) },
         { id: "sante", title: "Catalogue Santé", pages: flipPages("assets/img/catalogues-resiac/flip/sante", 32, true) },
         { id: "selection-janvier", title: "Sélection mensuelle", pages: flipPages("assets/img/catalogues-resiac/flip/selection-janvier", 13, true) },
         { id: "articles-piete", title: "Articles de piété", pages: flipPages("assets/img/catalogues-resiac/flip/articles-piete", 64, true) },
-        { id: "livres-resiac", title: "Catalogue Livres Résiac", pages: flipPages("assets/img/catalogues-resiac/flip/livres-resiac", 56, true) }
+        { id: "livres-resiac", title: "Catalogue Livres Résiac", pages: flipPages("assets/img/catalogues-resiac/flip/livres-resiac", 56, true) },
+        { id: "destockage-piete", title: "Déstockage Articles de piété 2020", pages: flipPages("assets/img/catalogues-resiac/flip/destockage-piete", 4, true).map(function (src) { return src.split("?")[0] + "?v=20261230-5"; }) },
+        { id: "destockage-bibles", title: "Déstockage Bibles et Missels 2020", pages: flipPages("assets/img/catalogues-resiac/flip/destockage-bibles", 2, true).map(function (src) { return src.split("?")[0] + "?v=20261230-5"; }) }
       ],
       items: [
+        img("catalogues-resiac", "bibles-missels-couverture", "Catalogue Bibles & Missels – couverture"),
         img("catalogues-resiac", "bibles-missels-pages-2-3", "Catalogue Bibles & Missels – double page 2–3"),
         img("catalogues-resiac", "bibles-missels-pages-4-5", "Catalogue Bibles & Missels – double page 4–5"),
-        img("catalogues-resiac", "bibles-missels-couverture", "Catalogue Bibles & Missels – couverture"),
         img("catalogues-resiac", "sante-couverture", "Catalogue Santé – couverture"),
         img("catalogues-resiac", "sante-pages-2-3", "Catalogue Santé – double page 2–3"),
         img("catalogues-resiac", "sante-pages-4-5", "Catalogue Santé – double page 4–5"),
-        img("catalogues-resiac", "le-sourire-de-marie", "Mensuel « Le Sourire de Marie » – exemplaires imprimés"),
-        img("catalogues-resiac", "quatre-pages-destockage", "4 pages Déstockage & opérations commerciales – exemplaires imprimés"),
         img("catalogues-resiac", "selection-janvier-couverture", "Sélection mensuelle – couverture"),
         img("catalogues-resiac", "selection-janvier-pages-2-3", "Sélection mensuelle – double page 2–3"),
         img("catalogues-resiac", "selection-janvier-pages-4-5", "Sélection mensuelle – double page 4–5"),
@@ -108,7 +108,15 @@
         img("catalogues-resiac", "articles-piete-pages-4-5", "Catalogue Articles de piété – double page 4–5"),
         img("catalogues-resiac", "livres-resiac-couverture", "Catalogue Livres Résiac – couverture"),
         img("catalogues-resiac", "livres-resiac-pages-2-3", "Catalogue Livres Résiac – double page 2–3"),
-        img("catalogues-resiac", "livres-resiac-pages-4-5", "Catalogue Livres Résiac – double page 4–5")
+        img("catalogues-resiac", "livres-resiac-pages-4-5", "Catalogue Livres Résiac – double page 4–5"),
+        img("catalogues-resiac", "le-sourire-de-marie", "Mensuel « Le Sourire de Marie » – exemplaires imprimés"),
+        img("catalogues-resiac", "quatre-pages-destockage", "4 pages Déstockage & opérations commerciales – exemplaires imprimés"),
+        img("catalogues-resiac", "destockage-piete-couverture", "Déstockage Articles de piété 2020 – couverture"),
+        img("catalogues-resiac", "destockage-piete-page-2", "Déstockage Articles de piété 2020 – page 2"),
+        img("catalogues-resiac", "destockage-piete-page-3", "Déstockage Articles de piété 2020 – page 3"),
+        img("catalogues-resiac", "destockage-piete-page-4", "Déstockage Articles de piété 2020 – page 4 – bon de commande"),
+        img("catalogues-resiac", "destockage-bibles-couverture", "Déstockage Bibles et Missels 2020 – couverture"),
+        img("catalogues-resiac", "destockage-bibles-page-2", "Déstockage Bibles et Missels 2020 – verso et bon de commande")
       ]
     },
     {
@@ -209,10 +217,10 @@
       ]
     },
     {
-      id: "flyers-depliants", cat: "print", title: "Flyers & dépliants",
-      caption: "Flyer Structure Métal, flyer de la Ferme Saint-Amand et dépliant promotionnel vente directe pour un producteur agricole (stage DDP).",
-      context: "Supports promotionnels · stage DDP Imprimerie", role: "Conception, mise en page et préparation à l'impression",
-      deliverables: "Flyers recto verso, dépliant promotionnel",
+      id: "flyers-depliants", cat: "print", title: "Flyers, dépliants & documents commerciaux",
+      caption: "Flyer Structure Métal, flyer de la Ferme Saint-Amand et dépliant promotionnel vente directe pour un producteur agricole (stage DDP), ainsi que la grille tarifaire et les contrats de location du camping Le Moulin de Paulhiac (stage Bataillon & Bataillon).",
+      context: "Supports promotionnels · stages DDP Imprimerie et Bataillon & Bataillon", role: "Conception, mise en page et préparation à l'impression",
+      deliverables: "Flyers recto verso, dépliant promotionnel, grille tarifaire, contrats de location",
       cover: "assets/img/structure-metal/flyer-recto-thumb.jpg",
       items: [
         img("structure-metal", "flyer-recto", "Flyer Structure Métal – recto"),
@@ -221,7 +229,13 @@
         img("flyers-depliants", "saint-amand-mockup", "Flyer Ferme Saint-Amand – viande en direct du producteur"),
         img("depliant-agricole", "depliant-face-1", "Dépliant vente directe agricole – face 1"),
         img("depliant-agricole", "depliant-face-2", "Dépliant vente directe agricole – face 2"),
-        img("depliant-agricole", "mockup", "Dépliant vente directe agricole – mise en situation")
+        img("depliant-agricole", "mockup", "Dépliant vente directe agricole – mise en situation"),
+        img("flyers-depliants", "paulhiac-grille-tarifaire-recto", "Grille tarifaire – Le Moulin de Paulhiac (recto)"),
+        img("flyers-depliants", "paulhiac-grille-tarifaire-verso", "Grille tarifaire – Le Moulin de Paulhiac (verso)"),
+        img("flyers-depliants", "paulhiac-contrat-hebergement-recto", "Contrat de location hébergement touristique – Le Moulin de Paulhiac (recto)"),
+        img("flyers-depliants", "paulhiac-contrat-hebergement-verso", "Contrat de location hébergement touristique – Le Moulin de Paulhiac (verso)"),
+        img("flyers-depliants", "paulhiac-contrat-emplacement-recto", "Contrat de location emplacement – Le Moulin de Paulhiac (recto)"),
+        img("flyers-depliants", "paulhiac-contrat-emplacement-verso", "Contrat de location emplacement – Le Moulin de Paulhiac (verso)")
       ]
     },
     {
@@ -302,6 +316,7 @@
   PROJECTS.forEach(function (p, i) {
     var card = document.createElement("article");
     card.className = "card reveal";
+    card.dataset.project = p.id;
     card.dataset.cat = p.cat;
     var cover = p.cover || p.items[0].thumb;
     var nImgs = p.items.filter(function (x) { return x.type === "image"; }).length;
@@ -629,11 +644,59 @@
     });
   }
 
+  /* chargement de la visionneuse : image principale prioritaire, puis vignettes et préchargements */
+  var viewToken = 0;
+  var viewImages = [];
+  var galleryThumbObserver = null;
+  var galleryThumbsStarted = false;
+  var loadedGallery = {};
+
+  function cancelViewLoads() {
+    viewToken++;
+    viewImages.forEach(function (im) {
+      if (im.getAttribute("src") && !im.complete) {
+        im.onload = null;
+        im.onerror = null;
+        im.removeAttribute("src");
+      }
+    });
+    viewImages = [];
+  }
+
+  function priorityImage(src) {
+    var im = new Image();
+    im.loading = "eager";
+    im.fetchPriority = "high";
+    im.src = src;
+    viewImages.push(im);
+    return im;
+  }
+
+  function activateGalleryThumbs() {
+    if (galleryThumbObserver) galleryThumbObserver.disconnect();
+    var imgs = $$(".lb-thumb img[data-gallery-src]", strip);
+    if (!("IntersectionObserver" in window)) {
+      imgs.forEach(function (im) { im.src = im.dataset.gallerySrc; im.removeAttribute("data-gallery-src"); });
+      return;
+    }
+    galleryThumbObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var im = entry.target;
+        if (im.dataset.gallerySrc) { im.src = im.dataset.gallerySrc; im.removeAttribute("data-gallery-src"); }
+        observer.unobserve(im);
+      });
+    }, { root: strip, rootMargin: "0px 160px" });
+    imgs.forEach(function (im) { galleryThumbObserver.observe(im); });
+  }
+
   var flipThumbObserver = null;
+  var flipThumbsPending = false;
   function renderFlipStrip() {
     var bk = PROJECTS[cur.p].flipbooks[cur.bookIdx];
     var spreads = buildSpreads(bk.pages);
     if (flipThumbObserver) { flipThumbObserver.disconnect(); flipThumbObserver = null; }
+    flipThumbsPending = false;
     strip.innerHTML = "";
     var hd = PROJECTS[cur.p].id === "catalogues-resiac";
     if (hd && "IntersectionObserver" in window) {
@@ -660,16 +723,24 @@
       }
       tb.addEventListener("click", function () { showSpread(idx, idx > cur.spreadIdx ? "next" : "prev"); });
       strip.appendChild(tb);
-      if (flipThumbObserver) flipThumbObserver.observe(tb.querySelector("img"));
     });
+    flipThumbsPending = !!flipThumbObserver;
   }
 
   function preloadSpread(pages, spreads, idx) {
     if (idx < 0 || idx >= spreads.length) return;
-    spreads[idx].forEach(function (pi) { var im = new Image(); im.src = pages[pi]; });
+    spreads[idx].forEach(function (pi) {
+      var im = new Image();
+      im.fetchPriority = "low";
+      im.src = pages[pi];
+      viewImages.push(im);
+    });
   }
 
   function showSpread(idx, dir) {
+    cancelViewLoads();
+    var token = viewToken;
+    if (galleryThumbObserver) { galleryThumbObserver.disconnect(); galleryThumbObserver = null; }
     var bk = PROJECTS[cur.p].flipbooks[cur.bookIdx];
     var spreads = buildSpreads(bk.pages);
     cur.spreadIdx = (idx + spreads.length) % spreads.length;
@@ -687,8 +758,11 @@
       var pageEl = document.createElement("div");
       pageEl.className = "flip-page" + (sp.length === 2 ? (k === 0 ? " flip-page-left" : " flip-page-right") : "");
       var im = document.createElement("img");
+      im.loading = "eager";
+      im.fetchPriority = "high";
       im.src = bk.pages[pi];
       if (PROJECTS[cur.p].id === "catalogues-resiac") im.decoding = "async";
+      viewImages.push(im);
       im.alt = bk.title + " – page " + (pi + 1);
       im.addEventListener("click", toggleZoom);
       pageEl.appendChild(im);
@@ -697,11 +771,12 @@
     book.appendChild(spreadEl);
     stage.appendChild(book);
 
+    galleryActions.hidden = true;
     zoomBtn.hidden = false;
     var total = bk.pages.length;
     var pageDesc = sp.length === 2
       ? ("Pages " + (sp[0] + 1) + "–" + (sp[1] + 1) + " / " + total)
-      : (sp[0] === 0 ? ("Couverture · 1 / " + total) : (sp[0] === total - 1 ? ("4e de couverture · " + total + " / " + total) : ("Page " + (sp[0] + 1) + " / " + total)));
+      : (sp[0] === 0 ? ("Couverture · 1 / " + total) : (sp[0] === total - 1 ? ((bk.id === "destockage-bibles" ? "Verso · " : "4e de couverture · ") + total + " / " + total) : ("Page " + (sp[0] + 1) + " / " + total)));
     capEl.textContent = bk.title + " — " + pageDesc;
     counterEl.textContent = (cur.spreadIdx + 1) + " / " + spreads.length;
 
@@ -710,25 +785,60 @@
       if (j === cur.spreadIdx) t.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
     });
 
-    preloadSpread(bk.pages, spreads, cur.spreadIdx + 1);
-    preloadSpread(bk.pages, spreads, cur.spreadIdx - 1);
+    var currentImages = $$("img", stage);
+    var remaining = currentImages.length;
+    var started = false;
+    function secondary() {
+      if (token !== viewToken || started) return;
+      started = true;
+      if (flipThumbsPending && flipThumbObserver) {
+        flipThumbsPending = false;
+        $$("#lb-strip img[data-src]").forEach(function (im) { flipThumbObserver.observe(im); });
+      }
+      preloadSpread(bk.pages, spreads, cur.spreadIdx + 1);
+      preloadSpread(bk.pages, spreads, cur.spreadIdx - 1);
+    }
+    currentImages.forEach(function (im) {
+      var done = false;
+      function finish() { if (done) return; done = true; if (--remaining === 0) secondary(); }
+      if (im.complete) finish();
+      else {
+        im.addEventListener("load", finish, { once: true });
+        im.addEventListener("error", function retry() {
+          if (token !== viewToken) return;
+          if (!im.dataset.retried) {
+            im.dataset.retried = "1";
+            var src = im.getAttribute("src") || "";
+            im.addEventListener("error", finish, { once: true });
+            im.src = src + (src.indexOf("?") < 0 ? "?" : "&") + "retry=1";
+          } else finish();
+        }, { once: true });
+      }
+    });
+    setTimeout(secondary, 8000);
   }
 
   function renderGalleryStrip() {
     var p = PROJECTS[cur.p];
+    if (flipThumbObserver) { flipThumbObserver.disconnect(); flipThumbObserver = null; }
+    flipThumbsPending = false;
+    if (galleryThumbObserver) { galleryThumbObserver.disconnect(); galleryThumbObserver = null; }
     strip.innerHTML = "";
     p.items.forEach(function (it, idx) {
       var tb = document.createElement("button");
       tb.type = "button";
       tb.className = "lb-thumb" + (it.type === "video" ? " is-video" : "");
       tb.setAttribute("aria-label", it.caption);
-      tb.innerHTML = '<img src="' + esc(it.thumb) + '" alt="" loading="lazy">' + (it.type === "video" ? '<span class="play-badge" aria-hidden="true">▶</span>' : "");
+      tb.innerHTML = '<img data-gallery-src="' + esc(it.preview || it.thumb) + '" alt="" loading="lazy" decoding="async">' + (it.type === "video" ? '<span class="play-badge" aria-hidden="true">▶</span>' : "");
       tb.addEventListener("click", function () { showGalleryItem(idx); });
       strip.appendChild(tb);
     });
+    galleryThumbsStarted = false;
   }
 
   function showGalleryItem(idx) {
+    cancelViewLoads();
+    var token = viewToken;
     var p = PROJECTS[cur.p];
     var n = p.items.length;
     cur.i = (idx + n) % n;
@@ -739,6 +849,26 @@
     stage.scrollTop = 0; stage.scrollLeft = 0;
     stage.innerHTML = "";
 
+    var secondaryStarted = false;
+    function thumbs() {
+      if (token !== viewToken || galleryThumbsStarted) return;
+      galleryThumbsStarted = true;
+      activateGalleryThumbs();
+    }
+    function secondary() {
+      if (token !== viewToken || secondaryStarted) return;
+      secondaryStarted = true;
+      thumbs();
+      var next = p.items[(cur.i + 1) % n];
+      if (n > 1 && next && next.type === "image" && !loadedGallery[next.src]) {
+        var pre = new Image();
+        pre.fetchPriority = "low";
+        pre.onload = function () { loadedGallery[next.src] = true; };
+        pre.src = next.src;
+        viewImages.push(pre);
+      }
+    }
+
     if (it.type === "video") {
       var v = document.createElement("video");
       v.src = it.src;
@@ -748,22 +878,92 @@
       v.preload = "metadata";
       stage.appendChild(v);
       zoomBtn.hidden = true;
+      secondary();
     } else {
       var im = document.createElement("img");
-      im.src = it.src;
       im.alt = it.caption;
+      im.loading = "eager";
+      im.decoding = "sync";
+      im.fetchPriority = "high";
+      im.dataset.fullSrc = it.src;
+      im.style.visibility = "hidden";
+      im.addEventListener("load", function () {
+        if (im.dataset.loaded === "preview" && !stage.classList.contains("is-zoomed")) {
+          var cs = getComputedStyle(stage);
+          var aw = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+          var ah = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+          if (aw > 0 && ah > 0 && im.naturalWidth > 0) {
+            var scale = Math.min(aw / im.naturalWidth, ah / im.naturalHeight);
+            im.style.width = Math.round(im.naturalWidth * scale) + "px";
+            im.style.height = "auto";
+          }
+        }
+        if (im.naturalWidth > 0) im.style.visibility = "";
+      });
       im.addEventListener("click", toggleZoom);
       stage.appendChild(im);
       zoomBtn.hidden = false;
+
+      var fullShown = false;
+      var fullStarted = false;
+      function startFull(retry) {
+        if (token !== viewToken) return;
+        fullStarted = true;
+        var full = new Image();
+        viewImages.push(full);
+        full.loading = "eager";
+        full.fetchPriority = "high";
+        var src = retry ? it.src + (it.src.indexOf("?") < 0 ? "?" : "&") + "retry=1" : it.src;
+        full.onload = function () {
+          loadedGallery[it.src] = true;
+          if (token !== viewToken || im.parentNode !== stage) return;
+          fullShown = true;
+          im.src = src;
+          im.dataset.loaded = "full";
+          im.style.width = "";
+          im.style.height = "";
+          im.style.visibility = "";
+          secondary();
+        };
+        full.onerror = function () {
+          if (token !== viewToken || im.parentNode !== stage) return;
+          if (!retry) startFull(true);
+          else { im.dataset.loaded = "error"; secondary(); }
+        };
+        full.src = src;
+      }
+
+      if (loadedGallery[it.src] || !it.preview) {
+        startFull(false);
+      } else {
+        // Petit aperçu JPEG affiché rapidement, remplacé ensuite par l'image complète.
+        var preview = priorityImage(it.preview);
+        preview.onload = function () {
+          if (token !== viewToken || im.parentNode !== stage) return;
+          if (!fullShown) {
+            im.src = it.preview;
+            im.dataset.loaded = "preview";
+          }
+          if (!fullStarted) startFull(false);
+        };
+        preview.onerror = function () {
+          if (token !== viewToken) return;
+          if (!fullStarted) startFull(false);
+        };
+      }
+      setTimeout(function () {
+        if (token !== viewToken) return;
+        if (!fullStarted) startFull(false);
+        secondary();
+      }, 8000);
     }
     capEl.textContent = it.caption;
     counterEl.textContent = (cur.i + 1) + " / " + n;
+    renderGalleryActions();
     $$(".lb-thumb", strip).forEach(function (t, j) {
       t.classList.toggle("is-active", j === cur.i);
       if (j === cur.i) t.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
     });
-    var next = p.items[(cur.i + 1) % n];
-    if (next && next.type === "image") { var pre = new Image(); pre.src = next.src; }
   }
 
   function step(delta) {
@@ -772,6 +972,7 @@
   }
 
   function closeLightbox() {
+    cancelViewLoads();
     var v = stage.querySelector("video");
     if (v) v.pause();
     if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
@@ -784,6 +985,11 @@
     var im = stage.querySelector("img");
     if (!im) return;
     stage.classList.toggle("is-zoomed");
+    if (im.dataset.loaded === "preview") {
+      im.style.width = "";
+      im.style.height = "";
+      if (!stage.classList.contains("is-zoomed")) im.dispatchEvent(new Event("load"));
+    }
   }
 
   function toggleFull() {
@@ -798,17 +1004,75 @@
     var it = p.items[cur.i];
     if (!it) return null;
     var file = it.src.split("/").pop();
+    if (file.indexOf("quatre-pages-destockage") === 0) {
+      for (var j = 0; j < p.flipbooks.length; j++) {
+        if (p.flipbooks[j].id === "destockage-piete") return j;
+      }
+    }
     for (var k = 0; k < p.flipbooks.length; k++) {
       if (file.indexOf(p.flipbooks[k].id + "-") === 0) return k;
     }
     return null;
   }
 
+  function gallerySpread(b) {
+    var p = PROJECTS[cur.p];
+    var bk = p.flipbooks[b];
+    if (!bk || bk.id.indexOf("destockage-") !== 0) return 0;
+    var file = p.items[cur.i].src.split("/").pop();
+    var m = file.match(/-page-(\d+)/);
+    var page = m ? parseInt(m[1], 10) - 1 : 0;
+    var spreads = buildSpreads(bk.pages);
+    for (var j = 0; j < spreads.length; j++) {
+      if (spreads[j].indexOf(page) !== -1) return j;
+    }
+    return 0;
+  }
+
+  function openBookFromGallery(b) {
+    cur.bookIdx = b;
+    cur.spreadIdx = gallerySpread(b);
+    cur.mode = "flipbook";
+    updateModeUI();
+  }
+
+  var galleryActions = document.createElement("div");
+  galleryActions.className = "lb-gallery-actions";
+  galleryActions.hidden = true;
+  capEl.parentNode.insertAdjacentElement("afterend", galleryActions);
+
+  function renderGalleryActions() {
+    galleryActions.innerHTML = "";
+    galleryActions.hidden = true;
+    var p = PROJECTS[cur.p];
+    if (cur.mode !== "gallery" || !p.flipbooks) return;
+    var it = p.items[cur.i];
+    if (!it) return;
+    var file = it.src.split("/").pop();
+    var overall = file.indexOf("quatre-pages-destockage") === 0;
+    p.flipbooks.forEach(function (bk, b) {
+      if (bk.id.indexOf("destockage-") !== 0) return;
+      if (!overall && file.indexOf(bk.id + "-") !== 0) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "lb-mode-btn lb-gallery-action";
+      btn.textContent = overall ? ("📖 Feuilleter – " + bk.title) : "📖 Feuilleter";
+      btn.setAttribute("aria-label", "Feuilleter " + bk.title);
+      btn.addEventListener("click", function () { openBookFromGallery(b); });
+      galleryActions.appendChild(btn);
+      galleryActions.hidden = false;
+    });
+  }
+
   modeBtn.addEventListener("click", function () {
     if (cur.mode === "gallery") {
       var b = bookForGalleryItem();
-      if (b !== null) cur.bookIdx = b;
-      cur.spreadIdx = 0;
+      if (b !== null) {
+        cur.bookIdx = b;
+        cur.spreadIdx = gallerySpread(b);
+      } else {
+        cur.spreadIdx = 0;
+      }
     }
     cur.mode = cur.mode === "flipbook" ? "gallery" : "flipbook";
     updateModeUI();
