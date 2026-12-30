@@ -1666,3 +1666,10 @@ body { background: var(--bg); }
 /* gamme de contrôle du pied de page : patchs bord à bord, sans libellé */
 .colorbar-footer { height: 12px; flex-direction: row; }
 .colorbar-footer .colorbar-patches { width: 100%; height: 100%; }
+
+/* Typographie des cartes et de la visionneuse */
+.nowrap { white-space: nowrap; }
+sup.ordinal { font-size: .65em; line-height: 0; vertical-align: baseline; position: relative; top: -.55em; }
+@media (max-width: 340px) {
+  #portfolio .card[data-project="calendrier-becheau"] .card-caption { font-size: .8rem; }
+}

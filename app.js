@@ -49,7 +49,7 @@
       ]
     },
     {
-      id: "livres-resiac", cat: "edition", title: "Édition – Livres & feuilletage",
+      id: "livres-resiac", cat: "edition", title: "Édition – Livres & feuilletage",
       caption: "Création de couvertures et mise en page intérieure d'ouvrages. Chaque ouvrage filmé est suivi de sa vidéo de feuilletage page après page.",
       context: "Éditions Résiac", role: "Création de couvertures, mise en page intérieure, suivi de fabrication",
       deliverables: "Couvertures, mises en situation, 6 vidéos de feuilletage",
@@ -187,7 +187,7 @@
     {
       id: "planete-wok", cat: "print", title: "Carte de restaurant – Planète Wok",
       cover: "assets/img/planete-wok/spread-4-5-thumb.jpg?v=20261227-1",
-      caption: "Mise en page complète d'une carte de restaurant 8 pages (couverture, doubles pages intérieures en vis-à-vis et 4e de couverture), consultable en feuilleteur interactif.",
+      caption: "Mise en page complète d'une carte de restaurant 8 pages (couverture, doubles pages intérieures en vis-à-vis et 4e de couverture), consultable en feuilleteur interactif.",
       context: "Support de communication restaurant", role: "Mise en page, hiérarchie typographique et préparation impression",
       deliverables: "Carte 8 pages (doubles pages ouvertes + feuilleteur)",
       countLabel: "8 pages · feuilleteur",
@@ -200,12 +200,12 @@
         img("planete-wok", "spread-2-3", "Double page intérieure – pages 2–3"),
         img("planete-wok", "spread-4-5", "Double page intérieure – pages 4–5"),
         img("planete-wok", "spread-6-7", "Double page intérieure – pages 6–7"),
-        img("planete-wok", "page-8", "4e de couverture – page 8")
+        img("planete-wok", "page-8", "4e de couverture – page 8")
       ]
     },
     {
-      id: "plan-evacuation", cat: "signaletique", title: "Plan d'évacuation & sécurité",
-      caption: "Création de plans d'évacuation normalisés avec pictogrammes, consignes de sécurité et photographies après installation.",
+      id: "plan-evacuation", cat: "signaletique", title: "Plan d'évacuation & sécurité",
+      caption: "Création de plans d'évacuation normalisés avec pictogrammes, consignes de sécurité et photographies après installation.",
       context: "Hygiène, sécurité et environnement", role: "Dessin vectoriel, mise aux normes et préparation impression",
       deliverables: "Plans d'évacuation, simulations et pose sur site",
       items: [
@@ -218,7 +218,7 @@
     },
     {
       id: "flyers-depliants", cat: "print", title: "Flyers, dépliants & documents commerciaux",
-      caption: "Flyer Structure Métal, flyer de la Ferme Saint-Amand et dépliant promotionnel vente directe pour un producteur agricole (stage DDP), ainsi que la grille tarifaire et les contrats de location du camping Le Moulin de Paulhiac (stage Bataillon & Bataillon).",
+      caption: "Flyer Structure Métal, flyer de la Ferme Saint-Amand et dépliant promotionnel vente directe pour un producteur agricole (stage DDP), ainsi que la grille tarifaire et les contrats de location du camping Le Moulin de Paulhiac (stage Bataillon & Bataillon).",
       context: "Supports promotionnels · stages DDP Imprimerie et Bataillon & Bataillon", role: "Conception, mise en page et préparation à l'impression",
       deliverables: "Flyers recto verso, dépliant promotionnel, grille tarifaire, contrats de location",
       cover: "assets/img/structure-metal/flyer-recto-thumb.jpg",
@@ -289,6 +289,21 @@
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
+  /* Typographie visible : les données restent en texte brut pour les attributs accessibles. */
+  function rich(s) {
+    var text = String(s == null ? "" : s);
+    var re = /([0-9]+)(er|ère|ères|ère|re|ème|èmes|es|e)(?![A-Za-zÀ-ÖØ-öø-ÿ0-9])|([\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+)/gu;
+    var out = "", last = 0, m;
+    while ((m = re.exec(text)) !== null) {
+      out += esc(text.slice(last, m.index));
+      if (m[1]) out += '<span class="nowrap">' + esc(m[1]) + '<sup class="ordinal">' + esc(m[2]) + '</sup></span>';
+      else out += '<span class="nowrap">' + esc(m[0]) + '</span>';
+      last = m.index + m[0].length;
+    }
+    return out + esc(text.slice(last));
+  }
+  function setRich(el, s) { el.innerHTML = rich(s); }
+
   /* ---------- grille & filtres ---------- */
   var grid = $("#grid");
   var filters = $("#filters");
@@ -331,9 +346,9 @@
         "</span>" +
         '<span class="card-folio" aria-hidden="true">' + pad2(i + 1) + "</span>" +
         '<span class="card-body">' +
-          '<span class="card-meta"><span class="pill">' + esc(CATS[p.cat]) + '</span><span class="count">' + esc(countLabel) + "</span></span>" +
-          '<span class="card-title">' + esc(p.title) + "</span>" +
-          '<span class="card-caption">' + esc(p.caption) + "</span>" +
+          '<span class="card-meta"><span class="pill">' + rich(CATS[p.cat]) + '</span><span class="count">' + rich(countLabel) + "</span></span>" +
+          '<span class="card-title">' + rich(p.title) + "</span>" +
+          '<span class="card-caption">' + rich(p.caption) + "</span>" +
         "</span>" +
       "</button>";
     card.querySelector(".card-btn").addEventListener("click", function () { openLightbox(i, 0); });
@@ -588,12 +603,12 @@
     cur.spreadIdx = 0;
     var p = PROJECTS[pIdx];
     cur.mode = (p.flipbooks && p.defaultMode === "flipbook") ? "flipbook" : "gallery";
-    kickerEl.textContent = CATS[p.cat];
-    titleEl.textContent = p.title;
-    descEl.textContent = p.caption;
-    ctxEl.textContent = p.context;
-    roleEl.textContent = p.role;
-    delivEl.textContent = p.deliverables;
+    setRich(kickerEl, CATS[p.cat]);
+    setRich(titleEl, p.title);
+    setRich(descEl, p.caption);
+    setRich(ctxEl, p.context);
+    setRich(roleEl, p.role);
+    setRich(delivEl, p.deliverables);
     modeBtn.hidden = !p.flipbooks;
     updateModeUI();
     lb.hidden = false;
@@ -630,7 +645,7 @@
       tab.type = "button";
       tab.role = "tab";
       tab.className = "lb-book-tab" + (idx === cur.bookIdx ? " is-active" : "");
-      tab.textContent = bk.title + " (" + bk.pages.length + " p.)";
+      setRich(tab, bk.title + " (" + bk.pages.length + "\u00a0p.)");
       tab.setAttribute("aria-selected", idx === cur.bookIdx ? "true" : "false");
       tab.addEventListener("click", function () {
         if (cur.bookIdx === idx) return;
@@ -776,8 +791,8 @@
     var total = bk.pages.length;
     var pageDesc = sp.length === 2
       ? ("Pages " + (sp[0] + 1) + "–" + (sp[1] + 1) + " / " + total)
-      : (sp[0] === 0 ? ("Couverture · 1 / " + total) : (sp[0] === total - 1 ? ((bk.id === "destockage-bibles" ? "Verso · " : "4e de couverture · ") + total + " / " + total) : ("Page " + (sp[0] + 1) + " / " + total)));
-    capEl.textContent = bk.title + " — " + pageDesc;
+      : (sp[0] === 0 ? ("Couverture · 1 / " + total) : (sp[0] === total - 1 ? ((bk.id === "destockage-bibles" ? "Verso · " : "4e de couverture · ") + total + " / " + total) : ("Page " + (sp[0] + 1) + " / " + total)));
+    setRich(capEl, (bk.title + " — " + pageDesc).replace(/^(Pages?) (\d)/, "$1\u00a0$2").replace(/ — (Pages?) (\d)/g, " — $1\u00a0$2").replace(/(\d+) \/ (\d+)/g, "$1\u00a0/\u00a0$2"));
     counterEl.textContent = (cur.spreadIdx + 1) + " / " + spreads.length;
 
     $$(".lb-thumb", strip).forEach(function (t, j) {
@@ -957,7 +972,7 @@
         secondary();
       }, 8000);
     }
-    capEl.textContent = it.caption;
+    setRich(capEl, it.caption);
     counterEl.textContent = (cur.i + 1) + " / " + n;
     renderGalleryActions();
     $$(".lb-thumb", strip).forEach(function (t, j) {
@@ -1056,7 +1071,7 @@
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "lb-mode-btn lb-gallery-action";
-      btn.textContent = overall ? ("📖 Feuilleter – " + bk.title) : "📖 Feuilleter";
+      setRich(btn, overall ? ("📖 Feuilleter – " + bk.title) : "📖 Feuilleter");
       btn.setAttribute("aria-label", "Feuilleter " + bk.title);
       btn.addEventListener("click", function () { openBookFromGallery(b); });
       galleryActions.appendChild(btn);
