@@ -1195,42 +1195,61 @@
     var gridPhoto = document.getElementById("photo-grid");
     if (!gridPhoto) return;
 
-    /* Remplacer une photo : dans assets/img/photographie/, remplacer les 3 fichiers
+    /* Remplacer une photo : dans assets/img/photographie/<série>/, remplacer les 3 fichiers
        NOM.jpg, NOM.webp (même format) et NOM-800.jpg (vignette, 800 px max).
-       Modifier ensuite la ligne correspondante ci-dessous : nom sans extension, légende
-       (sans lieu ni date, sauf exception validée), largeur w et hauteur h de la photo,
+       Modifier ensuite la ligne correspondante dans SERIES ci-dessous :
+       série (nom du dossier), nom sans extension, légende, largeur w et hauteur h.
        wide: true pour un panorama.
-       Remplacer une vidéo : mettre le MP4 muet et son image d'aperçu dans assets/video/,
-       puis modifier la ligne video dans la même liste : src (MP4), poster (image),
-       caption, w et h. La vidéo se lit sur place et n'ouvre pas la visionneuse photo.
+       Comparaison avant / après : before est le nom de l'original, dans le même dossier
+       (before.jpg, before.webp, before-800.jpg). name est la version retouchée,
+       celle qui s'ouvre dans la visionneuse.
+       Remplacer la vidéo : mettre le MP4 muet et son image d'aperçu dans assets/video/,
+       puis modifier la ligne VIDEO : src, poster, caption, w et h.
+       La vidéo se lit sur place et n'ouvre pas la visionneuse photo.
        Avec un nouveau nom de fichier, aucun cache à vider. Si le nom reste identique,
-       changer PHOTO_VERSION. L'ordre de la liste donne l'ordre d'affichage. */
-    var PHOTO_VERSION = "20261230-25";
-    var PHOTOS = [
-    { name: "01-alternative-chateau", caption: "Château et jardin fleuri", w: 1500, h: 2000 },
-    { name: "02-chateau-vallee", caption: "Château dominant la vallée", w: 2000, h: 1002, wide: true },
-    { name: "03-alternative-cascade", caption: "Cascade dans une grotte", w: 1333, h: 2000 },
-    { name: "04-rose", caption: "Rose rouge", w: 2000, h: 1333 },
-    { name: "05-perruche", caption: "Perruche verte", w: 2000, h: 1333 },
-    { name: "06-meduse", caption: "Méduse sur fond bleu", w: 1500, h: 2000 },
-    { name: "07-statue", caption: "Sculptures en bronze", w: 1500, h: 2000 },
-    { name: "08-passerelle", caption: "Passerelle en bois au bord de la mer", w: 1500, h: 2000 },
-    { video: true, src: "assets/video/bruges-paysages.mp4", poster: "assets/video/bruges-poster.jpg", caption: "Une journée à Bruges, montage vidéo", w: 540, h: 960 },
+       changer PHOTO_VERSION. L'ordre des séries, puis des photos, donne l'ordre d'affichage
+       et l'ordre de la visionneuse. */
+    var PHOTO_VERSION = "20261231-2";
+    var SERIES = [
+      { id: "patrimoine", title: "Patrimoine", photos: [
+        { serie: "patrimoine", name: "01-milandes", caption: "Château des Milandes", w: 1630, h: 2000 },
+        { serie: "patrimoine", name: "02-chateau-vallee", caption: "Château dominant la vallée", w: 2000, h: 1002, wide: true },
+        { serie: "patrimoine", name: "03-sculptures", caption: "Sculptures en bronze", w: 1500, h: 2000 },
+        { serie: "patrimoine", name: "04-milandes-jardin", caption: "Château des Milandes, côté jardin", w: 1622, h: 2000 }
+      ] },
+      { id: "nature", title: "Nature", photos: [
+        { serie: "nature", name: "01-rose", caption: "Rose rouge", w: 2000, h: 1333 },
+        { serie: "nature", name: "02-perruche", caption: "Perruche verte", w: 2000, h: 1333 },
+        { serie: "nature", name: "03-abeille", caption: "Abeille sur un hibiscus", w: 1622, h: 2000 },
+        { serie: "nature", name: "04-rudbeckias", caption: "Rudbeckias sur la vallée de la Dordogne", w: 1622, h: 2000 }
+      ] },
+      { id: "eau", title: "Eau", photos: [
+        { serie: "eau", name: "01-cascade", before: "01-cascade-avant", caption: "Cascades de Gimel, avant / après retouche Photoshop", w: 1333, h: 2000, compare: true },
+        { serie: "eau", name: "02-meduse", caption: "Méduse sur fond bleu", w: 1500, h: 2000 },
+        { serie: "eau", name: "03-passerelle", caption: "Passerelle en bois au bord de la mer", w: 1500, h: 2000 },
+        { serie: "eau", name: "04-mer", caption: "Îlot rocheux", w: 2000, h: 1333 }
+      ] }
     ];
+    var VIDEO = { video: true, src: "assets/video/bruges-paysages.mp4", poster: "assets/video/bruges-poster.jpg", caption: "Une journée à Bruges, montage vidéo", w: 540, h: 960 };
 
-    var LIGHTBOX_PHOTOS = PHOTOS.filter(function (p) { return !p.video; });
+    var LIGHTBOX_PHOTOS = [];
+    SERIES.forEach(function (serie) {
+      serie.photos.forEach(function (p) { LIGHTBOX_PHOTOS.push(p); });
+    });
 
     function photoText(t) {
       var small = /^(à|a|au|aux|ce|ces|cet|de|des|du|en|et|est|la|le|les|ma|mes|mon|ne|ni|ou|où|par|pour|sa|se|ses|son|sur|un|une|dans|avec|sans|dont|que|qui|entre|vers|dès|sous|&)$/i;
       var words = String(t).split(" ");
       var out = words[0];
       for (var i = 1; i < words.length; i++) {
-        out += (small.test(words[i - 1].replace(/^\(/, "")) || /^[:;!?»]/.test(words[i])) ? "\u00a0" : " ";
+        out += (small.test(words[i - 1].replace(/^\(/, "")) || /^[:;!?»\/]$/.test(words[i]) || words[i - 1] === "/") ? "\u00a0" : " ";
         out += words[i];
       }
       return out;
     }
-    function url(p, suffix) { return "assets/img/photographie/" + p.name + suffix + "?v=" + PHOTO_VERSION; }
+    function url(p, suffix, name) {
+      return "assets/img/photographie/" + p.serie + "/" + (name || p.name) + suffix + "?v=" + PHOTO_VERSION;
+    }
 
     var dialog = document.createElement("dialog");
     dialog.className = "photo-lightbox";
@@ -1379,13 +1398,78 @@
       videoPlayers.forEach(function (v) { v.update(); });
     });
 
-    var figures = PHOTOS.map(function (p, i) {
+    function bindCompare(fig) {
+      var frame = fig.querySelector(".photo-compare");
+      var range = fig.querySelector(".photo-compare-range");
+      function setPos(v) {
+        v = Math.max(0, Math.min(100, Math.round(v)));
+        range.value = String(v);
+        frame.style.setProperty("--pos", v + "%");
+        range.setAttribute("aria-valuenow", String(v));
+        range.setAttribute("aria-valuetext", v + "\u00a0% avant");
+      }
+      function fromPointer(e) {
+        var r = frame.getBoundingClientRect();
+        if (!r.width) return;
+        setPos(((e.clientX - r.left) / r.width) * 100);
+      }
+      setPos(50);
+      range.addEventListener("input", function () { setPos(Number(range.value)); });
+      range.addEventListener("keydown", function (e) {
+        var v = Number(range.value);
+        if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); setPos(v - 5); }
+        else if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); setPos(v + 5); }
+        else if (e.key === "Home") { e.preventDefault(); setPos(0); }
+        else if (e.key === "End") { e.preventDefault(); setPos(100); }
+      });
+      var dragging = false;
+      range.addEventListener("pointerdown", function (e) {
+        if (e.button != null && e.button !== 0) return;
+        dragging = true;
+        range.setPointerCapture(e.pointerId);
+        fromPointer(e);
+        e.preventDefault();
+      });
+      range.addEventListener("pointermove", function (e) {
+        if (!dragging) return;
+        fromPointer(e);
+      });
+      function stopDrag(e) {
+        if (!dragging) return;
+        dragging = false;
+        if (e && range.hasPointerCapture && range.hasPointerCapture(e.pointerId)) range.releasePointerCapture(e.pointerId);
+      }
+      range.addEventListener("pointerup", stopDrag);
+      range.addEventListener("pointercancel", stopDrag);
+    }
+
+    function makePhoto(p) {
       var fig = document.createElement("figure");
-      fig.className = "photo-item reveal" + (p.wide ? " photo-wide" : "");
+      fig.className = "photo-item reveal" + (p.wide ? " photo-wide" : "") + (p.compare ? " photo-compare-item" : "");
       fig.style.setProperty("--photo-ratio", String(p.w / p.h));
       var alt = p.caption.replace(/\u00a0/g, " ");
-      if (p.video) {
-        createVideo(fig, p, alt);
+      var index = LIGHTBOX_PHOTOS.indexOf(p);
+      if (p.compare) {
+        fig.innerHTML =
+          '<div class="photo-frame photo-compare" style="--pos:50%">' +
+            '<img class="compare-before" src="' + esc(url(p, "-800.jpg", p.before)) + '" alt="' + esc("Avant retouche : " + alt) + '" width="' + p.w + '" height="' + p.h + '" loading="lazy" decoding="async">' +
+            '<img class="compare-after" src="' + esc(url(p, "-800.jpg")) + '" alt="' + esc("Après retouche : " + alt) + '" width="' + p.w + '" height="' + p.h + '" loading="lazy" decoding="async">' +
+            '<span class="compare-label compare-avant" aria-hidden="true">Avant</span>' +
+            '<span class="compare-label compare-apres" aria-hidden="true">Après</span>' +
+            '<span class="compare-line" aria-hidden="true"></span>' +
+            '<span class="compare-handle" aria-hidden="true"></span>' +
+            '<input class="photo-compare-range" type="range" min="0" max="100" value="50" step="1" aria-label="Comparer avant et après la retouche" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50\u00a0% avant">' +
+            '<button type="button" class="photo-expand" aria-label="' + esc("Agrandir la photo : " + alt) + '">' +
+              '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>' +
+            '</button>' +
+          '</div>' +
+          '<figcaption>' + rich(photoText(p.caption)) + '</figcaption>';
+        bindCompare(fig);
+        var expand = fig.querySelector(".photo-expand");
+        expand.addEventListener("click", function (e) {
+          e.stopPropagation();
+          open(index, expand);
+        });
         return fig;
       }
       fig.innerHTML =
@@ -1394,40 +1478,76 @@
         '" width="' + p.w + '" height="' + p.h + '" loading="lazy" decoding="async"></span></button>' +
         '<figcaption>' + rich(photoText(p.caption)) + '</figcaption>';
       var button = fig.querySelector("button");
-      button.addEventListener("click", function () { open(LIGHTBOX_PHOTOS.indexOf(p), button); });
+      button.addEventListener("click", function () { open(index, button); });
       return fig;
-    });
+    }
 
-    /* Répartition en rangées, dans l'ordre de la liste : nombre de photos par rangée.
-       Les photos conservent leur format d'origine. */
+    function makeVideo() {
+      var fig = document.createElement("figure");
+      fig.className = "photo-item reveal photo-video";
+      fig.style.setProperty("--photo-ratio", String(VIDEO.w / VIDEO.h));
+      createVideo(fig, VIDEO, VIDEO.caption.replace(/\u00a0/g, " "));
+      return fig;
+    }
+
     var mobilePhoto = window.matchMedia("(max-width: 760px)");
+
+    function addRow(parent, items) {
+      var row = document.createElement("div");
+      row.className = "photo-row";
+      items.forEach(function (fig) { row.appendChild(fig); });
+      parent.appendChild(row);
+    }
+
     function layoutPhotos() {
       var mobile = mobilePhoto.matches;
-      var counts = mobile ? [1, 1, 2, 2, 2] : [2, 3, 3];
-      if (PHOTOS.length === 9 && PHOTOS[8].video) counts = mobile ? [1, 1, 2, 2, 2, 1] : [2, 3, 4];
-      else if (PHOTOS.length !== 8) {
-        counts = [];
-        var n = 0;
-        while (n < PHOTOS.length) {
-          var size = PHOTOS[n].wide ? 1 : Math.min(mobile ? 2 : 3, PHOTOS.length - n);
-          counts.push(size);
-          n += size;
-        }
-      }
       gridPhoto.replaceChildren();
-      var index = 0;
-      counts.forEach(function (count) {
-        var row = document.createElement("div");
-        row.className = "photo-row";
-        for (var j = 0; j < count; j++) row.appendChild(figures[index++]);
-        gridPhoto.appendChild(row);
+      SERIES.forEach(function (serie) {
+        var block = document.createElement("div");
+        block.className = "photo-series";
+        block.setAttribute("data-series", serie.id);
+        var title = document.createElement("h3");
+        title.className = "photo-series-title";
+        title.innerHTML = rich(photoText(serie.title));
+        block.appendChild(title);
+        var figs = serie.photos.map(makePhoto);
+        if (!mobile) {
+          addRow(block, figs);
+        } else if (serie.photos.some(function (p) { return p.wide; })) {
+          var i = 0;
+          while (i < figs.length) {
+            if (serie.photos[i].wide) {
+              addRow(block, [figs[i]]);
+              i += 1;
+            } else if (i + 1 < figs.length && !serie.photos[i + 1].wide) {
+              addRow(block, [figs[i], figs[i + 1]]);
+              i += 2;
+            } else {
+              addRow(block, [figs[i]]);
+              i += 1;
+            }
+          }
+        } else {
+          addRow(block, figs.slice(0, 2));
+          addRow(block, figs.slice(2, 4));
+        }
+        gridPhoto.appendChild(block);
       });
+      var videoBlock = document.createElement("div");
+      videoBlock.className = "photo-series photo-series-video";
+      addRow(videoBlock, [makeVideo()]);
+      gridPhoto.appendChild(videoBlock);
     }
+
     layoutPhotos();
     mobilePhoto.addEventListener("change", function () {
       var focused = document.activeElement;
+      var label = focused && focused.getAttribute ? focused.getAttribute("aria-label") : null;
       layoutPhotos();
-      if (focused && gridPhoto.contains(focused)) focused.focus({ preventScroll: true });
+      if (label) {
+        var again = gridPhoto.querySelector('[aria-label="' + label.replace(/"/g, "") + '"]');
+        if (again) again.focus({ preventScroll: true });
+      }
     });
   })();
 
