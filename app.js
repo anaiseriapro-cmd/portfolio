@@ -323,7 +323,7 @@
   var catOrder = ["all", "identite", "edition", "signaletique", "print"];
   var catLabels = { all: "Tous", identite: CATS.identite, edition: CATS.edition, signaletique: CATS.signaletique, print: CATS.print };
 
-  catOrder.forEach(function (key) {
+  if (grid && filters) catOrder.forEach(function (key) {
     var count = key === "all" ? PROJECTS.length : PROJECTS.filter(function (p) { return p.cat === key; }).length;
     var b = document.createElement("button");
     b.type = "button";
@@ -341,7 +341,7 @@
     filters.appendChild(b);
   });
 
-  PROJECTS.forEach(function (p, i) {
+  if (grid) PROJECTS.forEach(function (p, i) {
     var card = document.createElement("article");
     card.className = "card reveal";
     card.dataset.project = p.id;
@@ -598,7 +598,7 @@
     $$(".impo-guides").forEach(layoutOne);
   }
   layoutImpo();
-  if (window.ResizeObserver) new ResizeObserver(function () { layoutImpo(); }).observe(document.getElementById("imposition"));
+  if (window.ResizeObserver && document.getElementById("imposition")) new ResizeObserver(function () { layoutImpo(); }).observe(document.getElementById("imposition"));
   window.addEventListener("resize", layoutImpo);
   window.addEventListener("load", layoutImpo);
 
@@ -1098,7 +1098,7 @@
   var galleryActions = document.createElement("div");
   galleryActions.className = "lb-gallery-actions";
   galleryActions.hidden = true;
-  capEl.parentNode.insertAdjacentElement("afterend", galleryActions);
+  if (capEl && capEl.parentNode) capEl.parentNode.insertAdjacentElement("afterend", galleryActions);
 
   function renderGalleryActions() {
     galleryActions.innerHTML = "";
@@ -1123,56 +1123,59 @@
     });
   }
 
-  modeBtn.addEventListener("click", function () {
-    if (cur.mode === "gallery") {
-      var b = bookForGalleryItem();
-      if (b !== null) {
-        cur.bookIdx = b;
-        cur.spreadIdx = gallerySpread(b);
-      } else {
-        cur.spreadIdx = 0;
+  if (lb) {
+    modeBtn.addEventListener("click", function () {
+      if (cur.mode === "gallery") {
+        var b = bookForGalleryItem();
+        if (b !== null) {
+          cur.bookIdx = b;
+          cur.spreadIdx = gallerySpread(b);
+        } else {
+          cur.spreadIdx = 0;
+        }
       }
-    }
-    cur.mode = cur.mode === "flipbook" ? "gallery" : "flipbook";
-    updateModeUI();
-  });
-  prevBtn.addEventListener("click", function () { step(-1); });
-  nextBtn.addEventListener("click", function () { step(1); });
-  closeBtn.addEventListener("click", closeLightbox);
-  zoomBtn.addEventListener("click", toggleZoom);
-  fullBtn.addEventListener("click", toggleFull);
-  lb.addEventListener("click", function (e) { if (e.target === lb) closeLightbox(); });
+      cur.mode = cur.mode === "flipbook" ? "gallery" : "flipbook";
+      updateModeUI();
+    });
+    prevBtn.addEventListener("click", function () { step(-1); });
+    nextBtn.addEventListener("click", function () { step(1); });
+    closeBtn.addEventListener("click", closeLightbox);
+    zoomBtn.addEventListener("click", toggleZoom);
+    fullBtn.addEventListener("click", toggleFull);
+    lb.addEventListener("click", function (e) { if (e.target === lb) closeLightbox(); });
 
-  window.addEventListener("resize", function () {
-    if (!lb.hidden && cur.mode === "flipbook") {
-      renderFlipStrip();
-      showSpread(cur.spreadIdx, null);
-    }
-  });
+    window.addEventListener("resize", function () {
+      if (!lb.hidden && cur.mode === "flipbook") {
+        renderFlipStrip();
+        showSpread(cur.spreadIdx, null);
+      }
+    });
 
-  document.addEventListener("keydown", function (e) {
-    if (lb.hidden) return;
-    if (e.key === "Escape") closeLightbox();
-    else if (e.key === "ArrowRight") step(1);
-    else if (e.key === "ArrowLeft") step(-1);
-    else if (e.key === "Tab") {
-      var f = $$("button, video, a[href]", lb).filter(function (x) { return !x.hidden && x.offsetParent !== null; });
-      if (!f.length) return;
-      var first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    }
-  });
+    document.addEventListener("keydown", function (e) {
+      if (lb.hidden) return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowRight") step(1);
+      else if (e.key === "ArrowLeft") step(-1);
+      else if (e.key === "Tab") {
+        var f = $$("button, video, a[href]", lb).filter(function (x) { return !x.hidden && x.offsetParent !== null; });
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
 
-  // balayage tactile
-  var tx = null;
-  stage.addEventListener("touchstart", function (e) { tx = e.changedTouches[0].clientX; }, { passive: true });
-  stage.addEventListener("touchend", function (e) {
-    if (tx === null) return;
-    var dx = e.changedTouches[0].clientX - tx;
-    if (Math.abs(dx) > 50 && !stage.classList.contains("is-zoomed")) step(dx < 0 ? 1 : -1);
-    tx = null;
-  }, { passive: true });
+    // balayage tactile
+    var tx = null;
+    stage.addEventListener("touchstart", function (e) { tx = e.changedTouches[0].clientX; }, { passive: true });
+    stage.addEventListener("touchend", function (e) {
+      if (tx === null) return;
+      var dx = e.changedTouches[0].clientX - tx;
+      if (Math.abs(dx) > 50 && !stage.classList.contains("is-zoomed")) step(dx < 0 ? 1 : -1);
+      tx = null;
+    }, { passive: true });
+
+  }
 
   /* ---------- header : bascule au défilement ---------- */
   var siteHeader = $(".site-header");
@@ -1561,7 +1564,7 @@
     $$(".reveal").forEach(function (el) { el.classList.add("is-visible"); });
   }
 
-  $("#year").textContent = new Date().getFullYear();
+  if ($("#year")) $("#year").textContent = new Date().getFullYear();
 
 
   /* ---------- sortie de presse offset feuille à feuille (hero) : pile physique ---------- */
