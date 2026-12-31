@@ -16,10 +16,10 @@
       var i = 0;
       while (i < items.length) {
         var r = Number(items[i].dataset.ratio);
-        if (r >= 1.35) {
+        if (r > 1) {
           rows.push([items[i]]);
           i += 1;
-        } else if (i + 1 < items.length && Number(items[i + 1].dataset.ratio) < 1.35) {
+        } else if (i + 1 < items.length && Number(items[i + 1].dataset.ratio) <= 1) {
           rows.push([items[i], items[i + 1]]);
           i += 2;
         } else {

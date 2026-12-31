@@ -2295,3 +2295,16 @@ sup.ordinal { font-size: .65em; line-height: 0; vertical-align: baseline; positi
 @media (prefers-reduced-motion: reduce) {
   .album-page .reveal, .album-page .reveal.is-visible { opacity: 1; transform: none; transition: none; }
 }
+
+/* Album sur écran étroit : chaque rangée occupe toute la colonne */
+@media (max-width: 760px) {
+  .album-row > .album-item:only-child {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
+  }
+  .album-row > .album-item:only-child img {
+    width: 100%;
+    height: auto;
+  }
+}
