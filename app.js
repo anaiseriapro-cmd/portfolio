@@ -45,11 +45,11 @@
         img("ns-chiro", "depliant-mockup", "Dépliant 20 × 20 cm – mise en situation"),
         img("ns-chiro", "vitrophanie-simulation", "Simulation de la vitrophanie sur la devanture"),
         img("ns-chiro", "vitrophanie-posee", "Vitrophanie posée – vue rapprochée"),
-        img("ns-chiro", "vitrophanie-facade", "Vitrophanie posée – vue de la façade")
+        img("ns-chiro", "vitrophanie-facade", "Vitrophanie posée – vue de la façade")
       ]
     },
     {
-      id: "livres-resiac", cat: "edition", title: "Édition – Livres & feuilletage",
+      id: "livres-resiac", cat: "edition", title: "Édition – Livres & feuilletage",
       caption: "Création de couvertures et mise en page intérieure d'ouvrages. Chaque ouvrage filmé est suivi de sa vidéo de feuilletage page après page.",
       context: "Éditions Résiac", role: "Création de couvertures, mise en page intérieure, suivi de fabrication",
       deliverables: "Couvertures, mises en situation, 6 vidéos de feuilletage",
@@ -60,24 +60,24 @@
         vid("kerizinen", "Feuilletage – Kérizinen"),
         img("livres-resiac", "mockup-manuel-survie", "Manuel de survie de la fin des temps – couverture"),
         vid("manuel-de-survie", "Feuilletage – Manuel de survie de la fin des temps"),
-        img("livres-resiac", "mockup-pas-a-pas", "Pas à pas avec l'Évangile de Saint Jean – couverture"),
-        vid("pas-a-pas", "Feuilletage – Pas à pas avec l'Évangile de Saint Jean"),
+        img("livres-resiac", "mockup-pas-a-pas", "Pas à pas avec l'Évangile de Saint Jean – couverture"),
+        vid("pas-a-pas", "Feuilletage – Pas à pas avec l'Évangile de Saint Jean"),
         img("livres-resiac", "mockup-remedes", "Remèdes de Marie-Julie Jahenny – couverture"),
         vid("remedes", "Feuilletage – Remèdes de Marie-Julie Jahenny"),
-        img("livres-resiac", "mockup-tu-m-as-conduite", "Tu m'as conduite vers la Vie – couverture"),
-        vid("camille-plume", "Feuilletage – Tu m'as conduite vers la Vie (Camille Plume)"),
+        img("livres-resiac", "mockup-tu-m-as-conduite", "Tu m'as conduite vers la Vie – couverture"),
+        vid("camille-plume", "Feuilletage – Tu m'as conduite vers la Vie (Camille Plume)"),
         img("livres-resiac", "mockup-venue-seigneur", "La Seconde Venue du Seigneur – couverture"),
         vid("jean-de-roquefort", "Feuilletage – La Seconde Venue du Seigneur (Jean de Roquefort)"),
         img("livres-resiac", "mockup-dozule", "Dozulé – La Croix glorieuse"),
         img("livres-resiac", "mockup-tilly", "Les Apparitions mariales de Tilly-sur-Seulles"),
         img("livres-resiac", "mockup-livre-prieres", "Livre de prières pour l'Alliance des Cœurs Unis"),
-        img("livres-resiac", "mockup-celui-que-tu-aimes", "Seigneur, celui que tu aimes est malade"),
+        img("livres-resiac", "mockup-celui-que-tu-aimes", "Seigneur, celui que tu aimes est malade"),
         img("livres-resiac", "couverture-amour-haine", "L'Amour contre la haine – Tome 6"),
         img("livres-resiac", "couverture-saint-joseph", "Saint Joseph et la bonne mort")
       ]
     },
     {
-      id: "catalogues-resiac", cat: "edition", title: "Catalogues & 4 pages commerciaux",
+      id: "catalogues-resiac", cat: "edition", title: "Catalogues & 4 pages commerciaux",
       caption: "Mise en page de catalogues produits saisonniers et mensuels, du mensuel « Le Sourire de Marie » et de deux 4 pages déstockage (feuilleteur numérique interactif inclus).",
       context: "Éditions Résiac", role: "Mise en page PAO, photogravure, imposition, préparation prépresse et BAT",
       deliverables: "5 catalogues complets (feuilleteur interactif), mensuel « Le Sourire de Marie », 2 dépliants 4 pages (feuilleteur interactif)",
@@ -122,7 +122,7 @@
     {
       id: "lactalis", cat: "signaletique", title: "Signalétique industrielle – Lactalis",
       caption: "Conception d'une gamme de panneaux de signalétique pour un site industriel, de l'entrée du site à la sortie, avec photos des panneaux installés.",
-      context: "Stage en imprimerie – DDP Imprimerie", role: "Conception graphique et préparation impression grand format",
+      context: "Stage en imprimerie – DDP Imprimerie", role: "Conception graphique et préparation impression grand format",
       deliverables: "Gamme complète de panneaux directionnels, sécurité et accueil",
       items: [
         img("lactalis", "entree-site", "Panneau d'entrée du site – consignes et accueil"),
@@ -143,7 +143,7 @@
     {
       id: "signaletique-enseignes", cat: "signaletique", title: "Signalétique, enseignes & panneaux",
       caption: "Panneaux grand format de la Braderie de Mayenne, panneau tarifs « La Pizza », enseigne Marilou, salon « Nouveau Regard » et carte illustrée Avolca Curtis Game.",
-      context: "DDP Imprimerie · commerces de proximité · Profession Médias", role: "Conception graphique, mise en page, préparation impression traceur et découpe",
+      context: "DDP Imprimerie · commerces de proximité · Profession Médias", role: "Conception graphique, mise en page, préparation impression traceur et découpe",
       deliverables: "Panneaux grand format, enseignes, panneaux tarifs, carte illustrée extérieure",
       cover: "assets/img/braderie-mayenne/pose-ville-2-thumb.jpg",
       items: [
@@ -204,7 +204,7 @@
       ]
     },
     {
-      id: "plan-evacuation", cat: "signaletique", title: "Plan d'évacuation & sécurité",
+      id: "plan-evacuation", cat: "signaletique", title: "Plan d'évacuation & sécurité",
       caption: "Création de plans d'évacuation normalisés avec pictogrammes, consignes de sécurité et photographies après installation.",
       context: "Hygiène, sécurité et environnement", role: "Dessin vectoriel, mise aux normes et préparation impression",
       deliverables: "Plans d'évacuation, simulations et pose sur site",
@@ -217,7 +217,7 @@
       ]
     },
     {
-      id: "flyers-depliants", cat: "print", title: "Flyers, dépliants & documents commerciaux",
+      id: "flyers-depliants", cat: "print", title: "Flyers, dépliants & documents commerciaux",
       caption: "Flyer Structure Métal, flyer de la Ferme Saint-Amand et dépliant promotionnel vente directe pour un producteur agricole (stage DDP), ainsi que la grille tarifaire et les contrats de location du camping Le Moulin de Paulhiac (stage Bataillon & Bataillon).",
       context: "Supports promotionnels · stages DDP Imprimerie et Bataillon & Bataillon", role: "Conception, mise en page et préparation à l'impression",
       deliverables: "Flyers recto verso, dépliant promotionnel, grille tarifaire, contrats de location",
@@ -291,7 +291,7 @@
 
   /* Typographie visible : les données restent en texte brut pour les attributs accessibles. */
   function rich(s) {
-    var text = String(s == null ? "" : s);
+    var text = String(s == null ? "" : s).replace(/(^|\s)& +(?=\S)/g, "$1&\u00a0");
     var re = /([0-9]+)(er|ère|ères|ère|re|ème|èmes|es|e)(?![A-Za-zÀ-ÖØ-öø-ÿ0-9])|([\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+)/gu;
     var out = "", last = 0, m;
     while ((m = re.exec(text)) !== null) {
@@ -368,6 +368,37 @@
     grid.appendChild(card);
   });
 
+
+  /* Carte 09 : « & documents commerciaux » reste groupé quand la carte le permet.
+     Sur les cartes très étroites, seul « & documents » reste lié pour éviter un débordement. */
+  (function () {
+    var title = document.querySelector('#portfolio .card[data-project="flyers-depliants"] .card-title');
+    if (!title) return;
+    var original = title.innerHTML;
+    function fit() {
+      title.style.fontSize = "";
+      title.innerHTML = original;
+      var available = title.clientWidth;
+      if (!available || title.scrollWidth <= available) return;
+      var size = parseFloat(getComputedStyle(title).fontSize);
+      var fitted = Math.floor(size * (available - 2) / title.scrollWidth * 10) / 10;
+      if (fitted >= 16) {
+        title.style.fontSize = fitted + "px";
+      } else {
+        var node = title.firstChild;
+        if (node && node.nodeType === 3) node.nodeValue = node.nodeValue.replace(/documents\u00a0commerciaux/, "documents commerciaux");
+      }
+    }
+    fit();
+    if ("ResizeObserver" in window) {
+      var last = -1;
+      new ResizeObserver(function () {
+        var width = title.clientWidth;
+        if (width !== last) { last = width; fit(); }
+      }).observe(title);
+    } else window.addEventListener("resize", fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  })();
 
   /* cartes du portfolio : mention seule sur sa ligne alignée à gauche */
   (function () {
@@ -495,8 +526,8 @@
     var versoGrip = document.querySelector(".impo-verso .impo-grip span");
     if (rectoTitle) rectoTitle.textContent = "1 R";
     if (versoTitle) versoTitle.textContent = "1 V";
-    if (rectoGrip) rectoGrip.textContent = "PORTFOLIO_ANAIS_CMJN · 1 R · PRISE DE PINCE 15 MM";
-    if (versoGrip) versoGrip.textContent = "PORTFOLIO_ANAIS_CMJN · 1 V · PRISE DE PINCE 15 MM";
+    if (rectoGrip) rectoGrip.textContent = "PORTFOLIO_ANAIS_CMJN · 1 R · PRISE DE PINCE 15 MM";
+    if (versoGrip) versoGrip.textContent = "PORTFOLIO_ANAIS_CMJN · 1 V · PRISE DE PINCE 15 MM";
   }
 
   function layoutOne(svg) {
